@@ -57,21 +57,7 @@ python main.py            # 打开 http://localhost:8000
 
 ## 检索链路
 
-```
-搜索 → 抓取网页 → 清洗去重（cleaning.py）
-                      │
-         ┌────────────┴────────────┐
-         ▼                         ▼
-   BM25 召回                  向量召回
- (jieba 中文分词)        (text-embedding-v4, 1024 维)
-         └────────────┬────────────┘
-                      ▼
-             RRF 融合  1/(60+rank)
-                      ▼
-         重排 qwen3-rerank → Top3
-                      ▼
-              拼入 Prompt → 写作
-```
+![检索链路](docs/images/retrieval-pipeline.png)
 
 设计要点：
 
