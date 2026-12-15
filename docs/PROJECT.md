@@ -71,7 +71,7 @@ NFKC 会把中文全角标点（，：（））转成半角，破坏中文排版
 - **Word 预览页**：浏览器不能渲染 docx，把同一份正文渲染成网页，顶部可下载原件 / 打印存 PDF
 - **会话侧边栏**：新建 / 切换 / 删除 / 搜索，会话存 localStorage + 服务端 JSON 双份
 - **部署**：精简 Dockerfile（去掉浏览器、装 CJK 字体）+ Render 免费层，README 写了完整环境变量
-- **测试**：`tests/test_retrieval_hybrid.py` 22 个离线用例，覆盖分词、BM25、RRF 公式、切块、清洗去重
+- **测试**：`tests/test_hybrid_retrieval.py` 覆盖中文分词、BM25、余弦、RRF 排名、切块、空输入、降级路径；使用 `python -m pytest tests/test_hybrid_retrieval.py -q` 运行
 
 ## 6. 已知限制
 

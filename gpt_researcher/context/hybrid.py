@@ -130,14 +130,23 @@ def bm25_rank(
     bm25 = BM25Okapi(corpus)
     scores = bm25.get_scores(query_tokens)
 
-    # 只保留有正分的 chunk。
-    # BM25 对"一个查询词都没命中"的文档给 0 分，如果不过滤，这些 0 分文档
-    # 会按原始顺序被 top_k 凑数带进候选列表，把真正有信号的候选挤出去。
-    # 过滤之后，关键词那一路没命中就老实交白卷，由向量那一路兜底。
-    ranked = sorted(
-        (i for i in range(len(chunks)) if float(scores[i]) > 0),
-        key=lambda i: (-float(scores[i]), chunks[i].chunk_id),
-    )
+    # 正常情况下只保留正分 chunk，避免 0 分文档填满候选。若整个小语料
+    # 都没有正分，下面改用词项重合做退化排序，以免零 IDF 把实际命中丢掉。
+    ranked = [i for i in range(len(chunks)) if float(scores[i]) > 0]
+    if not ranked:
+        # In a tiny candidate set BM25 IDF can be exactly zero (for example,
+        # one matching document out of two). Preserve lexical recall instead
+        # of returning no hits: use deterministic token overlap only when the
+        # normal positive-score path has no candidates at all.
+        query_terms = set(query_tokens)
+        overlap = {
+            i: sum(1 for token in set(corpus[i]) if token in query_terms)
+            for i in range(len(chunks))
+        }
+        ranked = [i for i, count in overlap.items() if count > 0]
+        ranked.sort(key=lambda i: (-overlap[i], chunks[i].chunk_id))
+    else:
+        ranked.sort(key=lambda i: (-float(scores[i]), chunks[i].chunk_id))
     return [(chunks[i], float(scores[i])) for i in ranked[:top_k]]
 
 
