@@ -58,6 +58,16 @@ for _h in logging.getLogger().handlers:
     _h.addFilter(RedactFilter())
 logging.getLogger().addFilter(RedactFilter())
 
+# 某些 Windows 代理工具会让 NO_PROXY 含 "[::1]"，旧版 httpx 建客户端即报 Invalid port ':1]'。
+# 检测到这种坏配置就忽略代理，避免研究/聊天一发起就失败（研究进度停在第一条消息）。
+try:
+    from server.proxy_env import sanitize_invalid_proxy_env
+
+    if sanitize_invalid_proxy_env(logger):
+        logger.warning("已忽略异常的代理环境变量（仅本进程）。")
+except Exception:  # noqa: BLE001
+    pass
+
 # Models
 
 

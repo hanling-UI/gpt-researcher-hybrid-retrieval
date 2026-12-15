@@ -51,3 +51,21 @@ python -m pytest tests/test_hybrid_retrieval.py tests/test_evidence_store.py tes
 - 数据集是本人标注、只有既有 5 个主题；hybrid 未被证明更好；
 - 论断校验只做字面重叠，不做语义蕴含；
 - 证据页是独立页面；归属是浏览器会话 cookie，不是账号。
+
+## 后台日志：研究卡住时怎么看
+
+- 用 PyCharm 运行 `run_server.py`：看底部 **Run** 窗口（不是 Terminal）；日志同步写到项目根 `logs/app.log`。
+- 用 `run_server.bat`：看那个黑色命令行窗口；同样写入 `logs/app.log`。
+- 实时看日志（PowerShell）：
+
+```powershell
+Get-Content D:\项目\gpt-researcher-hybrid-retrieval\logs\app.log -Wait -Tail 50
+```
+
+- 卡在 "Gathering information and analyzing your research topic..." 时，先看最后几十行：
+  - 出现 `InvalidURL: Invalid port ':1]'` 或 `httpx` 相关异常 → 代理环境变量里有 `NO_PROXY=[::1]` 这类值。
+    现在的 `backend/server/app.py` 会在启动时检测并忽略这种坏配置（仅本进程），**重启服务**后即可；
+    或手动把 NO_PROXY 改成 `localhost,127.0.0.1,::1` 再启动。
+  - 出现 `401` / `Unauthorized` / `rate limit` → 检查 `.env` 里的 `TAVILY_API_KEY`、`OPENAI_API_KEY`、配额；
+  - 只有 HTTP 请求记录、没有报错 → 可能只是模型/搜索较慢（详细报告要多轮）。
+- 浏览器端也可按 F12 → Network → WS → `/ws`，看有没有断开（如 1008）或错误事件。
