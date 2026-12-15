@@ -64,7 +64,7 @@ try:
     from server.proxy_env import sanitize_invalid_proxy_env
 
     if sanitize_invalid_proxy_env(logger):
-        logger.warning("已忽略异常的代理环境变量（仅本进程）。")
+        logger.warning("已处理异常的代理环境变量（仅本进程，详见上一条日志）。")
 except Exception:  # noqa: BLE001
     pass
 

@@ -64,7 +64,7 @@ Get-Content D:\项目\gpt-researcher-hybrid-retrieval\logs\app.log -Wait -Tail 5
 
 - 卡在 "Gathering information and analyzing your research topic..." 时，先看最后几十行：
   - 出现 `InvalidURL: Invalid port ':1]'` 或 `httpx` 相关异常 → 代理环境变量里有 `NO_PROXY=[::1]` 这类值。
-    现在的 `backend/server/app.py` 会在启动时检测并忽略这种坏配置（仅本进程），**重启服务**后即可；
+    现在的 `backend/server/app.py` 会在启动时检测并修正 `NO_PROXY`（去掉 `[::1]` 的方括号，保留 HTTP(S)_PROXY；仅本进程），**重启服务**后即可；
     或手动把 NO_PROXY 改成 `localhost,127.0.0.1,::1` 再启动。
   - 出现 `401` / `Unauthorized` / `rate limit` → 检查 `.env` 里的 `TAVILY_API_KEY`、`OPENAI_API_KEY`、配额；
   - 只有 HTTP 请求记录、没有报错 → 可能只是模型/搜索较慢（详细报告要多轮）。
