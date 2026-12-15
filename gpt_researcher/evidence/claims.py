@@ -20,7 +20,7 @@ def extract_claims(text: str, max_claims: int = 20) -> list[str]:
     """把报告拆成原子论断：按句号/问号/换行切，过滤太短与纯标点。"""
     out = []
     for raw in _CLAIM_SPLIT.split(text or ""):
-        s = re.sub(r"^[\s\-*•\d.、]+", "", raw).strip()
+        s = re.sub(r"^[\s\-*•\d.、#>]+", "", raw).strip()
         if len(s) < _MIN_CLAIM_LEN:
             continue
         out.append(s[:400])

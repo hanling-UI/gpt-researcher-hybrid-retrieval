@@ -33,6 +33,7 @@ const GPTResearcher = (() => {
   // 最近一次报告的 Markdown 正文。PDF/Word 导出把它随请求发给服务端，
   // 不再依赖 outputs/ 里的文件（容器重启就没了）。
   let lastReportMarkdown = '';
+  let currentEvidence = null; // 本次研究的论断-证据结果（阶段 C 报告页内嵌面板）
   // 记录上一次 UI 状态：report_finished 与 path 都会调用 updateState('finished')，
   // 重复进入会重复 initChat()——清空聊天记录、重复绑定发送按钮（点一次发两次）。
   let lastUiState = null;
@@ -329,6 +330,7 @@ const GPTResearcher = (() => {
     session.title = title || session.title;
     session.report = markdown;
     session.links = Object.assign({}, session.links || {}, downloadLinkData || {});
+    session.evidence = currentEvidence || session.evidence || null;
     session.updatedAt = new Date().toISOString();
 
     persistSessions();
@@ -356,6 +358,7 @@ const GPTResearcher = (() => {
     currentSessionId = id;
     lastReportMarkdown = session.report || '';
     downloadLinkData = session.links || {};
+    currentEvidence = session.evidence || null;
 
     // 把问题填回输入框
     const taskEl = document.getElementById('task');
@@ -381,6 +384,7 @@ const GPTResearcher = (() => {
     if (chatMessagesEl) chatMessagesEl.innerHTML = '';
     (session.messages || []).forEach((m) => addChatMessage(m.content, m.role === 'user'));
 
+    renderEvidencePanel();
     showDownloadPanels();
     enableDownloadButtons();
     renderSessionList();
@@ -391,6 +395,8 @@ const GPTResearcher = (() => {
     currentSessionId = null;
     lastReportMarkdown = '';
     downloadLinkData = null;
+    currentEvidence = null;
+    renderEvidencePanel();
     sessionLog = [];
 
     // 彻底复位运行态：否则上一次研究残留的连接/标记会让新研究"卡住"
@@ -1334,6 +1340,8 @@ const GPTResearcher = (() => {
 
     historySaved = false;
     sessionLog = [];
+    currentEvidence = null;
+    renderEvidencePanel();
 
     // 关键：清掉上一次的请求数据。
     // 连接建立时有一段"重连保护"（isResearchActive && lastRequestData 就不发 start），
@@ -1433,6 +1441,10 @@ const GPTResearcher = (() => {
       } else if (data.type === 'images') {
         console.log("Received images:", data);  // Debug log
         displaySelectedImages(data)
+      } else if (data.type === 'evidence') {
+        // 阶段 C：研究完成后的论断-证据校验结果（来源落库 + 词级重叠判定）
+        currentEvidence = data;
+        renderEvidencePanel();
       } else if (data.type === 'report') {
         // Add to reportContent for history
         reportContent += data.output;
@@ -1725,6 +1737,94 @@ const GPTResearcher = (() => {
     // Auto-scroll to the bottom of the container
     reportContainer.scrollTop = reportContainer.scrollHeight;
   }
+
+  // ===== 论断-证据面板（阶段 C：嵌入现有报告页） =====
+  const evidenceEscape = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  const evidenceStatusLabel = {
+    supported: '文本支持（词级重叠）',
+    unsupported: '未找到支持来源',
+    unverifiable: '无可校验来源',
+  };
+  const evidenceManualLabel = { support: '人工:支持', contradict: '人工:矛盾', irrelevant: '人工:无关' };
+
+  async function annotateEvidenceClaim(researchId, claimId, label) {
+    try {
+      const r = await fetch('/api/research/' + encodeURIComponent(researchId) + '/claims/' +
+        encodeURIComponent(claimId) + '/label', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ label: label, note: '' }),
+      });
+      if (!r.ok) return;
+      const data = await r.json();
+      if (data && data.annotation) {
+        if (!currentEvidence) currentEvidence = {};
+        if (!Array.isArray(currentEvidence.annotations)) currentEvidence.annotations = [];
+        currentEvidence.annotations.push(data.annotation);
+        renderEvidencePanel();
+      }
+    } catch (e) {
+      console.warn('论断人工标注失败:', e);
+    }
+  }
+
+  const renderEvidencePanel = () => {
+    const panel = document.getElementById('evidencePanel');
+    if (!panel) return;
+    const ev = currentEvidence;
+    if (!ev || !Array.isArray(ev.claims)) {
+      panel.style.display = 'none';
+      panel.innerHTML = '';
+      return;
+    }
+    const latest = {};
+    (ev.annotations || []).forEach((a) => { latest[a.claim_id] = a; });
+    const researchId = ev.research_id || '';
+    let html = '<h3>论断证据校验' +
+      '<span class="evidence-count">' + ev.claims.length + ' 条论断 / ' + (ev.source_count || 0) + ' 个来源</span>' +
+      '<span class="evidence-note">词级重叠判定（非语义蕴含/非模型评审）；人工标注保存在服务端</span>' +
+      (researchId ? '<a class="evidence-open" href="/evidence/' + encodeURIComponent(researchId) +
+        '" target="_blank" rel="noopener">在新页面打开完整证据</a>' : '') +
+      '</h3>';
+    if (!ev.claims.length) {
+      html += '<div class="evidence-note">本次没有可校验的论断或来源。</div>';
+    } else {
+      html += ev.claims.map((c) => {
+        const evItems = (c.evidence && c.evidence.length)
+          ? c.evidence.map((e) => '<details><summary>' + evidenceEscape(e.title || e.url) + '</summary>' +
+              '<div class="evidence-note"><a href="' + evidenceEscape(e.url) + '" target="_blank" rel="noopener noreferrer">' +
+              evidenceEscape(e.url) + '</a></div><pre>' + evidenceEscape(e.snippet || '') + '</pre></details>').join('')
+          : '<div class="evidence-note">未找到支持来源</div>';
+        const a = latest[c.claim_id];
+        const manual = a ? '<span class="evidence-manual">' + (evidenceManualLabel[a.label] || evidenceEscape(a.label)) + '</span>' : '';
+        const buttons = ['support', 'contradict', 'irrelevant'].map((l) =>
+          '<button type="button" data-claim-id="' + evidenceEscape(c.claim_id) + '" data-label="' + l + '">' +
+          ({ support: '标为支持', contradict: '标为矛盾', irrelevant: '标为无关' }[l]) + '</button>').join('');
+        return '<div class="evidence-claim status-' + evidenceEscape(c.status) + '">' +
+          '<span class="evidence-tag">' + evidenceEscape(evidenceStatusLabel[c.status] || c.status) + '</span>' +
+          evidenceEscape(c.claim) + manual +
+          '<details><summary>证据片段 / 来源</summary>' + evItems + '</details>' +
+          '<div class="evidence-actions">' + buttons + '</div>' +
+          '</div>';
+      }).join('');
+    }
+    if (Array.isArray(ev.sources) && ev.sources.length) {
+      html += '<details class="evidence-sources"><summary>查看本次来源（' + ev.sources.length + '）</summary>' +
+        ev.sources.map((src) => '<div><span class="' + (src.status === 'ok' ? 'evidence-src-ok' : 'evidence-src-failed') +
+          '">[' + evidenceEscape(src.status) + ']</span> <a href="' + evidenceEscape(src.url) +
+          '" target="_blank" rel="noopener noreferrer">' + evidenceEscape(src.title || src.url) + '</a></div>').join('') +
+        '</details>';
+    }
+    panel.innerHTML = html;
+    panel.style.display = 'block';
+    panel.querySelectorAll('button[data-claim-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        annotateEvidenceClaim(researchId, btn.dataset.claimId, btn.dataset.label);
+      });
+    });
+  };
 
   const updateDownloadLink = (data) => {
     if (!data.output) {

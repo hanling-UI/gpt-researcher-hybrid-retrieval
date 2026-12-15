@@ -70,3 +70,7 @@ data/reports.json
 data/sessions.json
 
 data/usage.json
+
+# runtime evidence / test stores
+/data/research*.db
+/data/reports_test*.json

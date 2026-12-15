@@ -22,12 +22,13 @@ def main() -> int:
     import main as app_main
     import uvicorn
 
+    port = int(os.environ.get("PORT", "8010"))
     print("")
-    print("主界面：    http://127.0.0.1:8010")
-    print("证据检查页：http://127.0.0.1:8010/evidence/demo_evidence")
+    print(f"主界面：    http://127.0.0.1:{port}")
+    print("证据检查页：http://127.0.0.1:{port}/evidence/demo_evidence")
     print("后台日志：  logs\\app.log （PyCharm Run 窗口同步输出）")
     print("保持窗口不关；Ctrl+C 停止。")
-    uvicorn.run(app_main.app, host="127.0.0.1", port=8010, log_config=None)
+    uvicorn.run(app_main.app, host="127.0.0.1", port=port, log_config=None)
     return 0
 
 

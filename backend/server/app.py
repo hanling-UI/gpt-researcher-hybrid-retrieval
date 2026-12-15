@@ -39,7 +39,7 @@ from utils import write_md_to_word, write_md_to_pdf
 from gpt_researcher.utils.enum import Tone
 from chat.chat import ChatAgentWithMemory
 
-from server.report_store import ReportStore
+from server.stores import report_store
 from server.redact import RedactFilter, redact_secrets
 
 # MongoDB services removed - no database persistence needed
@@ -240,7 +240,7 @@ app.mount("/site", StaticFiles(directory=frontend_dir), name="site")
 # WebSocket manager
 manager = WebSocketManager()
 
-report_store = ReportStore(Path(os.getenv('REPORT_STORE_PATH', os.path.join('data', 'reports.json'))))
+# report_store 在 server/stores.py 中创建，供 HTTP 与 WebSocket 研究流程共享
 
 # Constants
 DOC_PATH = os.getenv("DOC_PATH", "./my-docs")
@@ -517,6 +517,7 @@ async def save_sessions(payload: dict, request: Request):
             "report": str(item.get("report") or ""),
             "messages": item.get("messages") if isinstance(item.get("messages"), list) else [],
             "links": item.get("links") if isinstance(item.get("links"), dict) else {},
+            "evidence": item.get("evidence") if isinstance(item.get("evidence"), dict) else None,
             "createdAt": item.get("createdAt") or "",
             "updatedAt": item.get("updatedAt") or "",
             "_owner": _owner(request),
@@ -587,55 +588,81 @@ async def get_report_by_id(request: Request, research_id: str):
 
 @app.get("/api/reports/{research_id}/evidence")
 async def report_evidence(request: Request, research_id: str):
-    """按论断拆解报告，并用报告里的来源（orderedData）给出支持/不支持/不可验证。"""
+    """论断证据：优先读研究流程落库的结果（chunk 级来源），否则按 orderedData 现算。"""
     report = await report_store.get_report(research_id, owner=_owner(request))
     if report is None:
         raise HTTPException(status_code=404, detail="Report not found")
+    try:
+        from server.research_evidence import stored_research_evidence
+
+        stored = stored_research_evidence(research_id)
+        if stored is not None and stored.get("claims"):
+            return {
+                "research_id": research_id,
+                "claim_count": stored.get("claim_count", len(stored.get("claims") or [])),
+                "source_count": stored.get("source_count", 0),
+                "sources": stored.get("sources") or [],
+                "claims": stored.get("claims") or [],
+                "annotations": stored.get("annotations") or [],
+                "verification": stored.get("verification") or "",
+            }
+    except Exception:  # noqa: BLE001  证据库不可用时退回报告来源计算
+        pass
     from server.evidence_service import evidence_for_report
 
     result = evidence_for_report(report)
-    return {"research_id": research_id, **result}
+    return {"research_id": research_id, **result,
+            "sources": [], "annotations": []}
+
+
+@app.post("/api/research/{research_id}/claims/{claim_id}/label")
+async def label_claim(request: Request, research_id: str, claim_id: str):
+    """人工标注论断（support/contradict/irrelevant），追加审计记录。"""
+    report = await report_store.get_report(research_id, owner=_owner(request))
+    if report is None:
+        raise HTTPException(status_code=404, detail="Report not found")
+    try:
+        body = await request.json()
+    except Exception:  # noqa: BLE001
+        body = {}
+    label = str((body or {}).get("label") or "").strip()
+    label_map = {"support": "support", "contradict": "contradict", "irrelevant": "irrelevant",
+                 "支持": "support", "矛盾": "contradict", "无关": "irrelevant"}
+    label = label_map.get(label, label)
+    if label not in ("support", "contradict", "irrelevant"):
+        raise HTTPException(status_code=400, detail="label 必须是 support/contradict/irrelevant")
+    from server.research_evidence import annotate_claim, stored_research_evidence
+
+    stored = stored_research_evidence(research_id)
+    if not stored or not any(c.get("claim_id") == claim_id for c in stored.get("claims") or []):
+        raise HTTPException(status_code=404, detail="论断不存在")
+    try:
+        row = annotate_claim(research_id, claim_id, label,
+                             str((body or {}).get("note") or "")[:500], _owner(request))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"ok": True, "annotation": row}
+
+
+@app.get("/api/research/{research_id}/annotations")
+async def get_annotations(request: Request, research_id: str):
+    report = await report_store.get_report(research_id, owner=_owner(request))
+    if report is None:
+        raise HTTPException(status_code=404, detail="Report not found")
+    from server.research_evidence import list_annotations
+
+    return {"research_id": research_id, "annotations": list_annotations(research_id)}
 
 
 @app.get("/evidence/{research_id}", response_class=HTMLResponse)
 async def evidence_page(request: Request, research_id: str):
-    """论断-证据校验的独立页面（数据来自 /api/reports/{id}/evidence）。"""
+    """论断-证据校验页面（来源状态、证据片段与人工标注）。"""
     rec = await report_store.get_report(research_id, owner=_owner(request))
     if rec is None:
         raise HTTPException(status_code=404, detail="Report not found")
-    import html as html_module
+    from server.evidence_page import render_evidence_page
 
-    rid = html_module.escape(research_id)
-    return HTMLResponse(f"""<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>论断证据检查</title>
-<style>
- body {{ font-family: -apple-system, "Microsoft YaHei", sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; color: #1f2937; }}
- .claim {{ border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin: 10px 0; }}
- .supported {{ background: #ecfdf5; }} .unsupported {{ background: #fef2f2; }} .unverifiable {{ background: #f3f4f6; }}
- .tag {{ font-size: 12px; padding: 1px 8px; border-radius: 999px; background: #e5e7eb; margin-right: 6px; }}
- .small {{ color: #6b7280; font-size: 12px; }}
- a {{ color: #1d4ed8; }}
-</style></head><body>
-<h2>论断证据检查 · {rid}</h2>
-<p class="small">说明：按句切分报告，用来源文本做词级重叠判断；不支持与不可验证的论断需要人工核查。此页面只做检索/校验，不调用模型。</p>
-<div id="content">加载中…</div>
-<script>
-const rid = {json.dumps(research_id)};
-fetch('/api/reports/' + encodeURIComponent(rid) + '/evidence')
-  .then(r => r.json())
-  .then(d => {{
-    const el = document.getElementById('content');
-    if (!d.claims || !d.claims.length) {{ el.textContent = '没有可检查的论断或来源'; return; }}
-    el.innerHTML = d.claims.map(c => {{
-      const ev = (c.evidence || []).map(e => '<a href="' + e.url + '" target="_blank" rel="noopener">' + (e.title || e.url) + '</a>').join('、') || '无匹配来源';
-      return '<div class="claim ' + c.status + '"><span class="tag">' + c.status + '</span>' +
-        c.claim.replace(/&/g,'&amp;').replace(/</g,'&lt;') +
-        '<div class="small">来源：' + ev + '</div></div>';
-    }}).join('');
-  }})
-  .catch(e => document.getElementById('content').textContent = '加载失败：' + e);
-</script>
-</body></html>""")
+    return HTMLResponse(render_evidence_page(research_id))
 
 
 @app.post("/api/reports")
