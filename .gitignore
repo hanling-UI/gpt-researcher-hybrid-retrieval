@@ -68,3 +68,5 @@ tests/_tmp/
 # runtime demo data (recreated by demo_evidence.py / run_server.bat)
 data/reports.json
 data/sessions.json
+
+data/usage.json
