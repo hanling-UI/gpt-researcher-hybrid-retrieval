@@ -1,0 +1,92 @@
+{
+  "status": "pending_user_review",
+  "date": "2026-12-15",
+  "dataset": "evals/datasets/queries_v1.json",
+  "scope": "second-pass review by assistant; every proposed fact is an exact snapshot substring (verified)",
+  "fact_replacements": {
+    "bm25_terms": [
+      "词频逆文档频率（TF-IDF）",
+      "计算文档中每个词的重要性"
+    ],
+    "bm25_scene": [
+      "BM25更适合需要快速处理大规模数据且对语义理解要求不高的场景"
+    ],
+    "bm25_choose": [
+      "在一些传统的信息检索任务中，如网页搜索、问答系统等，BM25算法已经表现得非常出色",
+      "而在一些需要更复杂语义理解的场景中，如自然语言处理、智能客服等，语义向量检索则表现得更为出色"
+    ],
+    "bm25_limit": [
+      "BM25算法的效果受到词汇表大小、文本长度等因素的影响"
+    ],
+    "bm25_impl": [
+      "BM25算法的实现相对简单"
+    ],
+    "chunk_why_not_big": [
+      "如果一个块包含太多不相关的主题，它的语义就会被稀释，导致在检索时无法被精确匹配",
+      "过大的块会严重影响RAG系统的性能"
+    ],
+    "chunk_llm_long": [
+      "它倾向于更好地记住开头和结尾的信息，而忽略中间部分的内容"
+    ],
+    "rerank_role": [
+      "对初步检索到的文档结果进行精细化重新排序"
+    ],
+    "rerank_vs_bi": [
+      "查询和文档分别通过编码器（通常是同一个）独立地转换为向量",
+      "将查询和文档拼接在一起，作为一个完整的序列输入到模型中"
+    ],
+    "rerank_flow": [
+      "位于初始检索和最终生成之间",
+      "对初步检索到的大量候选文档（例如100-1000个）进行重新评分和排序"
+    ],
+    "rerank_bge": [
+      "智源最新的多语言、多功能重排序模型"
+    ],
+    "rrf_gap": [
+      "Top-5 召回率只有向量检索的 60% 左右"
+    ],
+    "rrf_why_not_concat": [
+      "模型上下文里塞了一堆重复、甚至互相矛盾的片段",
+      "token 成本倒是先涨上去了"
+    ],
+    "zh_dict": [
+      "基于4字词为基础的词典在查找4字以下成词的速度会很快"
+    ],
+    "zh_rank": [
+      "中文分词的准确与否，直接影响到对搜索结果的相关度排序",
+      "搜索引擎的分词算法不同，词库的不同都会影响搜索结果的相关度"
+    ]
+  },
+  "keep_ids": [
+    "bm25_what",
+    "bm25_sem",
+    "chunk_balance",
+    "chunk_window",
+    "chunk_fixed",
+    "chunk_what",
+    "rerank_recall",
+    "rerank_topn",
+    "rerank_models",
+    "rrf_full",
+    "rrf_formula",
+    "rrf_k",
+    "rrf_range",
+    "rrf_k_effect",
+    "zh_benefit",
+    "zh_steps",
+    "zh_atomic",
+    "zh_methods",
+    "zh_sem"
+  ],
+  "chunk_cost_choice": {
+    "option_change": {
+      "new_query_id": "chunk_strategy_impact",
+      "new_query": "分块策略会直接影响哪些方面",
+      "required_facts": [
+        "分块策略直接决定检索召回上限、上下文利用率与成本"
+      ]
+    },
+    "option_drop": "删除 chunk_cost",
+    "recommended": "option_change"
+  }
+}
