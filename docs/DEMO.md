@@ -69,3 +69,14 @@ Get-Content D:\项目\gpt-researcher-hybrid-retrieval\logs\app.log -Wait -Tail 5
   - 出现 `401` / `Unauthorized` / `rate limit` → 检查 `.env` 里的 `TAVILY_API_KEY`、`OPENAI_API_KEY`、配额；
   - 只有 HTTP 请求记录、没有报错 → 可能只是模型/搜索较慢（详细报告要多轮）。
 - 浏览器端也可按 F12 → Network → WS → `/ws`，看有没有断开（如 1008）或错误事件。
+
+## 报告语言
+
+报告语言由项目配置 `LANGUAGE` 决定（默认 `english`，见 `gpt_researcher/config/variables/default.py`）。
+要生成中文报告，在 `.env` 里加一行并重启服务：
+
+```
+LANGUAGE=chinese
+```
+
+（本机 `.env` 已加；`.env` 不入库。）重启后只影响新生成的报告，已经生成的那篇英文报告不会自动翻译。
