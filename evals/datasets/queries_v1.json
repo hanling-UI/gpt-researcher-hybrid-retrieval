@@ -1,0 +1,18 @@
+{
+  "version": "v1",
+  "labeled_by": "manual (must_have facts from eval_context.py)",
+  "labeled_at": "2026-12-15",
+  "note": "起始样本 5 条，使用已有快照（eval_runs/*.json）。计划要求 30-50 条；扩展需新增语料采集与人工标注，未完成前结论只作 smoke。",
+  "queries": [
+    {"query_id": "rrf", "query": "混合检索 RRF 怎么融合两路召回",
+     "required_facts": ["1/(k+rank)", "倒数排名", "k=60"], "snapshot": "eval_runs/rrf.json"},
+    {"query_id": "bm25", "query": "BM25 和向量检索有什么区别",
+     "required_facts": ["词频", "逆文档频率", "余弦相似度"], "snapshot": "eval_runs/bm25.json"},
+    {"query_id": "rerank", "query": "rerank 重排模型在 RAG 里怎么用",
+     "required_facts": ["精排", "候选", "交叉编码"], "snapshot": "eval_runs/rerank.json"},
+    {"query_id": "chunk", "query": "RAG 文本分块 chunk 大小怎么定",
+     "required_facts": ["分块", "重叠", "512"], "snapshot": "eval_runs/chunk.json"},
+    {"query_id": "zh", "query": "中文分词对关键词检索的影响",
+     "required_facts": ["分词", "中文", "词典"], "snapshot": "eval_runs/zh.json"}
+  ]
+}
