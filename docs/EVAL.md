@@ -45,4 +45,7 @@ python eval_retrieval_v2.py --with-embeddings
 
 - `gpt_researcher/evidence/store.py`：SQLite 存 sources（URL 去重、标题、抓取时间、内容哈希、状态）、chunks（chunk_id → source_id）、claims；
 - `gpt_researcher/evidence/claims.py`：把报告拆成原子论断，按词级重叠判定 `supported / unsupported / unverifiable`；
-- 单测：`python -m pytest tests -q` → 21 passed（含既有 12 条 hybrid 测试）。
+- 定向单测：`python -m pytest tests/test_hybrid_retrieval.py tests/test_evidence_store.py tests/test_evidence_metrics.py -q` → 21 passed。
+- **完整上游测试集**：本机 `python -m pytest tests -q` → 476 passed / 99 failed / 20 errors。已确认这些失败在改造前的保护分支
+  （`wip/pre-upgrade-20261215`）同样存在（例：`tests/chat/test_chat_search_sources.py` 10 项失败），属于上游测试对网络/环境/可选依赖的既有依赖，
+  与本次新增代码无关；本次未修改这些测试。
