@@ -41,4 +41,4 @@ git merge-base HEAD upstream/master     # 记录 fork 基线 commit 到本文件
 ```
 
 - 补 fork 基线 commit 后再在 README 中声称“基于上游某 commit”；
-- 当前 README 已有二创说明与上游边界链接；未确认的内容不要写入简历。
+- 当前 README 已有仓库说明与上游边界链接；未确认的内容不要写入简历。

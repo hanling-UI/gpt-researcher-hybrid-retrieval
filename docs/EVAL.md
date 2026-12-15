@@ -6,12 +6,12 @@
 
 ## 1. 检索评测口径与数据集
 
-- 数据集：`evals/datasets/queries_v1.json`，**35 条查询（v4）**，来自 5 份既有固定快照（RRF、BM25、rerank、chunk、中文分词）；2026-12-15 由 assistant 初标、韩玲复核确认：**16 条按复核建议修改、19 条保留**。
+- 数据集：`evals/datasets/queries_v1.json`，**35 条查询（v4）**，来自 5 份既有固定快照（RRF、BM25、rerank、chunk、中文分词）；2026-12-15 由 assistant 初标、开发者复核确认：**16 条按复核建议修改、19 条保留**。
 - 每条查询包含：`query_id/query/topic/time_range/gold_source_ids/required_facts/acceptable_synonyms/wrong_conclusions/annotator/labeled_at/snapshot/snapshot_version`，以及复核字段 `reviewed_by/reviewed_at/review_action`；
   - `gold_source_ids` 由快照中包含必需事实的页面 URL 派生；每条 `required_facts` 逐条校验为快照原文子串；
   - `time_range` 目前统一为“不限（固定快照）”，**没有做时间过滤实验**；
   - `acceptable_synonyms` 与 `wrong_conclusions` 已写入数据文件，**尚未进入自动指标**（词级事实覆盖不使用同义/反例）；
-  - 标注人：assistant（初标）；复核人：韩玲（16 条修改、19 条保留）；仍是合作复核，不是独立第三方盲标。
+  - 标注人：assistant（初标）；复核人：开发者（16 条修改、19 条保留）；仍是合作复核，不是独立第三方盲标。
 - 指标（`gpt_researcher/evidence/metrics.py`）：
   - **Recall@K（事实覆盖）** = 前 K 块中出现的必需事实 / 全部必需事实；
   - **MRR** = 第一个含任一事实的块的排名倒数；
@@ -74,7 +74,7 @@ python eval_retrieval_v2.py --with-embeddings   # 旧脚本：keyword/hybrid/hyb
 
 ## 5. 限制（必须一起报告）
 
-- 35 条查询/事实由 assistant 初标、韩玲复核（16 条修改、19 条保留），但不是独立第三方盲标；仍有选择偏差；
+- 35 条查询/事实由 assistant 初标、开发者复核（16 条修改、19 条保留），但不是独立第三方盲标；仍有选择偏差；
 - 事实覆盖按字面子串判定，不识别同义改写；`acceptable_synonyms` 尚未进入指标；
 - 没有做时间范围、无答案、易混淆概念、反例结论（`wrong_conclusions`）的实验；
 - 论断校验是词级重叠，**不做语义蕴含/矛盾判定，也不调用模型评审**；unsupported 不等于“事实错误”；
@@ -84,4 +84,4 @@ python eval_retrieval_v2.py --with-embeddings   # 旧脚本：keyword/hybrid/hyb
 
 ## 6. 历史口径
 
-本仓库早期文档中的“5 条查询、Top-1 最大余弦 0.712→0.764、压缩 93%”是改造前/早期版本的自建指标，样本过小且不能代表证据覆盖；新文档不再用它证明检索效果，仅保留在 `docs/EVAL.md` 历史说明与开发记录中。
+本仓库早期文档中的“5 条查询、Top-1 最大余弦 0.712→0.764、压缩 93%”是旧版/早期版本的自建指标，样本过小且不能代表证据覆盖；新文档不再用它证明检索效果，仅保留在 `docs/EVAL.md` 历史说明与开发记录中。

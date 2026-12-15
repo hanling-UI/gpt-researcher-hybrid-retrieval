@@ -1,8 +1,8 @@
 {
   "version": "v4",
-  "labeled_by": "assistant（初标）+ 韩玲（复核/确认修改；非独立第三方盲标）",
+  "labeled_by": "assistant（初标）+ 开发者（复核/确认修改；非独立第三方盲标）",
   "labeled_at": "2026-12-15",
-  "note": "35 条查询基于 5 份既有快照标注；assistant 初标、韩玲于 2026-12-15 复核并确认，16 条按复核建议修改（含 chunk_cost → chunk_strategy_impact），19 条保留。每条 required_fact 已校验为快照原文子串；仍未覆盖时间范围变化/无答案等类型，time_range 仅表示固定快照不限时间。",
+  "note": "35 条查询基于 5 份既有快照标注；assistant 初标、开发者于 2026-12-15 复核并确认，16 条按复核建议修改（含 chunk_cost → chunk_strategy_impact），19 条保留。每条 required_fact 已校验为快照原文子串；仍未覆盖时间范围变化/无答案等类型，time_range 仅表示固定快照不限时间。",
   "queries": [
     {
       "query_id": "bm25_what",
@@ -30,7 +30,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -61,7 +61,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -91,7 +91,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -121,7 +121,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -151,7 +151,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -182,7 +182,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -212,7 +212,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -244,7 +244,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -276,7 +276,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -308,7 +308,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -340,7 +340,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -371,7 +371,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -402,7 +402,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -433,7 +433,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -464,7 +464,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -496,7 +496,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -528,7 +528,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -559,7 +559,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -590,7 +590,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -624,7 +624,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -655,7 +655,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -692,7 +692,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -723,7 +723,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -756,7 +756,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -788,7 +788,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -822,7 +822,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -853,7 +853,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -885,7 +885,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -917,7 +917,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -949,7 +949,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -983,7 +983,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -1014,7 +1014,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -1046,7 +1046,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     },
@@ -1077,7 +1077,7 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "modified"
     },
@@ -1108,12 +1108,12 @@
       "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
-      "reviewed_by": "韩玲",
+      "reviewed_by": "开发者",
       "reviewed_at": "2026-12-15",
       "review_action": "kept"
     }
   ],
-  "reviewed_by": "韩玲",
+  "reviewed_by": "开发者",
   "reviewed_at": "2026-12-15",
   "review_status": "reviewed",
   "review_changes": 16,

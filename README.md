@@ -2,16 +2,25 @@
 > 本仓库在其基础上重构了 RAG 检索链路：数据清洗 → BM25 + 向量双路召回 → 手写 RRF 融合 → 重排截断。
 > 评测方法与结果见 [docs/EVAL.md](docs/EVAL.md)；架构见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)；失败案例见 [docs/FAILURES.md](docs/FAILURES.md)；限制见 [docs/LIMITS.md](docs/LIMITS.md)；**一页纸项目说明见 [docs/PROJECT.md](docs/PROJECT.md)**。
 
+## 项目概览
+
+- 检索：BM25 与向量双路召回，RRF 融合，qwen3-rerank 精排。
+- 证据：来源落库、论断校验、报告页内嵌证据、人工标注。
+- 工具：evidence_brief 由 5 个受控工具完成，带预算和 trace。
+- 评测：35 条查询、5 种配置、3 个预算档，固定快照可回放。
+- 实测：keyword Recall@3 0.8000，hybrid+rerank 0.7857；MRR 0.7571，nDCG 0.7752。
+- 权限：访问口令、每日限额、会话隔离、日志脱敏。
+
 ## 演示
 
-> **本仓库不提供公开演示实例**：每次研究都会调用付费模型接口（单次约 0.3 元），公开会被刷爆额度。
+> **本仓库不提供公开演示实例**：每次研究都会调用付费模型接口，单次约 0.3 元，公开会被刷爆额度。
 > 请在本地或自己的服务器上运行，使用你自己的 Key，步骤见下方「如何运行」。
 
 完整流程：输入问题 → 实时进度 → 生成报告 → 侧边栏切换会话 → 针对报告追问 → 导出 Word / Markdown / JSON。
 
 **1. 研究报告与导出**
 
-左上角 ☰ 是会话侧边栏（新建 / 切换 / 删除 / 搜索），底栏为四项导出：复制、Markdown、JSON 日志、Word。
+左上角 ☰ 是会话侧边栏，支持新建、切换、删除和搜索；底栏有四项导出：复制、Markdown、JSON 日志和 Word。
 
 ![主界面](docs/screenshots/main-ui.png)
 
@@ -21,7 +30,7 @@
 
 ![追问](docs/screenshots/chat-followup.png)
 
-**3. 导出 Word（浏览器内预览）**
+**3. 导出 Word**
 
 浏览器不能原生渲染 `.docx`，所以把同一份正文渲染成排版好的网页，顶部提供「下载 Word」与「打印 / 另存为 PDF」。
 
@@ -42,31 +51,31 @@ python main.py            # 打开 http://localhost:8000
 # 或在 PyCharm 中右键 run_server.py -> Run
 ```
 
-需要自己的 API Key（阿里云百炼或任意 OpenAI 兼容接口），不提供公共 Key。
+需要自己的 API Key，可使用阿里云百炼或其他 OpenAI 兼容接口；本仓库不提供公共 Key。
 
-**报告语言**：由 `.env` 的 `LANGUAGE` 控制（默认 `english`；本机已设为 `chinese`）。改完需重启服务。
+**报告语言**：由 `.env` 的 `LANGUAGE` 控制，默认 `english`。本机已设为 `chinese`，改完需要重启服务。
 
 ---
 
 ## 与上游的差异
 
-| 模块 | 上游 | 本二创 |
+| 模块 | 上游 | 本仓库 |
 |---|---|---|
 | 抓取后清洗 | 简单去噪 | `scraper/cleaning.py`：模板行过滤、跨页重复检测、元信息块裁剪、分块去重 |
-| 召回 | 单一向量或 keyword | **BM25（jieba 分词）+ 向量**双路召回，`context/hybrid.py` |
+| 召回 | 单一向量或 keyword | **BM25 与向量**双路召回，使用 jieba 分词，`context/hybrid.py` |
 | 融合 | 无 | **手写 RRF `1/(60+rank)`**，不做分数归一化 |
 | 重排 | 无 | `context/rerank.py`：Top20 → qwen3-rerank → **Top3** 送入模型 |
-| 证据存储 | 无 | `gpt_researcher/evidence/`：SQLite sources（URL 去重/哈希/状态）、chunk→source、research_runs、claims、annotations、tool traces |
-| 论断校验 | 无 | 报告按句拆论断 → `supported / unsupported / unverifiable`；报告页内嵌证据面板 + `/evidence/{id}` + 人工标注（支持/矛盾/无关，追加审计） |
-| 工具模式 | 无 | 新增报告类型 **evidence_brief**：search_sources → fetch_source → extract_evidence → verify_claim → export_brief（Pydantic 入参 / URL 限制 / 预算 / trace） |
+| 证据存储 | 无 | `gpt_researcher/evidence/`：SQLite sources 记录 URL 去重、内容哈希和抓取状态，chunk 对应 source，另有 research_runs、claims、annotations 与 tool traces |
+| 论断校验 | 无 | 报告按句拆论断 → `supported / unsupported / unverifiable`；报告页内嵌证据面板，另有 `/evidence/{id}` 页面；人工标注支持、矛盾、无关，追加审计 |
+| 工具模式 | 无 | 新增报告类型 **evidence_brief**：search_sources → fetch_source → extract_evidence → verify_claim → export_brief，带 Pydantic 入参、URL 限制、预算和 trace |
 | 评测 | 无 | **35 条查询 × 5 配置 × 3 预算档**固定快照回放；Recall@K/MRR/nDCG + 稳定性；`eval_replay.py` + `/eval-report` |
 | 前端 | 英文静态页 + Next.js | 中文静态页 + 会话侧边栏 + 报告页内嵌论断证据面板 + 评测回放页链接 |
-| 权限/隐私 | 访问口令 | 访问口令 + 每日限额 + 按浏览器会话 owner 隔离（报告/会话/导出/证据）+ 日志脱敏 |
-| 部署 | 需自行配置 | Render 一键部署 + 精简 Dockerfile；`run_server.bat/py` 本地一键（含日志复位） |
+| 权限/隐私 | 访问口令 | 访问口令、每日限额、按浏览器会话 owner 隔离报告、会话、导出和证据，日志脱敏 |
+| 部署 | 需自行配置 | Render 一键部署 + 精简 Dockerfile；`run_server.bat/py` 本地一键启动 |
 
 ## 检索链路
 
-![检索链路](docs/images/retrieval-pipeline.png)
+![检索链路](docs/diagrams/retrieval-pipeline.png)
 
 设计要点：
 
@@ -76,34 +85,36 @@ python main.py            # 打开 http://localhost:8000
 
 ## 证据工作台与工具模式
 
-![架构](docs/images/architecture.png)
+![架构](docs/diagrams/architecture.png)
 
-- **来源可追溯**：研究完成后把 sources/chunks 写入 SQLite（`data/research.db`）；chunk 稳定 ID、URL 去重、抓取状态/哈希；同一 URL 不会因为多次出现被当成多个证据；
-- **论断可校验**：报告按句拆论断，对照来源文本做**词级重叠**判定（不是语义蕴含、不是模型评审），结果 `supported / unsupported / unverifiable`；报告页内嵌面板可展开来源与原文片段；
+- **来源可追溯**：研究完成后把 sources 和 chunks 写入 SQLite 数据库 `data/research.db`。chunk 使用稳定 ID，URL 去重并记录抓取状态和内容哈希，同一 URL 不会被当作多个证据。
+- **论断可校验**：报告按句拆论断，对照来源文本做**词级重叠**判定。这是匹配判断，不是语义蕴含，也不是模型评审；结果为 `supported / unsupported / unverifiable`。报告页内嵌面板可展开来源与原文片段。
 - **人工可改判**：`/evidence/{id}` 与报告页支持人工标注「支持/矛盾/无关」，追加审计记录不覆盖历史；可导出为评测集；
-- **工具模式**：报告类型选「证据简报 · 工具模式」，走 `search_sources → fetch_source → extract_evidence → verify_claim → export_brief`，每次调用有预算与 trace（写入 `research_tool_calls`）；网页内容按 untrusted data 处理；
+- **工具模式**：报告类型选择「证据简报 · 工具模式」，流程为 `search_sources → fetch_source → extract_evidence → verify_claim → export_brief`。每次调用都有预算和 trace，写入 `research_tool_calls`；网页内容按不可信数据处理。
 - **评测回放**：`/eval-report` 展示各配置分数、预算档覆盖率、低覆盖/失败 query 与证据/检索轨迹。
 
-## 评测结果（2026-12-15，固定快照；完整口径见 docs/EVAL.md）
+## 评测结果
 
-指标：**Recall@K（K=3，块是否含必需事实，词级）/ MRR / nDCG@K**；预算实验为**截断后上下文的事实覆盖率**（1000/2000/4000 字符档）；成本只记上下文字符与调用次数，未计真实 API 费用。
+口径、原始结果和限制见 docs/EVAL.md。
+
+评测采用 K=3 的 Recall@K、MRR 和 nDCG@K，按块是否包含必需事实计算；同时比较截断到 1000、2000、4000 字符后的上下文事实覆盖率。成本只统计上下文字符和调用次数，不含真实 API 费用。
 
 | 配置 | Recall@3 | MRR | nDCG@3 | 平均延迟 |
 |---|---|---|---|---|
-| upstream_direct（不排序） | 1.0000 | 0.7714 | 0.8223 | 0.7ms |
+| upstream_direct 不排序 | 1.0000 | 0.7714 | 0.8223 | 0.7ms |
 | keyword | 0.8000 | 0.7381 | 0.7439 | 95.4ms |
 | embeddings | 0.8143 | 0.6429 | 0.6351 | 1881ms |
 | hybrid | 0.7429 | 0.6095 | 0.6512 | 913ms |
 | hybrid+rerank | 0.7857 | **0.7571** | **0.7752** | 1601ms |
 
-- 预算覆盖（1000/2000/4000 字符）：keyword 53.3%/75.7%/81.4%；embeddings 37.6%/78.6%/81.4%；hybrid 70.5%/74.3%/74.3%；hybrid+rerank 68.6%/78.6%/78.6%；
-- 两次固定快照运行：rank/预算指标最大绝对差 **0.0**；程序错误 0，低覆盖（1000 字符下覆盖=0）80 条；
-- **结论要如实说**：rerank 改善了 hybrid 内部排序（MRR 0.6095→0.7571、nDCG 0.6512→0.7752），hybrid+rerank 的 MRR/nDCG 也高于 keyword；但 **hybrid+rerank 的 Recall@3 0.7857 仍低于 keyword 0.8000（embeddings 0.8143 更高）**，**不能宣称“混合检索提升召回”**；
-- 旧 5 条查询的 Top-1 最大余弦/压缩 93% 只保留为历史基线（`docs/EVAL.md`），不再作为效果结论。数据集 35 条为 assistant 初标、韩玲复核确认（16 条按复核建议修改、19 条保留；v4，非独立第三方盲标）。
+- 预算覆盖按 1000、2000、4000 字符统计：keyword 53.3%、75.7%、81.4%；embeddings 37.6%、78.6%、81.4%；hybrid 70.5%、74.3%、74.3%；hybrid+rerank 68.6%、78.6%、78.6%。
+- 两次固定快照运行的 rank 与预算指标最大绝对差为 **0.0**；程序错误 0 条；1000 字符预算下覆盖为 0 的查询 80 条。
+- **结论**：rerank 改善了 hybrid 内部的排序，MRR 从 0.6095 升到 0.7571，nDCG 从 0.6512 升到 0.7752；hybrid+rerank 的 MRR 和 nDCG 也高于 keyword。但 hybrid+rerank 的 Recall@3 为 0.7857，仍低于 keyword 的 0.8000 和 embeddings 的 0.8143，因此不能宣称混合检索提升召回。
+- 旧 5 条查询的 Top-1 最大余弦和压缩 93% 只保留为历史基线，详见 `docs/EVAL.md`，不再作为效果结论。数据集 35 条由 assistant 初标、开发者复核确认，其中 16 条按复核建议修改、19 条保留；版本 v4，不是独立第三方盲标。
 
-## 部署（Render 免费层，可选）
+## 部署
 
-以下配置用于在本地或自有服务器部署（本项目不提供公开演示实例）。
+以下配置用于本地或自有服务器部署，本项目不提供公开演示实例。
 
 - Runtime：Docker（根目录 `Dockerfile`，含 pango / CJK 字体，去掉浏览器）
 - 环境变量：
@@ -127,7 +138,7 @@ LANGUAGE=chinese
 
 > ⚠️ **不要设置 `WEB_PROXY`**：云端容器访问不到你本机的代理，设了会导致所有抓取失败。
 
-### 访问控制（防止额度被刷）
+### 访问控制
 
 后端已内置两道闸，**不设 `ACCESS_PASSWORD` 时自动关闭**，本地开发不受影响：
 
@@ -142,22 +153,22 @@ LANGUAGE=chinese
 
 ## 成本说明
 
-- 每次研究约调用 4 类计费接口：`text-embedding-v4`（向量化）、`qwen3-rerank`（重排）、`qwen-flash/plus/max`（规划与写作）、Tavily（搜索）。
+- 每次研究约调用 4 类计费接口：`text-embedding-v4` 用于向量化，`qwen3-rerank` 用于重排，`qwen-flash/plus/max` 用于规划与写作，Tavily 用于搜索。
 - 用 `qwen-flash` 跑一次完整报告约 **0.05~0.1 元**；用 `qwen-max` 会高一个数量级。
 - 有了口令与每日上限，最坏情况：`DAILY_RESEARCH_LIMIT × 0.1` 元/天。
-- 想进一步省钱：`CONTEXT_FILTER=keyword`（不调 embedding）、`RERANK_BACKEND=none`（不调重排）、把 `max_search_results` 调小。
+- 想进一步省钱，可以把 `CONTEXT_FILTER` 设为 `keyword`，不调用 embedding；把 `RERANK_BACKEND` 设为 `none`，不调用重排；也可以把 `max_search_results` 调小。
 
 ## 已知限制
 
 - **PDF 慢**：WeasyPrint 在 0.1 核免费实例上渲染中文长报告需 1~3 分钟；已改为「点击时按需生成 + 轮询进度」，不会阻塞界面。
-- **会话持久化**：主存浏览器 `localStorage`，另存服务端 `data/sessions.json`；免费层无持久磁盘，重新部署会清空服务端那份（浏览器里的不受影响）。
-- **评测规模与结论**：35 条查询由 assistant 初标、韩玲复核确认（16 条按建议修改、19 条保留），不是独立第三方盲标；K=3 下 hybrid+rerank 的 Recall@3 0.7857 仍低于 keyword 0.8000（embeddings 0.8143 更高），因此不能宣称“混合检索提升召回”。检索回放有 5 种配置 × 3 个预算档与两次运行的稳定性对比，但依然不是显著性结论。
+- **会话持久化**：主存浏览器 `localStorage`，另存服务端 `data/sessions.json`；免费层无持久磁盘，重新部署会清空服务端那份，浏览器里的不受影响。
+- **评测规模与结论**：35 条查询由 assistant 初标、开发者复核确认，其中 16 条按建议修改、19 条保留，不是独立第三方盲标。K=3 时 hybrid+rerank 的 Recall@3 为 0.7857，仍低于 keyword 的 0.8000 和 embeddings 的 0.8143，因此不能宣称混合检索提升召回。检索回放覆盖 5 种配置、3 个预算档，并做了两次运行的稳定性对比，但依然不是显著性结论。
 - **论断校验是字面重叠**，不是语义蕴含/模型评审；`unsupported` 不等于事实错误；同义/反例字段尚未进入指标。
 - **工具模式样本小**：证据简报流程的真实运行是 3 个来源/10 条论断/19 次 trace 的单次验证，含 1 次抓取失败；不是规模化效果评测。
 - **归属基于浏览器会话 cookie**，不是账号体系；无 owner 的历史/演示数据对所有已登录会话共享可见。
 - **成本**只记录上下文预算/字符与调用次数，未按 token/真实 API 费用计量。
-- 上游完整测试集 99 failed/20 errors 为改造前既有问题（已在保护分支复现）。
-- **上游 CI 的 `imports` 作业**：`gpt_researcher/utils/logger.py` 顶层 `import click`，但上游 `requirements.txt` 未声明，`setup.py` 又排除了 `uvicorn`（本机靠它顺带装上 click），属上游遗留问题，与本二创无关。
+- 上游完整测试集在本机仍有 99 failed/20 errors，属于上游原有问题，已在保护分支复现。
+- **上游 CI 的 `imports` 作业**：`gpt_researcher/utils/logger.py` 顶层 `import click`，但上游 `requirements.txt` 未声明，`setup.py` 又排除了 `uvicorn`；本机依靠它顺带安装 click，属于上游遗留问题，与本仓库无关。
 
 ---
 
@@ -199,10 +210,10 @@ The agent produces detailed, factual, and unbiased research reports with citatio
 - Limited web sources in existing services lead to misinformation and shallow results.
 - Selective web sources can introduce bias into research tasks.
 
-## Demo（上游原版界面）
+## 上游演示
 
 > 下面是**上游原项目**的演示视频，用的是英文 Next.js 界面。
-> 本二创的界面是中文静态版（带会话侧边栏），请在页面顶部的在线 Demo 里体验。
+> 本仓库的界面是中文静态版，带会话侧边栏；本地运行方式见上方「如何运行」。
 
 <a href="https://www.youtube.com/watch?v=f60rlc_QCxE" target="_blank" rel="noopener">
   <img src="https://github.com/user-attachments/assets/ac2ec55f-b487-4b3f-ae6f-b8743ad296e4" alt="Demo video" width="800" target="_blank" />

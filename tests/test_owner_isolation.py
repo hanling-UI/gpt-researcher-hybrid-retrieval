@@ -58,6 +58,6 @@ def test_session_visibility_and_cookie_name():
     assert access.OWNER_COOKIE == "gptr_owner"
     assert _session_visible({"id": "s1", "_owner": "A"}, "A") is True
     assert _session_visible({"id": "s1", "_owner": "A"}, "B") is False
-    # 历史无 _owner 的会话对所有已登录会话可见（改造前是共享的）
+    # 历史无 _owner 的会话对所有已登录会话可见（历史上是共享的）
     assert _session_visible({"id": "s0"}, "local") is True
     assert _session_visible({"id": "s0"}, "B") is True

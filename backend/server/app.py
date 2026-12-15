@@ -486,7 +486,7 @@ def _save_sessions_file(items: list) -> None:
 
 def _session_visible(item: dict, owner: str) -> bool:
     stored = item.get("_owner")
-    # 历史/演示会话没有 owner：保持改造前的共享可见；带 owner 的会话互相隔离
+    # 历史/演示会话没有 owner：保持历史数据的共享可见；带 owner 的会话互相隔离
     return (not stored) or stored == owner
 
 

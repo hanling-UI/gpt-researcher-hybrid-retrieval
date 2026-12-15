@@ -9,7 +9,7 @@ class ReportStore:
 
     归属隔离：每条报告写入 `_owner`（浏览器会话 ID；未启用口令时为 "local"）。
     - 传入 owner 时，list/get/delete 只对同一 owner 可见；
-    - 没有 `_owner` 的历史/演示数据视为兼容的公开数据：任何已登录会话都能读（改造前的行为就是所有会话共享）；
+    - 没有 `_owner` 的历史/演示数据视为兼容的公开数据：任何已登录会话都能读（历史行为是所有会话共享）；
     - owner=None 表示内部调用不做过滤（保留旧调用方式，仅限服务端内部使用）。
     """
 
@@ -42,7 +42,7 @@ class ReportStore:
         if owner is None:
             return True
         stored = report.get("_owner")
-        # 历史/演示数据没有 owner：保持改造前的共享可见行为；带 owner 的会话数据互相隔离
+        # 历史/演示数据没有 owner：保持历史数据的共享可见行为；带 owner 的会话数据互相隔离
         return (not stored) or stored == owner
 
     async def list_reports(self, report_ids: List[str] | None = None,

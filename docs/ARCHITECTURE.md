@@ -1,12 +1,12 @@
-# 架构与流程（项目二，改造后）
+# 架构与流程
 
 日期：2026-12-15　分支：`feat/engineering-upgrade`
 
-> 图已按改造后的实现重画：
-> - 系统架构：[docs/images/architecture.png](images/architecture.png)
-> - 检索与证据链路：[docs/images/retrieval-pipeline.png](images/retrieval-pipeline.png)
+> 图表：
+> - 系统架构：[docs/diagrams/architecture.png](diagrams/architecture.png)
+> - 检索与证据链路：[docs/diagrams/retrieval-pipeline.png](diagrams/retrieval-pipeline.png)
 >
-> 图覆盖：研究/工具模式、SQLite 证据库、报告页内嵌证据面板、`/evidence/{id}`、`/eval-report`、检索配置与固定快照评测；不是改造前的旧图。
+> 图覆盖：研究/工具模式、SQLite 证据库、报告页内嵌证据面板、`/evidence/{id}`、`/eval-report`、检索配置与固定快照评测。
 
 ## 组件与职责
 
