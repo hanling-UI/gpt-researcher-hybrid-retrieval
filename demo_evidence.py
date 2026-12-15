@@ -21,12 +21,16 @@ REPORT = {
         "Kubernetes 的 Pod 可以自动扩容。"
     ),
     "orderedData": [
-        {"url": "https://example.com/rrf", "title": "RRF 融合说明",
-         "content": "RRF（Reciprocal Rank Fusion，倒数排名融合）不看原始分数，只看排名，"
-                    "公式是 1/(k+rank)，业界经验值 k=60。"},
-        {"url": "https://example.com/rerank", "title": "Rerank 重排",
-         "content": "Rerank 模型对初步检索到的文档结果进行精细化重新排序，"
-                    "通过查询-文档交叉分析提升相关性。"},
+        {"url": "https://developer.cloud.tencent.com/article/2710906",
+         "title": "混合检索RAG：多路召回+Reranker重排模型实战-腾讯云开发者社区",
+         "content": "RRF_score(d) = Σ 1 / (k + rank_i(d))。对文档 d，把它在每一路召回结果里的排名 rank_i 取倒数再累加，"
+                    "k 是个平滑常数（通常取 60），防止排名靠前的文档权重过大导致分数差距失真。"
+                    "排名越靠前，1/(k+rank) 越大，贡献越高。"},
+        {"url": "https://developer.cloud.tencent.com/article/2588231",
+         "title": "构建AI智能体：RAG超越语义搜索：如何用Rerank模型实现检索精度的大幅提升",
+         "content": "Rerank 模型通过执行更深入的“查询-文档”对交叉分析，专门针对“相关性”进行优化。"
+                    "为了提高召回率（Recall），我们通常会初始检索大量文档（K 值较大），"
+                    "但这其中必然包含许多不精确或冗余的文档；Rerank 适合对少量候选精排。"},
     ],
     "timestamp": 0,
     "chatMessages": [],
