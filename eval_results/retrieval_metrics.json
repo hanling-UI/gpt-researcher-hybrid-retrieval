@@ -1,186 +1,556 @@
 {
   "date": "2026-12-15",
   "dataset": "evals/datasets/queries_v1.json",
-  "dataset_version": "v1",
-  "sample_size": 5,
-  "k": 5,
+  "dataset_version": "v2",
+  "sample_size": 35,
+  "k": 3,
   "with_embeddings": true,
   "summary": {
     "keyword": {
-      "queries": 5,
-      "recall_at_k": 0.8667,
-      "mrr": 1.0,
-      "ndcg_at_k": 0.8744,
-      "avg_seconds": 0.216
+      "queries": 35,
+      "recall_at_k": 0.8429,
+      "mrr": 0.7667,
+      "ndcg_at_k": 0.7725,
+      "avg_seconds": 0.09
     },
     "hybrid": {
-      "queries": 5,
-      "recall_at_k": 0.6667,
-      "mrr": 1.0,
-      "ndcg_at_k": 1.0,
-      "avg_seconds": 0.907
+      "queries": 35,
+      "recall_at_k": 0.7286,
+      "mrr": 0.6381,
+      "ndcg_at_k": 0.6741,
+      "avg_seconds": 0.923
+    },
+    "hybrid+rerank": {
+      "queries": 35,
+      "recall_at_k": 0.7714,
+      "mrr": 0.7952,
+      "ndcg_at_k": 0.8014,
+      "avg_seconds": 1.521
     }
   },
   "rows": [
     {
-      "query_id": "rrf",
-      "query": "混合检索 RRF 怎么融合两路召回",
+      "query_id": "bm25_what",
+      "query": "BM25 是什么类型的检索模型",
       "mode": "keyword",
-      "seconds": 0.812,
+      "seconds": 0.718,
       "recall_at_k": 1.0,
       "mrr": 1.0,
-      "ndcg_at_k": 0.9675,
-      "chunks_used": 12,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 7,
       "facts_covered": [
-        true,
-        true,
         true
       ],
       "top_k_sources": [
-        "https://developer.cloud.tencent.com/article/2710906",
-        "https://developer.cloud.tencent.com/article/2710906",
-        "https://www.cnblogs.com/sxxs/p/19901652",
-        "https://www.cnblogs.com/sxxs/p/19901652",
-        "https://www.cnblogs.com/sxxs/p/19901652"
+        "https://cloud.baidu.com/article/1227977",
+        "https://www.53ai.com/news/RAG/2024080632561.html",
+        "https://cloud.baidu.com/article/1227977"
       ]
     },
     {
-      "query_id": "rrf",
-      "query": "混合检索 RRF 怎么融合两路召回",
+      "query_id": "bm25_what",
+      "query": "BM25 是什么类型的检索模型",
       "mode": "hybrid",
-      "seconds": 1.099,
-      "recall_at_k": 0.3333,
+      "seconds": 0.891,
+      "recall_at_k": 1.0,
       "mrr": 1.0,
       "ndcg_at_k": 1.0,
       "chunks_used": 3,
       "facts_covered": [
-        true,
-        false,
-        false
+        true
       ],
       "top_k_sources": [
-        "https://developer.cloud.tencent.com/article/2710906",
-        "https://developer.cloud.tencent.com/article/2710906",
-        "https://www.cnblogs.com/sxxs/p/19901652"
+        "https://cloud.baidu.com/article/1227977",
+        "https://www.53ai.com/news/RAG/2024080632561.html",
+        "https://cloud.baidu.com/article/1227977"
       ]
     },
     {
-      "query_id": "bm25",
-      "query": "BM25 和向量检索有什么区别",
-      "mode": "keyword",
-      "seconds": 0.032,
-      "recall_at_k": 0.6667,
-      "mrr": 1.0,
-      "ndcg_at_k": 0.6508,
-      "chunks_used": 7,
+      "query_id": "bm25_what",
+      "query": "BM25 是什么类型的检索模型",
+      "mode": "hybrid+rerank",
+      "seconds": 1.284,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
       "facts_covered": [
-        true,
-        true,
         false
       ],
       "top_k_sources": [
-        "https://cloud.baidu.com/article/1227977",
         "https://www.53ai.com/news/RAG/2024080632561.html",
-        "https://cloud.baidu.com/article/1227977",
-        "https://www.53ai.com/news/RAG/2024080632561.html",
+        "https://www.cnblogs.com/ExMan/p/18762905",
         "https://www.53ai.com/news/RAG/2024080632561.html"
       ]
     },
     {
-      "query_id": "bm25",
-      "query": "BM25 和向量检索有什么区别",
+      "query_id": "bm25_terms",
+      "query": "BM25 怎么衡量词的重要性",
+      "mode": "keyword",
+      "seconds": 0.031,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 2,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://cloud.baidu.com/article/1227977",
+        "https://www.cnblogs.com/ExMan/p/18762905"
+      ]
+    },
+    {
+      "query_id": "bm25_terms",
+      "query": "BM25 怎么衡量词的重要性",
       "mode": "hybrid",
-      "seconds": 0.716,
-      "recall_at_k": 0.6667,
+      "seconds": 1.055,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6934,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://cloud.baidu.com/article/1227977",
+        "https://www.53ai.com/news/RAG/2024080632561.html"
+      ]
+    },
+    {
+      "query_id": "bm25_terms",
+      "query": "BM25 怎么衡量词的重要性",
+      "mode": "hybrid+rerank",
+      "seconds": 1.318,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false,
+        true
+      ],
+      "top_k_sources": [
+        "https://www.53ai.com/news/RAG/2024080632561.html",
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://www.53ai.com/news/RAG/2024080632561.html"
+      ]
+    },
+    {
+      "query_id": "bm25_sem",
+      "query": "语义向量检索用什么相似度衡量相关性",
+      "mode": "keyword",
+      "seconds": 0.032,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://www.53ai.com/news/RAG/2024080632561.html",
+        "https://cloud.baidu.com/article/1227977"
+      ]
+    },
+    {
+      "query_id": "bm25_sem",
+      "query": "语义向量检索用什么相似度衡量相关性",
+      "mode": "hybrid",
+      "seconds": 0.837,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://cloud.baidu.com/article/1227977",
+        "https://www.cnblogs.com/ExMan/p/18762905"
+      ]
+    },
+    {
+      "query_id": "bm25_sem",
+      "query": "语义向量检索用什么相似度衡量相关性",
+      "mode": "hybrid+rerank",
+      "seconds": 1.548,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://cloud.baidu.com/article/1227977",
+        "https://www.53ai.com/news/RAG/2024080632561.html"
+      ]
+    },
+    {
+      "query_id": "bm25_scene",
+      "query": "BM25 更适合什么场景",
+      "mode": "keyword",
+      "seconds": 0.031,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 2,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://cloud.baidu.com/article/1227977"
+      ]
+    },
+    {
+      "query_id": "bm25_scene",
+      "query": "BM25 更适合什么场景",
+      "mode": "hybrid",
+      "seconds": 0.647,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://cloud.baidu.com/article/1227977"
+      ]
+    },
+    {
+      "query_id": "bm25_scene",
+      "query": "BM25 更适合什么场景",
+      "mode": "hybrid+rerank",
+      "seconds": 1.218,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://cloud.baidu.com/article/1227977"
+      ]
+    },
+    {
+      "query_id": "bm25_limit",
+      "query": "BM25 的效果受哪些因素影响",
+      "mode": "keyword",
+      "seconds": 0.034,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 1,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://cloud.baidu.com/article/1227977"
+      ]
+    },
+    {
+      "query_id": "bm25_limit",
+      "query": "BM25 的效果受哪些因素影响",
+      "mode": "hybrid",
+      "seconds": 1.087,
+      "recall_at_k": 1.0,
       "mrr": 1.0,
       "ndcg_at_k": 1.0,
       "chunks_used": 3,
       "facts_covered": [
         true,
+        true
+      ],
+      "top_k_sources": [
+        "https://cloud.baidu.com/article/1227977",
+        "https://cloud.baidu.com/article/1227977",
+        "https://cloud.baidu.com/article/1227977"
+      ]
+    },
+    {
+      "query_id": "bm25_limit",
+      "query": "BM25 的效果受哪些因素影响",
+      "mode": "hybrid+rerank",
+      "seconds": 1.361,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
         true,
+        true
+      ],
+      "top_k_sources": [
+        "https://cloud.baidu.com/article/1227977",
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://www.53ai.com/news/RAG/2024080632561.html"
+      ]
+    },
+    {
+      "query_id": "bm25_choose",
+      "query": "BM25 和语义向量检索怎么选",
+      "mode": "keyword",
+      "seconds": 0.03,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309,
+      "chunks_used": 7,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://cloud.baidu.com/article/1227977",
+        "https://cloud.baidu.com/article/1227977",
+        "https://www.53ai.com/news/RAG/2024080632561.html"
+      ]
+    },
+    {
+      "query_id": "bm25_choose",
+      "query": "BM25 和语义向量检索怎么选",
+      "mode": "hybrid",
+      "seconds": 0.721,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false,
         false
       ],
       "top_k_sources": [
         "https://cloud.baidu.com/article/1227977",
+        "https://cloud.baidu.com/article/1227977",
+        "https://www.cnblogs.com/ExMan/p/18762905"
+      ]
+    },
+    {
+      "query_id": "bm25_choose",
+      "query": "BM25 和语义向量检索怎么选",
+      "mode": "hybrid+rerank",
+      "seconds": 1.538,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false,
+        false
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://www.53ai.com/news/RAG/2024080632561.html",
+        "https://cloud.baidu.com/article/1227977"
+      ]
+    },
+    {
+      "query_id": "bm25_impl",
+      "query": "BM25 实现起来复杂吗",
+      "mode": "keyword",
+      "seconds": 0.03,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309,
+      "chunks_used": 5,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://www.53ai.com/news/RAG/2024080632561.html",
+        "https://cloud.baidu.com/article/1227977",
+        "https://www.53ai.com/news/RAG/2024080632561.html"
+      ]
+    },
+    {
+      "query_id": "bm25_impl",
+      "query": "BM25 实现起来复杂吗",
+      "mode": "hybrid",
+      "seconds": 0.721,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false
+      ],
+      "top_k_sources": [
+        "https://www.53ai.com/news/RAG/2024080632561.html",
+        "https://www.cnblogs.com/ExMan/p/18762905",
+        "https://www.53ai.com/news/RAG/2024080632561.html"
+      ]
+    },
+    {
+      "query_id": "bm25_impl",
+      "query": "BM25 实现起来复杂吗",
+      "mode": "hybrid+rerank",
+      "seconds": 1.479,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/ExMan/p/18762905",
         "https://www.53ai.com/news/RAG/2024080632561.html",
         "https://www.cnblogs.com/ExMan/p/18762905"
       ]
     },
     {
-      "query_id": "rerank",
-      "query": "rerank 重排模型在 RAG 里怎么用",
+      "query_id": "chunk_balance",
+      "query": "chunk 太大或太小分别有什么问题",
       "mode": "keyword",
-      "seconds": 0.047,
-      "recall_at_k": 0.6667,
-      "mrr": 1.0,
-      "ndcg_at_k": 0.7537,
-      "chunks_used": 8,
-      "facts_covered": [
-        true,
-        true,
-        false
-      ],
-      "top_k_sources": [
-        "https://developer.cloud.tencent.com/article/2588231",
-        "https://developer.cloud.tencent.com/article/2588231",
-        "https://juejin.cn/post/7507564752434167845",
-        "https://juejin.cn/post/7507564752434167845",
-        "https://developer.cloud.tencent.com/article/2588231"
-      ]
-    },
-    {
-      "query_id": "rerank",
-      "query": "rerank 重排模型在 RAG 里怎么用",
-      "mode": "hybrid",
-      "seconds": 0.817,
-      "recall_at_k": 0.6667,
-      "mrr": 1.0,
-      "ndcg_at_k": 1.0,
-      "chunks_used": 3,
-      "facts_covered": [
-        true,
-        true,
-        false
-      ],
-      "top_k_sources": [
-        "https://juejin.cn/post/7507564752434167845",
-        "https://juejin.cn/post/7507564752434167845",
-        "https://juejin.cn/post/7507564752434167845"
-      ]
-    },
-    {
-      "query_id": "chunk",
-      "query": "RAG 文本分块 chunk 大小怎么定",
-      "mode": "keyword",
-      "seconds": 0.053,
+      "seconds": 0.052,
       "recall_at_k": 1.0,
       "mrr": 1.0,
       "ndcg_at_k": 1.0,
-      "chunks_used": 12,
+      "chunks_used": 4,
       "facts_covered": [
-        true,
         true,
         true
       ],
       "top_k_sources": [
         "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
         "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_balance",
+      "query": "chunk 太大或太小分别有什么问题",
+      "mode": "hybrid",
+      "seconds": 0.887,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_balance",
+      "query": "chunk 太大或太小分别有什么问题",
+      "mode": "hybrid+rerank",
+      "seconds": 1.406,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md"
+      ]
+    },
+    {
+      "query_id": "chunk_window",
+      "query": "bge-base-zh-v1.5 的上下文窗口是多少",
+      "mode": "keyword",
+      "seconds": 0.053,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 1,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md"
+      ]
+    },
+    {
+      "query_id": "chunk_window",
+      "query": "bge-base-zh-v1.5 的上下文窗口是多少",
+      "mode": "hybrid",
+      "seconds": 0.782,
+      "recall_at_k": 1.0,
+      "mrr": 0.3333,
+      "ndcg_at_k": 0.5,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
         "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
         "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
         "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md"
       ]
     },
     {
-      "query_id": "chunk",
-      "query": "RAG 文本分块 chunk 大小怎么定",
-      "mode": "hybrid",
-      "seconds": 0.848,
-      "recall_at_k": 0.6667,
+      "query_id": "chunk_window",
+      "query": "bge-base-zh-v1.5 的上下文窗口是多少",
+      "mode": "hybrid+rerank",
+      "seconds": 1.318,
+      "recall_at_k": 1.0,
       "mrr": 1.0,
       "ndcg_at_k": 1.0,
       "chunks_used": 3,
       "facts_covered": [
         true,
+        true
+      ],
+      "top_k_sources": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_why_not_big",
+      "query": "为什么 chunk 不是越大越好",
+      "mode": "keyword",
+      "seconds": 0.054,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 1,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md"
+      ]
+    },
+    {
+      "query_id": "chunk_why_not_big",
+      "query": "为什么 chunk 不是越大越好",
+      "mode": "hybrid",
+      "seconds": 0.854,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
         false,
         true
       ],
@@ -191,32 +561,673 @@
       ]
     },
     {
-      "query_id": "zh",
-      "query": "中文分词对关键词检索的影响",
+      "query_id": "chunk_why_not_big",
+      "query": "为什么 chunk 不是越大越好",
+      "mode": "hybrid+rerank",
+      "seconds": 1.435,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false,
+        true
+      ],
+      "top_k_sources": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_fixed",
+      "query": "什么是固定大小分块",
       "mode": "keyword",
-      "seconds": 0.134,
+      "seconds": 0.053,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 4,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md"
+      ]
+    },
+    {
+      "query_id": "chunk_fixed",
+      "query": "什么是固定大小分块",
+      "mode": "hybrid",
+      "seconds": 0.773,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        false
+      ],
+      "top_k_sources": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md"
+      ]
+    },
+    {
+      "query_id": "chunk_fixed",
+      "query": "什么是固定大小分块",
+      "mode": "hybrid+rerank",
+      "seconds": 1.693,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md"
+      ]
+    },
+    {
+      "query_id": "chunk_what",
+      "query": "Chunking 是什么",
+      "mode": "keyword",
+      "seconds": 0.052,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309,
+      "chunks_used": 13,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_what",
+      "query": "Chunking 是什么",
+      "mode": "hybrid",
+      "seconds": 0.763,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_what",
+      "query": "Chunking 是什么",
+      "mode": "hybrid+rerank",
+      "seconds": 1.449,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_llm_long",
+      "query": "LLM 处理很长上下文时有什么倾向",
+      "mode": "keyword",
+      "seconds": 0.065,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 6,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_llm_long",
+      "query": "LLM 处理很长上下文时有什么倾向",
+      "mode": "hybrid",
+      "seconds": 0.757,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_llm_long",
+      "query": "LLM 处理很长上下文时有什么倾向",
+      "mode": "hybrid+rerank",
+      "seconds": 1.429,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_cost",
+      "query": "chunk 过大为什么会增加成本",
+      "mode": "keyword",
+      "seconds": 0.054,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 2,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_cost",
+      "query": "chunk 过大为什么会增加成本",
+      "mode": "hybrid",
+      "seconds": 0.928,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "chunk_cost",
+      "query": "chunk 过大为什么会增加成本",
+      "mode": "hybrid+rerank",
+      "seconds": 1.323,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9197,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9"
+      ]
+    },
+    {
+      "query_id": "rerank_role",
+      "query": "Rerank 在 RAG 里起什么作用",
+      "mode": "keyword",
+      "seconds": 0.046,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 2,
+      "facts_covered": [
+        false
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845",
+        "https://juejin.cn/post/7507564752434167845"
+      ]
+    },
+    {
+      "query_id": "rerank_role",
+      "query": "Rerank 在 RAG 里起什么作用",
+      "mode": "hybrid",
+      "seconds": 0.852,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845",
+        "https://juejin.cn/post/7507564752434167845",
+        "https://developer.cloud.tencent.com/article/2588231"
+      ]
+    },
+    {
+      "query_id": "rerank_role",
+      "query": "Rerank 在 RAG 里起什么作用",
+      "mode": "hybrid+rerank",
+      "seconds": 1.46,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://juejin.cn/post/7507564752434167845"
+      ]
+    },
+    {
+      "query_id": "rerank_vs_bi",
+      "query": "Rerank 模型和 Bi-Encoder 有什么不同",
+      "mode": "keyword",
+      "seconds": 0.047,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 2,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://developer.cloud.tencent.com/article/2588231"
+      ]
+    },
+    {
+      "query_id": "rerank_vs_bi",
+      "query": "Rerank 模型和 Bi-Encoder 有什么不同",
+      "mode": "hybrid",
+      "seconds": 1.173,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false,
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://www.woshipm.com/ai/6270488.html"
+      ]
+    },
+    {
+      "query_id": "rerank_vs_bi",
+      "query": "Rerank 模型和 Bi-Encoder 有什么不同",
+      "mode": "hybrid+rerank",
+      "seconds": 1.397,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false,
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://developer.cloud.tencent.com/article/2588231"
+      ]
+    },
+    {
+      "query_id": "rerank_flow",
+      "query": "Rerank 在 RAG 流程中的位置",
+      "mode": "keyword",
+      "seconds": 0.046,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 4,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://juejin.cn/post/7507564752434167845",
+        "https://juejin.cn/post/7507564752434167845"
+      ]
+    },
+    {
+      "query_id": "rerank_flow",
+      "query": "Rerank 在 RAG 流程中的位置",
+      "mode": "hybrid",
+      "seconds": 1.139,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://juejin.cn/post/7507564752434167845"
+      ]
+    },
+    {
+      "query_id": "rerank_flow",
+      "query": "Rerank 在 RAG 流程中的位置",
+      "mode": "hybrid+rerank",
+      "seconds": 1.337,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845",
+        "https://juejin.cn/post/7507564752434167845",
+        "https://developer.cloud.tencent.com/article/2588231"
+      ]
+    },
+    {
+      "query_id": "rerank_recall",
+      "query": "初始检索一般召回多少文档给 Rerank",
+      "mode": "keyword",
+      "seconds": 0.048,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 7,
+      "facts_covered": [
+        false
+      ],
+      "top_k_sources": [
+        "https://www.woshipm.com/ai/6270488.html",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://developer.cloud.tencent.com/article/2588231"
+      ]
+    },
+    {
+      "query_id": "rerank_recall",
+      "query": "初始检索一般召回多少文档给 Rerank",
+      "mode": "hybrid",
+      "seconds": 0.894,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://developer.cloud.tencent.com/article/2588231"
+      ]
+    },
+    {
+      "query_id": "rerank_recall",
+      "query": "初始检索一般召回多少文档给 Rerank",
+      "mode": "hybrid+rerank",
+      "seconds": 1.663,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://developer.cloud.tencent.com/article/2588231"
+      ]
+    },
+    {
+      "query_id": "rerank_topn",
+      "query": "Rerank 之后选多少个文档",
+      "mode": "keyword",
+      "seconds": 0.048,
       "recall_at_k": 1.0,
       "mrr": 1.0,
       "ndcg_at_k": 1.0,
       "chunks_used": 10,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://developer.cloud.tencent.com/article/2588231"
+      ]
+    },
+    {
+      "query_id": "rerank_topn",
+      "query": "Rerank 之后选多少个文档",
+      "mode": "hybrid",
+      "seconds": 0.782,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://juejin.cn/post/7507564752434167845",
+        "https://juejin.cn/post/7507564752434167845"
+      ]
+    },
+    {
+      "query_id": "rerank_topn",
+      "query": "Rerank 之后选多少个文档",
+      "mode": "hybrid+rerank",
+      "seconds": 1.448,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://developer.cloud.tencent.com/article/2588231"
+      ]
+    },
+    {
+      "query_id": "rerank_models",
+      "query": "常见的 Rerank 模型有哪些",
+      "mode": "keyword",
+      "seconds": 0.047,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 1,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845"
+      ]
+    },
+    {
+      "query_id": "rerank_models",
+      "query": "常见的 Rerank 模型有哪些",
+      "mode": "hybrid",
+      "seconds": 0.805,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6934,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://www.woshipm.com/ai/6270488.html",
+        "https://juejin.cn/post/7507564752434167845",
+        "https://juejin.cn/post/7507564752434167845"
+      ]
+    },
+    {
+      "query_id": "rerank_models",
+      "query": "常见的 Rerank 模型有哪些",
+      "mode": "hybrid+rerank",
+      "seconds": 1.712,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://juejin.cn/post/7507564752434167845"
+      ]
+    },
+    {
+      "query_id": "rerank_bge",
+      "query": "bge-reranker-v2-m3 是什么",
+      "mode": "keyword",
+      "seconds": 0.047,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://developer.cloud.tencent.com/article/2588231"
+      ]
+    },
+    {
+      "query_id": "rerank_bge",
+      "query": "bge-reranker-v2-m3 是什么",
+      "mode": "hybrid",
+      "seconds": 0.768,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://juejin.cn/post/7507564752434167845",
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://www.woshipm.com/ai/6270488.html"
+      ]
+    },
+    {
+      "query_id": "rerank_bge",
+      "query": "bge-reranker-v2-m3 是什么",
+      "mode": "hybrid+rerank",
+      "seconds": 1.524,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://juejin.cn/post/7507564752434167845",
+        "https://developer.cloud.tencent.com/article/2588231"
+      ]
+    },
+    {
+      "query_id": "rrf_full",
+      "query": "RRF 的全称和核心思路",
+      "mode": "keyword",
+      "seconds": 0.085,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 4,
       "facts_covered": [
         true,
         true,
         true
       ],
       "top_k_sources": [
-        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm",
-        "https://www.jos.org.cn/1000-9825/17/356.pdf",
-        "http://staff.ustc.edu.cn/~tongxu/webinfo/slides/3.pdf",
-        "https://patents.google.com/patent/CN103678684A/zh",
-        "https://patents.google.com/patent/CN103678684A/zh"
+        "https://www.cnblogs.com/sxxs/p/19901652",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter4/11_hybrid_search.md"
       ]
     },
     {
-      "query_id": "zh",
-      "query": "中文分词对关键词检索的影响",
+      "query_id": "rrf_full",
+      "query": "RRF 的全称和核心思路",
       "mode": "hybrid",
-      "seconds": 1.056,
+      "seconds": 1.089,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9197,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/sxxs/p/19901652",
+        "https://www.cnblogs.com/sxxs/p/19901652",
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "rrf_full",
+      "query": "RRF 的全称和核心思路",
+      "mode": "hybrid+rerank",
+      "seconds": 1.581,
       "recall_at_k": 1.0,
       "mrr": 1.0,
       "ndcg_at_k": 1.0,
@@ -227,9 +1238,730 @@
         true
       ],
       "top_k_sources": [
+        "https://www.cnblogs.com/sxxs/p/19901652",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://www.cnblogs.com/sxxs/p/19901652"
+      ]
+    },
+    {
+      "query_id": "rrf_formula",
+      "query": "RRF 的分数公式",
+      "mode": "keyword",
+      "seconds": 0.09,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.3869,
+      "chunks_used": 4,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/sxxs/p/19901652",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://help.aliyun.com/zh/lindorm/user-guide/full-text-vector-hybrid-retrieval"
+      ]
+    },
+    {
+      "query_id": "rrf_formula",
+      "query": "RRF 的分数公式",
+      "mode": "hybrid",
+      "seconds": 0.833,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://www.cnblogs.com/sxxs/p/19901652",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "rrf_formula",
+      "query": "RRF 的分数公式",
+      "mode": "hybrid+rerank",
+      "seconds": 1.575,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter4/11_hybrid_search.md"
+      ]
+    },
+    {
+      "query_id": "rrf_k",
+      "query": "RRF 的 k 一般取多少",
+      "mode": "keyword",
+      "seconds": 0.084,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 1,
+      "facts_covered": [
+        false
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "rrf_k",
+      "query": "RRF 的 k 一般取多少",
+      "mode": "hybrid",
+      "seconds": 0.775,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false
+      ],
+      "top_k_sources": [
+        "https://help.aliyun.com/zh/lindorm/user-guide/full-text-vector-hybrid-retrieval",
+        "https://help.aliyun.com/zh/lindorm/user-guide/full-text-vector-hybrid-retrieval",
+        "https://www.cnblogs.com/sxxs/p/19901652"
+      ]
+    },
+    {
+      "query_id": "rrf_k",
+      "query": "RRF 的 k 一般取多少",
+      "mode": "hybrid+rerank",
+      "seconds": 1.444,
+      "recall_at_k": 1.0,
+      "mrr": 0.3333,
+      "ndcg_at_k": 0.5,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter4/11_hybrid_search.md",
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "rrf_range",
+      "query": "为什么 RRF 不直接用原始分数",
+      "mode": "keyword",
+      "seconds": 0.086,
+      "recall_at_k": 0.5,
+      "mrr": 0.3333,
+      "ndcg_at_k": 0.3066,
+      "chunks_used": 4,
+      "facts_covered": [
+        false,
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://www.cnblogs.com/sxxs/p/19901652",
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "rrf_range",
+      "query": "为什么 RRF 不直接用原始分数",
+      "mode": "hybrid",
+      "seconds": 0.91,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false,
+        false
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://www.cnblogs.com/sxxs/p/19901652",
+        "https://www.cnblogs.com/sxxs/p/19901652"
+      ]
+    },
+    {
+      "query_id": "rrf_range",
+      "query": "为什么 RRF 不直接用原始分数",
+      "mode": "hybrid+rerank",
+      "seconds": 1.648,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        false
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://www.cnblogs.com/sxxs/p/19901652"
+      ]
+    },
+    {
+      "query_id": "rrf_k_effect",
+      "query": "k 太小或太大对 RRF 有什么影响",
+      "mode": "keyword",
+      "seconds": 0.085,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 4,
+      "facts_covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "rrf_k_effect",
+      "query": "k 太小或太大对 RRF 有什么影响",
+      "mode": "hybrid",
+      "seconds": 0.925,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://help.aliyun.com/zh/lindorm/user-guide/full-text-vector-hybrid-retrieval",
+        "https://www.cnblogs.com/sxxs/p/19901652"
+      ]
+    },
+    {
+      "query_id": "rrf_k_effect",
+      "query": "k 太小或太大对 RRF 有什么影响",
+      "mode": "hybrid+rerank",
+      "seconds": 1.487,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter4/11_hybrid_search.md",
+        "https://www.cnblogs.com/sxxs/p/19901652"
+      ]
+    },
+    {
+      "query_id": "rrf_gap",
+      "query": "纯关键词检索在口语化提问上的召回差距",
+      "mode": "keyword",
+      "seconds": 0.084,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 1,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "rrf_gap",
+      "query": "纯关键词检索在口语化提问上的召回差距",
+      "mode": "hybrid",
+      "seconds": 0.794,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "rrf_gap",
+      "query": "纯关键词检索在口语化提问上的召回差距",
+      "mode": "hybrid+rerank",
+      "seconds": 1.579,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "rrf_why_not_concat",
+      "query": "多路召回结果为什么不能直接拼接",
+      "mode": "keyword",
+      "seconds": 0.084,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 6,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "rrf_why_not_concat",
+      "query": "多路召回结果为什么不能直接拼接",
+      "mode": "hybrid",
+      "seconds": 0.83,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "rrf_why_not_concat",
+      "query": "多路召回结果为什么不能直接拼接",
+      "mode": "hybrid+rerank",
+      "seconds": 1.858,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://developer.cloud.tencent.com/article/2710906"
+      ]
+    },
+    {
+      "query_id": "zh_rank",
+      "query": "中文分词对搜索结果排序有什么影响",
+      "mode": "keyword",
+      "seconds": 0.134,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 6,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
         "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm"
+      ]
+    },
+    {
+      "query_id": "zh_rank",
+      "query": "中文分词对搜索结果排序有什么影响",
+      "mode": "hybrid",
+      "seconds": 1.148,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://www.jos.org.cn/1000-9825/17/356.pdf"
+      ]
+    },
+    {
+      "query_id": "zh_rank",
+      "query": "中文分词对搜索结果排序有什么影响",
+      "mode": "hybrid+rerank",
+      "seconds": 1.682,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://www.jos.org.cn/1000-9825/17/356.pdf"
+      ]
+    },
+    {
+      "query_id": "zh_benefit",
+      "query": "中文分词能带来哪些优化",
+      "mode": "keyword",
+      "seconds": 0.131,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 10,
+      "facts_covered": [
+        false,
+        false
+      ],
+      "top_k_sources": [
+        "https://www.jos.org.cn/1000-9825/17/356.pdf",
         "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm",
         "https://www.jos.org.cn/1000-9825/17/356.pdf"
+      ]
+    },
+    {
+      "query_id": "zh_benefit",
+      "query": "中文分词能带来哪些优化",
+      "mode": "hybrid",
+      "seconds": 1.175,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://www.jos.org.cn/1000-9825/17/356.pdf",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://www.jos.org.cn/1000-9825/17/356.pdf"
+      ]
+    },
+    {
+      "query_id": "zh_benefit",
+      "query": "中文分词能带来哪些优化",
+      "mode": "hybrid+rerank",
+      "seconds": 1.631,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm"
+      ]
+    },
+    {
+      "query_id": "zh_steps",
+      "query": "中文分词系统的实现步骤",
+      "mode": "keyword",
+      "seconds": 0.129,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.5307,
+      "chunks_used": 9,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm"
+      ]
+    },
+    {
+      "query_id": "zh_steps",
+      "query": "中文分词系统的实现步骤",
+      "mode": "hybrid",
+      "seconds": 1.017,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ]
+    },
+    {
+      "query_id": "zh_steps",
+      "query": "中文分词系统的实现步骤",
+      "mode": "hybrid+rerank",
+      "seconds": 1.705,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true,
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm"
+      ]
+    },
+    {
+      "query_id": "zh_atomic",
+      "query": "什么是原子分词",
+      "mode": "keyword",
+      "seconds": 0.13,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 2,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ]
+    },
+    {
+      "query_id": "zh_atomic",
+      "query": "什么是原子分词",
+      "mode": "hybrid",
+      "seconds": 1.224,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ]
+    },
+    {
+      "query_id": "zh_atomic",
+      "query": "什么是原子分词",
+      "mode": "hybrid+rerank",
+      "seconds": 1.672,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ]
+    },
+    {
+      "query_id": "zh_methods",
+      "query": "分词常用哪些方法",
+      "mode": "keyword",
+      "seconds": 0.132,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 11,
+      "facts_covered": [
+        false,
+        false
+      ],
+      "top_k_sources": [
+        "https://www.jos.org.cn/1000-9825/17/356.pdf",
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm",
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm"
+      ]
+    },
+    {
+      "query_id": "zh_methods",
+      "query": "分词常用哪些方法",
+      "mode": "hybrid",
+      "seconds": 1.247,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false,
+        false
+      ],
+      "top_k_sources": [
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm",
+        "https://www.jos.org.cn/1000-9825/17/356.pdf",
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm"
+      ]
+    },
+    {
+      "query_id": "zh_methods",
+      "query": "分词常用哪些方法",
+      "mode": "hybrid+rerank",
+      "seconds": 1.714,
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        false,
+        false
+      ],
+      "top_k_sources": [
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm",
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm",
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ]
+    },
+    {
+      "query_id": "zh_dict",
+      "query": "基于词典的分词速度怎么样",
+      "mode": "keyword",
+      "seconds": 0.132,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 14,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://www.jos.org.cn/1000-9825/17/356.pdf"
+      ]
+    },
+    {
+      "query_id": "zh_dict",
+      "query": "基于词典的分词速度怎么样",
+      "mode": "hybrid",
+      "seconds": 1.042,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://www.jos.org.cn/1000-9825/17/356.pdf"
+      ]
+    },
+    {
+      "query_id": "zh_dict",
+      "query": "基于词典的分词速度怎么样",
+      "mode": "hybrid+rerank",
+      "seconds": 1.652,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://www.jos.org.cn/1000-9825/17/356.pdf",
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ]
+    },
+    {
+      "query_id": "zh_sem",
+      "query": "中文分词对语义理解有什么作用",
+      "mode": "keyword",
+      "seconds": 0.13,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9197,
+      "chunks_used": 4,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm",
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ]
+    },
+    {
+      "query_id": "zh_sem",
+      "query": "中文分词对语义理解有什么作用",
+      "mode": "hybrid",
+      "seconds": 1.192,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm"
+      ]
+    },
+    {
+      "query_id": "zh_sem",
+      "query": "中文分词对语义理解有什么作用",
+      "mode": "hybrid+rerank",
+      "seconds": 1.65,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "chunks_used": 3,
+      "facts_covered": [
+        true
+      ],
+      "top_k_sources": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://patents.google.com/patent/CN103678684A/zh"
       ]
     }
   ]

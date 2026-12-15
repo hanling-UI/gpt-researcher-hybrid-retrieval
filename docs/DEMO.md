@@ -1,0 +1,40 @@
+# 演示与复现（项目一，5–8 分钟版）
+
+## 启动
+
+```bash
+cd D:\项目\gpt-researcher-hybrid-retrieval
+# 可选：启用访问口令与会话归属隔离
+set ACCESS_PASSWORD=testpw        # PowerShell: $env:ACCESS_PASSWORD='testpw'
+python -m uvicorn backend.server.app:app --host 127.0.0.1 --port 8010
+```
+
+打开 `http://127.0.0.1:8010`（启用口令时先输入口令）。
+
+## 复现评测（离线，不需要启动服务）
+
+```bash
+python eval_retrieval_v2.py --with-embeddings
+python -m pytest tests/test_hybrid_retrieval.py tests/test_evidence_store.py tests/test_evidence_metrics.py \
+  tests/test_evidence_tools.py tests/test_evidence_service.py tests/test_owner_isolation.py tests/test_redact.py -q
+```
+
+结果：`eval_results/retrieval_metrics.json`；定向测试 34 passed。
+
+## 演示脚本
+
+1. **证据级评测**：打开 `eval_results/retrieval_metrics.json`，看 35 条查询在 keyword / hybrid / hybrid+rerank 下的
+   Recall@3、MRR、nDCG@3。讲清两个发现：rerank 在 hybrid 内部提升排序；**hybrid+rerank 的证据召回仍低于 keyword**
+   （不宣称提升）。
+2. **来源/chunk 追溯**：`gpt_researcher/evidence/store.py` 用 URL 去重，chunk 有稳定 ID，可回答“这句上下文来自哪个来源”。
+3. **论断校验**：保存一份带 `orderedData` 的报告后打开 `http://127.0.0.1:8010/evidence/{research_id}`
+   或调用 `GET /api/reports/{research_id}/evidence`；展示 supported / unsupported / unverifiable 与来源链接。
+4. **受控工具**：`gpt_researcher/evidence/tools.py`，展示 Pydantic 校验、预算（`ToolBudget`）与 trace（每次调用的 ok/耗时/摘要）。
+5. **归属隔离**：两个浏览器会话（或 curl 两个 cookie jar）分别登录；A 创建报告后 B 看不到（404），A 可见。
+6. **脱敏**：`backend/server/redact.py`，日志 Filter 与错误响应会隐藏 Bearer/token/password。
+
+## 限制（演示时主动说明）
+
+- 数据集是本人标注、只有既有 5 个主题；hybrid 未被证明更好；
+- 论断校验只做字面重叠，不做语义蕴含；
+- 证据页是独立页面；归属是浏览器会话 cookie，不是账号。

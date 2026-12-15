@@ -4,6 +4,8 @@ import os
 import re
 from typing import Dict, List, Any
 import time
+import uuid
+import json
 import logging
 import sys
 import warnings
@@ -38,6 +40,7 @@ from gpt_researcher.utils.enum import Tone
 from chat.chat import ChatAgentWithMemory
 
 from server.report_store import ReportStore
+from server.redact import RedactFilter, redact_secrets
 
 # MongoDB services removed - no database persistence needed
 
@@ -49,6 +52,11 @@ logger.propagate = True
 
 # Silence uvicorn reload logs
 logging.getLogger("uvicorn.supervisors.ChangeReload").setLevel(logging.WARNING)
+
+# 日志脱敏：API key / 口令 / cookie 不落日志
+for _h in logging.getLogger().handlers:
+    _h.addFilter(RedactFilter())
+logging.getLogger().addFilter(RedactFilter())
 
 # Models
 
@@ -141,8 +149,24 @@ app.add_middleware(
 _PUBLIC_PATHS = ("/login", "/logout", "/favicon.ico")
 
 
+def _owner(request: Request) -> str:
+    """当前浏览器会话的归属标识；未启用口令时统一为 local（兼容历史数据）。"""
+    return getattr(request.state, "owner", "local")
+
+
 @app.middleware("http")
 async def access_gate(request: Request, call_next):
+    # 归属 ID：启用访问口令时为每个浏览器会话生成独立 cookie；否则统一 local。
+    owner = request.cookies.get(access.OWNER_COOKIE)
+    fresh_owner = False
+    if access.gate_enabled():
+        if not owner:
+            owner = uuid.uuid4().hex[:16]
+            fresh_owner = True
+    else:
+        owner = "local"
+    request.state.owner = owner
+
     if access.gate_enabled():
         path = request.url.path
         if not (path in _PUBLIC_PATHS or path.startswith("/site/") or path.startswith("/static/")):
@@ -150,7 +174,14 @@ async def access_gate(request: Request, call_next):
                 if path.startswith("/api/"):
                     return JSONResponse({"detail": "需要访问口令"}, status_code=401)
                 return HTMLResponse(access.login_page(), status_code=401)
-    return await call_next(request)
+    response = await call_next(request)
+    if fresh_owner:
+        response.set_cookie(
+            key=access.OWNER_COOKIE, value=owner,
+            max_age=access.COOKIE_MAX_AGE, httponly=True, samesite="lax",
+            secure=request.url.scheme == "https",
+        )
+    return response
 
 
 @app.get("/login", response_class=HTMLResponse)
@@ -240,6 +271,10 @@ async def agent_discovery(request: Request):
 
 @app.get("/report/{research_id}")
 async def read_report(request: Request, research_id: str):
+    if access.gate_enabled():
+        rec = await report_store.get_report(research_id, _owner(request))
+        if rec is None:
+            raise HTTPException(status_code=404, detail="Report not found")
     docx_path = os.path.join('outputs', f"{research_id}.docx")
     if not os.path.exists(docx_path):
         return {"message": "Report not found."}
@@ -259,7 +294,7 @@ def _remember_job(job_id: str, payload: dict) -> None:
 
 
 @app.post("/api/export")
-async def start_export(payload: ExportRequest):
+async def start_export(payload: ExportRequest, request: Request):
     """提交导出任务，立刻返回 job_id。
 
     免费实例只有 0.1 CPU，中文 PDF 要渲染几分钟。同步请求会撞上反向代理超时
@@ -283,6 +318,7 @@ async def start_export(payload: ExportRequest):
         "format": fmt,
         "markdown": text,          # 预览页要用
         "title": payload.title or "report",
+        "owner": _owner(request),
     })
 
     async def _run() -> None:
@@ -301,18 +337,18 @@ async def start_export(payload: ExportRequest):
 
 
 @app.get("/api/export/job/{job_id}")
-async def export_job_status(job_id: str):
+async def export_job_status(job_id: str, request: Request):
     job = _EXPORT_JOBS.get(job_id)
-    if not job:
+    if not job or job.get("owner") != _owner(request):
         raise HTTPException(status_code=404, detail="任务不存在或已过期")
     return {"status": job["status"], "error": job.get("error", "")}
 
 
 @app.get("/api/export/file/{job_id}")
-async def export_job_file(job_id: str):
+async def export_job_file(job_id: str, request: Request):
     """PDF 内联预览；DOCX 作为附件下载。"""
     job = _EXPORT_JOBS.get(job_id)
-    if not job:
+    if not job or job.get("owner") != _owner(request):
         raise HTTPException(status_code=404, detail="任务不存在或已过期")
     if job["status"] != "done":
         raise HTTPException(status_code=409, detail=f"任务未完成（当前 {job['status']}）")
@@ -387,14 +423,14 @@ _PREVIEW_TEMPLATE = """<!DOCTYPE html>
 
 
 @app.get("/api/export/preview/{job_id}", response_class=HTMLResponse)
-async def export_preview(job_id: str):
+async def export_preview(job_id: str, request: Request):
     """Word 的网页预览页。
 
     浏览器无法原生预览 .docx，所以这里把同一份 Markdown 渲染成排好版的网页，
     顶部给"下载 Word"和"打印/另存为 PDF"两个按钮——效果等价于 PDF 预览器的保存按钮。
     """
     job = _EXPORT_JOBS.get(job_id)
-    if not job:
+    if not job or job.get("owner") != _owner(request):
         raise HTTPException(status_code=404, detail="任务不存在或已过期")
     if job["status"] != "done":
         raise HTTPException(status_code=409, detail=f"任务未完成（当前 {job['status']}）")
@@ -438,17 +474,25 @@ def _save_sessions_file(items: list) -> None:
     )
 
 
+def _session_visible(item: dict, owner: str) -> bool:
+    stored = item.get("_owner")
+    if stored == owner:
+        return True
+    return owner == "local" and not stored
+
+
 @app.get("/api/sessions")
-async def list_sessions():
-    """返回服务端保存的会话列表（按更新时间倒序）。"""
-    items = _load_sessions_file()
+async def list_sessions(request: Request):
+    """返回当前会话归属下的会话列表（按更新时间倒序）。"""
+    owner = _owner(request)
+    items = [s for s in _load_sessions_file() if _session_visible(s, owner)]
     items.sort(key=lambda s: str(s.get("updatedAt") or s.get("createdAt") or ""), reverse=True)
     return {"sessions": items}
 
 
 @app.post("/api/sessions")
-async def save_sessions(payload: dict):
-    """整体保存会话列表（单用户场景，后写覆盖先写）。"""
+async def save_sessions(payload: dict, request: Request):
+    """保存当前会话归属的会话列表（不覆盖其他归属的数据）。"""
     sessions = payload.get("sessions")
     if not isinstance(sessions, list):
         raise HTTPException(status_code=400, detail="sessions 必须是数组")
@@ -466,9 +510,12 @@ async def save_sessions(payload: dict):
             "links": item.get("links") if isinstance(item.get("links"), dict) else {},
             "createdAt": item.get("createdAt") or "",
             "updatedAt": item.get("updatedAt") or "",
+            "_owner": _owner(request),
         })
 
-    _save_sessions_file(cleaned)
+    owner = _owner(request)
+    kept = [s for s in _load_sessions_file() if not _session_visible(s, owner)]
+    _save_sessions_file(kept + cleaned)
     return {"ok": True, "count": len(cleaned)}
 
 
@@ -514,18 +561,71 @@ async def export_report(stem: str, format: str = "pdf"):
 
 
 @app.get("/api/reports")
-async def get_all_reports(report_ids: str = None):
+async def get_all_reports(request: Request, report_ids: str = None):
     report_ids_list = report_ids.split(",") if report_ids else None
-    reports = await report_store.list_reports(report_ids_list)
-    return {"reports": reports}
+    reports = await report_store.list_reports(report_ids_list, owner=_owner(request))
+    return {"reports": [{k: v for k, v in r.items() if k != "_owner"} for r in reports]}
 
 
 @app.get("/api/reports/{research_id}")
-async def get_report_by_id(research_id: str):
-    report = await report_store.get_report(research_id)
+async def get_report_by_id(request: Request, research_id: str):
+    report = await report_store.get_report(research_id, owner=_owner(request))
     if report is None:
         raise HTTPException(status_code=404, detail="Report not found")
-    return {"report": report}
+    return {"report": {k: v for k, v in report.items() if k != "_owner"}}
+
+
+@app.get("/api/reports/{research_id}/evidence")
+async def report_evidence(request: Request, research_id: str):
+    """按论断拆解报告，并用报告里的来源（orderedData）给出支持/不支持/不可验证。"""
+    report = await report_store.get_report(research_id, owner=_owner(request))
+    if report is None:
+        raise HTTPException(status_code=404, detail="Report not found")
+    from server.evidence_service import evidence_for_report
+
+    result = evidence_for_report(report)
+    return {"research_id": research_id, **result}
+
+
+@app.get("/evidence/{research_id}", response_class=HTMLResponse)
+async def evidence_page(request: Request, research_id: str):
+    """论断-证据校验的独立页面（数据来自 /api/reports/{id}/evidence）。"""
+    rec = await report_store.get_report(research_id, owner=_owner(request))
+    if rec is None:
+        raise HTTPException(status_code=404, detail="Report not found")
+    import html as html_module
+
+    rid = html_module.escape(research_id)
+    return HTMLResponse(f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>论断证据检查</title>
+<style>
+ body {{ font-family: -apple-system, "Microsoft YaHei", sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; color: #1f2937; }}
+ .claim {{ border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin: 10px 0; }}
+ .supported {{ background: #ecfdf5; }} .unsupported {{ background: #fef2f2; }} .unverifiable {{ background: #f3f4f6; }}
+ .tag {{ font-size: 12px; padding: 1px 8px; border-radius: 999px; background: #e5e7eb; margin-right: 6px; }}
+ .small {{ color: #6b7280; font-size: 12px; }}
+ a {{ color: #1d4ed8; }}
+</style></head><body>
+<h2>论断证据检查 · {rid}</h2>
+<p class="small">说明：按句切分报告，用来源文本做词级重叠判断；不支持与不可验证的论断需要人工核查。此页面只做检索/校验，不调用模型。</p>
+<div id="content">加载中…</div>
+<script>
+const rid = {json.dumps(research_id)};
+fetch('/api/reports/' + encodeURIComponent(rid) + '/evidence')
+  .then(r => r.json())
+  .then(d => {{
+    const el = document.getElementById('content');
+    if (!d.claims || !d.claims.length) {{ el.textContent = '没有可检查的论断或来源'; return; }}
+    el.innerHTML = d.claims.map(c => {{
+      const ev = (c.evidence || []).map(e => '<a href="' + e.url + '" target="_blank" rel="noopener">' + (e.title || e.url) + '</a>').join('、') || '无匹配来源';
+      return '<div class="claim ' + c.status + '"><span class="tag">' + c.status + '</span>' +
+        c.claim.replace(/&/g,'&amp;').replace(/</g,'&lt;') +
+        '<div class="small">来源：' + ev + '</div></div>';
+    }}).join('');
+  }})
+  .catch(e => document.getElementById('content').textContent = '加载失败：' + e);
+</script>
+</body></html>""")
 
 
 @app.post("/api/reports")
@@ -535,7 +635,7 @@ async def create_or_update_report(request: Request):
         research_id = data.get("id", "temp_id")
 
         now_ms = int(time.time() * 1000)
-        existing = await report_store.get_report(research_id)
+        existing = await report_store.get_report(research_id, owner=_owner(request))
         incoming_timestamp = data.get("timestamp")
         timestamp = incoming_timestamp if isinstance(incoming_timestamp, int) else now_ms
         if existing and isinstance(existing.get("timestamp"), int):
@@ -550,7 +650,7 @@ async def create_or_update_report(request: Request):
             "timestamp": timestamp,
         }
 
-        await report_store.upsert_report(research_id, report)
+        await report_store.upsert_report(research_id, report, owner=_owner(request))
         return {"success": True, "id": research_id}
     except Exception as e:
         logger.error(f"Error processing report creation: {e}")
@@ -559,7 +659,7 @@ async def create_or_update_report(request: Request):
 
 @app.put("/api/reports/{research_id}")
 async def update_report(research_id: str, request: Request):
-    existing = await report_store.get_report(research_id)
+    existing = await report_store.get_report(research_id, owner=_owner(request))
     if existing is None:
         raise HTTPException(status_code=404, detail="Report not found")
 
@@ -573,21 +673,21 @@ async def update_report(research_id: str, request: Request):
         "timestamp": now_ms,
     }
 
-    await report_store.upsert_report(research_id, updated)
+    await report_store.upsert_report(research_id, updated, owner=_owner(request))
     return {"success": True, "id": research_id}
 
 
 @app.delete("/api/reports/{research_id}")
-async def delete_report(research_id: str):
-    existed = await report_store.delete_report(research_id)
+async def delete_report(research_id: str, request: Request):
+    existed = await report_store.delete_report(research_id, owner=_owner(request))
     if not existed:
         raise HTTPException(status_code=404, detail="Report not found")
     return {"success": True}
 
 
 @app.get("/api/reports/{research_id}/chat")
-async def get_report_chat(research_id: str):
-    report = await report_store.get_report(research_id)
+async def get_report_chat(research_id: str, request: Request):
+    report = await report_store.get_report(research_id, owner=_owner(request))
     if report is None:
         raise HTTPException(status_code=404, detail="Report not found")
     return {"chatMessages": report.get("chatMessages") or []}
@@ -596,7 +696,7 @@ async def get_report_chat(research_id: str):
 @app.post("/api/reports/{research_id}/chat")
 async def research_report_chat(research_id: str, request: Request):
     """Chat against a stored report: LLM reply + persist user/assistant messages."""
-    report = await report_store.get_report(research_id)
+    report = await report_store.get_report(research_id, owner=_owner(request))
     if report is None:
         raise HTTPException(status_code=404, detail="Report not found")
 
@@ -636,7 +736,7 @@ async def research_report_chat(research_id: str, request: Request):
         response_content, tool_calls_metadata = await chat_agent.chat(messages_for_llm, None)
     except Exception as e:
         logger.error(f"Error in research report chat: {str(e)}", exc_info=True)
-        return {"error": str(e)}
+        return {"error": redact_secrets(str(e))}
 
     now_ms = int(time.time() * 1000)
     response_message = {
@@ -657,7 +757,7 @@ async def research_report_chat(research_id: str, request: Request):
         "chatMessages": new_chat,
         "timestamp": now_ms,
     }
-    await report_store.upsert_report(research_id, updated)
+    await report_store.upsert_report(research_id, updated, owner=_owner(request))
     return {"success": True, "id": research_id, "response": response_message}
 
 
@@ -744,6 +844,10 @@ async def websocket_endpoint(websocket: WebSocket):
     if access.gate_enabled() and not access.is_valid_token(websocket.cookies.get(access.COOKIE_NAME)):
         await websocket.close(code=1008)
         return
+    # 归属 cookie：口令模式下要求浏览器会话已建立（页面加载时会下发）
+    if access.gate_enabled() and not websocket.cookies.get(access.OWNER_COOKIE):
+        await websocket.close(code=1008)
+        return
     await manager.connect(websocket)
     try:
         await handle_websocket_communication(websocket, manager)
@@ -797,5 +901,5 @@ async def chat(chat_request: ChatRequest):
         return {"response": response_message}
     except Exception as e:
         logger.error(f"Error processing chat request: {str(e)}", exc_info=True)
-        return {"error": str(e)}
+        return {"error": redact_secrets(str(e))}
 

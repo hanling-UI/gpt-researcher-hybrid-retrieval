@@ -5,6 +5,14 @@ from typing import Any, Dict, List
 
 
 class ReportStore:
+    """JSON 文件报告存储。
+
+    归属隔离：每条报告写入 `_owner`（浏览器会话 ID；未启用口令时为 "local"）。
+    - 传入 owner 时，list/get/delete 只对同一 owner 可见；
+    - 历史数据没有 `_owner`：仅在 owner == "local" 时可见（本地单用户兼容）；
+    - owner=None 表示内部调用不做过滤（保留旧调用方式，仅限服务端内部使用）。
+    """
+
     def __init__(self, path: Path):
         self._path = path
         self._lock = asyncio.Lock()
@@ -29,29 +37,50 @@ class ReportStore:
         tmp_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         tmp_path.replace(self._path)
 
-    async def list_reports(self, report_ids: List[str] | None = None) -> List[Dict[str, Any]]:
-        async with self._lock:
-            data = await self._read_all_unlocked()
-            if report_ids is None:
-                return list(data.values())
-            return [data[report_id] for report_id in report_ids if report_id in data]
+    @staticmethod
+    def _visible(report: Dict[str, Any], owner: str | None) -> bool:
+        if owner is None:
+            return True
+        stored = report.get("_owner")
+        if stored == owner:
+            return True
+        return owner == "local" and not stored
 
-    async def get_report(self, report_id: str) -> Dict[str, Any] | None:
+    async def list_reports(self, report_ids: List[str] | None = None,
+                           owner: str | None = None) -> List[Dict[str, Any]]:
         async with self._lock:
             data = await self._read_all_unlocked()
-            return data.get(report_id)
+            items = list(data.values())
+            if report_ids is not None:
+                items = [data[rid] for rid in report_ids if rid in data]
+            return [r for r in items if self._visible(r, owner)]
 
-    async def upsert_report(self, report_id: str, report: Dict[str, Any]) -> None:
+    async def get_report(self, report_id: str, owner: str | None = None) -> Dict[str, Any] | None:
         async with self._lock:
             data = await self._read_all_unlocked()
+            report = data.get(report_id)
+            if report is None or not self._visible(report, owner):
+                return None
+            return report
+
+    async def upsert_report(self, report_id: str, report: Dict[str, Any],
+                            owner: str | None = None) -> None:
+        async with self._lock:
+            data = await self._read_all_unlocked()
+            old = data.get(report_id)
+            if owner is not None:
+                report = {**report, "_owner": owner}
+            elif old is not None and "_owner" in old:
+                report = {**report, "_owner": old["_owner"]}
             data[report_id] = report
             await self._write_all_unlocked(data)
 
-    async def delete_report(self, report_id: str) -> bool:
+    async def delete_report(self, report_id: str, owner: str | None = None) -> bool:
         async with self._lock:
             data = await self._read_all_unlocked()
-            existed = report_id in data
-            if existed:
-                del data[report_id]
-                await self._write_all_unlocked(data)
-            return existed
+            report = data.get(report_id)
+            if report is None or not self._visible(report, owner):
+                return False
+            del data[report_id]
+            await self._write_all_unlocked(data)
+            return True

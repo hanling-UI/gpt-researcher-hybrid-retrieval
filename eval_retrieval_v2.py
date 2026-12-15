@@ -29,7 +29,7 @@ from gpt_researcher.evidence.metrics import evaluate_context
 ROOT = Path(__file__).resolve().parent
 DATASET = ROOT / "evals" / "datasets" / "queries_v1.json"
 OUT = ROOT / "eval_results" / "retrieval_metrics.json"
-K = 5
+K = 3  # hybrid/rerank 默认只返回 Top-3；两者同口径比较
 
 
 def split_blocks(text: str) -> list[str]:
@@ -40,7 +40,8 @@ def split_blocks(text: str) -> list[str]:
 async def run(with_embeddings: bool) -> None:
     dataset = json.loads(DATASET.read_text(encoding="utf-8"))
     modes = [("keyword", {"CONTEXT_FILTER": "keyword", "RERANK_BACKEND": "none"}),
-             ("hybrid", {"CONTEXT_FILTER": "hybrid", "RERANK_BACKEND": "none"})]
+             ("hybrid", {"CONTEXT_FILTER": "hybrid", "RERANK_BACKEND": "none"}),
+             ("hybrid+rerank", {"CONTEXT_FILTER": "hybrid", "RERANK_BACKEND": "dashscope"})]
     embeddings = None
     if with_embeddings:
         from gpt_researcher.memory.embeddings import Memory

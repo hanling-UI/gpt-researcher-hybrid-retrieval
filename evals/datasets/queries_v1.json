@@ -1,18 +1,309 @@
 {
-  "version": "v1",
-  "labeled_by": "manual (must_have facts from eval_context.py)",
+  "version": "v2",
+  "labeled_by": "manual (authored against fixed snapshots; facts validated as substrings)",
   "labeled_at": "2026-12-15",
-  "note": "起始样本 5 条，使用已有快照（eval_runs/*.json）。计划要求 30-50 条；扩展需新增语料采集与人工标注，未完成前结论只作 smoke。",
+  "note": "35 条查询基于 5 份既有快照人工标注（由改造者标注，非独立第三方标注）；每条必需事实已逐条校验为快照原文子串。尚未覆盖时间范围、易混淆概念、无答案问题等类型；样本仅覆盖 RRF/BM25/rerank/chunk/中文分词 5 个主题。",
   "queries": [
-    {"query_id": "rrf", "query": "混合检索 RRF 怎么融合两路召回",
-     "required_facts": ["1/(k+rank)", "倒数排名", "k=60"], "snapshot": "eval_runs/rrf.json"},
-    {"query_id": "bm25", "query": "BM25 和向量检索有什么区别",
-     "required_facts": ["词频", "逆文档频率", "余弦相似度"], "snapshot": "eval_runs/bm25.json"},
-    {"query_id": "rerank", "query": "rerank 重排模型在 RAG 里怎么用",
-     "required_facts": ["精排", "候选", "交叉编码"], "snapshot": "eval_runs/rerank.json"},
-    {"query_id": "chunk", "query": "RAG 文本分块 chunk 大小怎么定",
-     "required_facts": ["分块", "重叠", "512"], "snapshot": "eval_runs/chunk.json"},
-    {"query_id": "zh", "query": "中文分词对关键词检索的影响",
-     "required_facts": ["分词", "中文", "词典"], "snapshot": "eval_runs/zh.json"}
+    {
+      "query_id": "bm25_what",
+      "query": "BM25 是什么类型的检索模型",
+      "required_facts": [
+        "基于概率的信息检索模型"
+      ],
+      "snapshot": "eval_runs/bm25.json"
+    },
+    {
+      "query_id": "bm25_terms",
+      "query": "BM25 怎么衡量词的重要性",
+      "required_facts": [
+        "词频逆文档频率",
+        "TF-IDF"
+      ],
+      "snapshot": "eval_runs/bm25.json"
+    },
+    {
+      "query_id": "bm25_sem",
+      "query": "语义向量检索用什么相似度衡量相关性",
+      "required_facts": [
+        "余弦相似度"
+      ],
+      "snapshot": "eval_runs/bm25.json"
+    },
+    {
+      "query_id": "bm25_scene",
+      "query": "BM25 更适合什么场景",
+      "required_facts": [
+        "快速处理大规模数据"
+      ],
+      "snapshot": "eval_runs/bm25.json"
+    },
+    {
+      "query_id": "bm25_limit",
+      "query": "BM25 的效果受哪些因素影响",
+      "required_facts": [
+        "词汇表大小",
+        "文本长度"
+      ],
+      "snapshot": "eval_runs/bm25.json"
+    },
+    {
+      "query_id": "bm25_choose",
+      "query": "BM25 和语义向量检索怎么选",
+      "required_facts": [
+        "各有优缺点",
+        "根据具体的应用场景"
+      ],
+      "snapshot": "eval_runs/bm25.json"
+    },
+    {
+      "query_id": "bm25_impl",
+      "query": "BM25 实现起来复杂吗",
+      "required_facts": [
+        "实现相对简单"
+      ],
+      "snapshot": "eval_runs/bm25.json"
+    },
+    {
+      "query_id": "chunk_balance",
+      "query": "chunk 太大或太小分别有什么问题",
+      "required_facts": [
+        "过大的 chunk 会导致无关信息噪声",
+        "丢失上下文连贯性"
+      ],
+      "snapshot": "eval_runs/chunk.json"
+    },
+    {
+      "query_id": "chunk_window",
+      "query": "bge-base-zh-v1.5 的上下文窗口是多少",
+      "required_facts": [
+        "bge-base-zh-v1.5",
+        "512个token"
+      ],
+      "snapshot": "eval_runs/chunk.json"
+    },
+    {
+      "query_id": "chunk_why_not_big",
+      "query": "为什么 chunk 不是越大越好",
+      "required_facts": [
+        "主题稀释",
+        "信息损失"
+      ],
+      "snapshot": "eval_runs/chunk.json"
+    },
+    {
+      "query_id": "chunk_fixed",
+      "query": "什么是固定大小分块",
+      "required_facts": [
+        "固定大小分块",
+        "最简单直接的分块方法"
+      ],
+      "snapshot": "eval_runs/chunk.json"
+    },
+    {
+      "query_id": "chunk_what",
+      "query": "Chunking 是什么",
+      "required_facts": [
+        "将长文档切分成更小、语义连贯的片段"
+      ],
+      "snapshot": "eval_runs/chunk.json"
+    },
+    {
+      "query_id": "chunk_llm_long",
+      "query": "LLM 处理很长上下文时有什么倾向",
+      "required_facts": [
+        "更好地记住开头和结尾的信息"
+      ],
+      "snapshot": "eval_runs/chunk.json"
+    },
+    {
+      "query_id": "chunk_cost",
+      "query": "chunk 过大为什么会增加成本",
+      "required_facts": [
+        "成本高"
+      ],
+      "snapshot": "eval_runs/chunk.json"
+    },
+    {
+      "query_id": "rerank_role",
+      "query": "Rerank 在 RAG 里起什么作用",
+      "required_facts": [
+        "精细化重新排序"
+      ],
+      "snapshot": "eval_runs/rerank.json"
+    },
+    {
+      "query_id": "rerank_vs_bi",
+      "query": "Rerank 模型和 Bi-Encoder 有什么不同",
+      "required_facts": [
+        "交叉分析",
+        "分别通过编码器"
+      ],
+      "snapshot": "eval_runs/rerank.json"
+    },
+    {
+      "query_id": "rerank_flow",
+      "query": "Rerank 在 RAG 流程中的位置",
+      "required_facts": [
+        "初步检索",
+        "重排序"
+      ],
+      "snapshot": "eval_runs/rerank.json"
+    },
+    {
+      "query_id": "rerank_recall",
+      "query": "初始检索一般召回多少文档给 Rerank",
+      "required_facts": [
+        "K较大，例如100"
+      ],
+      "snapshot": "eval_runs/rerank.json"
+    },
+    {
+      "query_id": "rerank_topn",
+      "query": "Rerank 之后选多少个文档",
+      "required_facts": [
+        "N较小，例如5"
+      ],
+      "snapshot": "eval_runs/rerank.json"
+    },
+    {
+      "query_id": "rerank_models",
+      "query": "常见的 Rerank 模型有哪些",
+      "required_facts": [
+        "BGE-Rerank",
+        "Cohere Rerank"
+      ],
+      "snapshot": "eval_runs/rerank.json"
+    },
+    {
+      "query_id": "rerank_bge",
+      "query": "bge-reranker-v2-m3 是什么",
+      "required_facts": [
+        "智源",
+        "多语言、多功能重排序模型"
+      ],
+      "snapshot": "eval_runs/rerank.json"
+    },
+    {
+      "query_id": "rrf_full",
+      "query": "RRF 的全称和核心思路",
+      "required_facts": [
+        "Reciprocal Rank Fusion",
+        "倒数排名融合",
+        "只看排名"
+      ],
+      "snapshot": "eval_runs/rrf.json"
+    },
+    {
+      "query_id": "rrf_formula",
+      "query": "RRF 的分数公式",
+      "required_facts": [
+        "1/(k+rank)"
+      ],
+      "snapshot": "eval_runs/rrf.json"
+    },
+    {
+      "query_id": "rrf_k",
+      "query": "RRF 的 k 一般取多少",
+      "required_facts": [
+        "k=60"
+      ],
+      "snapshot": "eval_runs/rrf.json"
+    },
+    {
+      "query_id": "rrf_range",
+      "query": "为什么 RRF 不直接用原始分数",
+      "required_facts": [
+        "量纲不一致",
+        "没有上界"
+      ],
+      "snapshot": "eval_runs/rrf.json"
+    },
+    {
+      "query_id": "rrf_k_effect",
+      "query": "k 太小或太大对 RRF 有什么影响",
+      "required_facts": [
+        "k=1",
+        "k=1000",
+        "赢家通吃",
+        "随机排序"
+      ],
+      "snapshot": "eval_runs/rrf.json"
+    },
+    {
+      "query_id": "rrf_gap",
+      "query": "纯关键词检索在口语化提问上的召回差距",
+      "required_facts": [
+        "60%"
+      ],
+      "snapshot": "eval_runs/rrf.json"
+    },
+    {
+      "query_id": "rrf_why_not_concat",
+      "query": "多路召回结果为什么不能直接拼接",
+      "required_facts": [
+        "直接拼一起"
+      ],
+      "snapshot": "eval_runs/rrf.json"
+    },
+    {
+      "query_id": "zh_rank",
+      "query": "中文分词对搜索结果排序有什么影响",
+      "required_facts": [
+        "相关度排序",
+        "分词算法不同"
+      ],
+      "snapshot": "eval_runs/zh.json"
+    },
+    {
+      "query_id": "zh_benefit",
+      "query": "中文分词能带来哪些优化",
+      "required_facts": [
+        "优化速度",
+        "错别字矫正"
+      ],
+      "snapshot": "eval_runs/zh.json"
+    },
+    {
+      "query_id": "zh_steps",
+      "query": "中文分词系统的实现步骤",
+      "required_facts": [
+        "加载词典",
+        "双向最大匹配"
+      ],
+      "snapshot": "eval_runs/zh.json"
+    },
+    {
+      "query_id": "zh_atomic",
+      "query": "什么是原子分词",
+      "required_facts": [
+        "不可分割的最小语素单位"
+      ],
+      "snapshot": "eval_runs/zh.json"
+    },
+    {
+      "query_id": "zh_methods",
+      "query": "分词常用哪些方法",
+      "required_facts": [
+        "统计法",
+        "规则理解法"
+      ],
+      "snapshot": "eval_runs/zh.json"
+    },
+    {
+      "query_id": "zh_dict",
+      "query": "基于词典的分词速度怎么样",
+      "required_facts": [
+        "4字词为基础的词典"
+      ],
+      "snapshot": "eval_runs/zh.json"
+    },
+    {
+      "query_id": "zh_sem",
+      "query": "中文分词对语义理解有什么作用",
+      "required_facts": [
+        "提高信息检索引擎对语义的理解"
+      ],
+      "snapshot": "eval_runs/zh.json"
+    }
   ]
 }

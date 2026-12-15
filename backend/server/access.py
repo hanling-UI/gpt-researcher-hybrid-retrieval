@@ -27,6 +27,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 COOKIE_NAME = "gptr_access"
+OWNER_COOKIE = "gptr_owner"
 COOKIE_MAX_AGE = 7 * 24 * 3600  # 7 天
 _USAGE_FILE = Path("data/usage.json")
 _TOKEN_PREFIX = "gptr-access-v1:"
