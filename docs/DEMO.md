@@ -1,15 +1,26 @@
 # 演示与复现（项目一，5–8 分钟版）
 
-## 启动
+## 启动（Windows 一键）
 
-```bash
+```powershell
 cd D:\项目\gpt-researcher-hybrid-retrieval
-# 可选：启用访问口令与会话归属隔离
-set ACCESS_PASSWORD=testpw        # PowerShell: $env:ACCESS_PASSWORD='testpw'
+.\run_server.bat
+```
+
+脚本会先写入一条带来源的演示报告（`data/reports.json`），再在 8010 端口启动服务。打开：
+
+- 主界面：`http://127.0.0.1:8010`
+- 论断-证据检查页：`http://127.0.0.1:8010/evidence/demo_evidence`
+
+需要启用访问口令/会话归属隔离时（PowerShell）：
+
+```powershell
+$env:ACCESS_PASSWORD='testpw'
 python -m uvicorn backend.server.app:app --host 127.0.0.1 --port 8010
 ```
 
-打开 `http://127.0.0.1:8010`（启用口令时先输入口令）。
+注意：启用口令后，按会话隔离；命令行直接写进 `data/reports.json`、无 owner 的演示报告不会显示在口令会话里
+（归属隔离演示请用两个浏览器/两个 cookie jar 分别登录）。
 
 ## 复现评测（离线，不需要启动服务）
 
