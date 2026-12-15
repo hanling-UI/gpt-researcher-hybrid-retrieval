@@ -1,4 +1,4 @@
-# 演示与复现（项目一，5–8 分钟版）
+# 演示与复现（项目二，5–8 分钟版）
 
 ## 启动（Windows 一键）
 
@@ -7,50 +7,54 @@ cd D:\项目\gpt-researcher-hybrid-retrieval
 .\run_server.bat
 ```
 
-脚本会先写入一条带来源的演示报告（`data/reports.json`），再在 8010 端口启动服务。打开：
+脚本会先写入一条带真实来源的演示报告（`data/reports.json`，research_id=`demo_evidence`），再在 **8010** 端口启动服务。打开：
 
 - 主界面：`http://127.0.0.1:8010`
+- 报告页（报告生成后，内嵌论断证据面板）：`http://127.0.0.1:8010/`
 - 论断-证据检查页：`http://127.0.0.1:8010/evidence/demo_evidence`
+- 评测回放页：`http://127.0.0.1:8010/eval-report`（首页 footer 也有“评测回放”入口）
 
-需要启用访问口令/会话归属隔离时（PowerShell）：
+> 用 PyCharm：打开项目目录，右键 **`run_server.py` → Run** 即可（等价于 `run_server.bat`，会自动写演示报告并启动 8010；日志在底部 Run 窗口，同时写 `logs/app.log`）。
+
+### 启用访问口令与归属隔离
 
 ```powershell
 $env:ACCESS_PASSWORD='testpw'
-python -m uvicorn backend.server.app:app --host 127.0.0.1 --port 8010
+python run_server.py
 ```
 
-> 用 PyCharm：打开项目目录，右键 **`run_server.py` → Run** 即可（等价于 `run_server.bat`，会自动写演示报告并启动 8010）。
+启用后：报告/会话/导出/证据/标注按浏览器会话 owner 校验；同一浏览器登录后可看自己的数据；
+**无 owner 的历史/演示数据（如 demo_evidence）对所有已登录会话兼容可见**，方便演示；带 owner 的报告对其他会话返回 404。
+（用两个浏览器/两个 cookie jar 分别登录可验证隔离。）
 
-注意：启用口令后，按会话隔离；命令行直接写进 `data/reports.json`、无 owner 的演示报告不会显示在口令会话里
-（归属隔离演示请用两个浏览器/两个 cookie jar 分别登录）。
-
-## 复现评测（离线，不需要启动服务）
+## 复现评测（不重新联网）
 
 ```bash
-python eval_retrieval_v2.py --with-embeddings
+python eval_replay.py             # 35 条 × 5 配置 × 3 预算档，写 eval_results/replay.json
+python eval_replay_stability.py   # 两次回放对比 → replay_stability.json
 python -m pytest tests/test_hybrid_retrieval.py tests/test_evidence_store.py tests/test_evidence_metrics.py \
-  tests/test_evidence_tools.py tests/test_evidence_service.py tests/test_owner_isolation.py tests/test_redact.py -q
+  tests/test_evidence_tools.py tests/test_evidence_service.py tests/test_owner_isolation.py tests/test_redact.py \
+  tests/test_proxy_env.py tests/test_research_evidence.py tests/test_research_tools.py tests/test_dataset_contract.py -q
 ```
 
-结果：`eval_results/retrieval_metrics.json`；定向测试 34 passed。
+结果：`eval_results/replay.json`、`eval_results/replay_run1.json`、`eval_results/replay_stability.json`；定向测试 **46 passed**。
+也可运行 `python eval_replay.py --no-rerank` 跳过 rerank API（更快，但少一个配置）。
 
-## 演示脚本
+## 演示脚本（建议 6 分钟）
 
-1. **证据级评测**：打开 `eval_results/retrieval_metrics.json`，看 35 条查询在 keyword / hybrid / hybrid+rerank 下的
-   Recall@3、MRR、nDCG@3。讲清两个发现：rerank 在 hybrid 内部提升排序；**hybrid+rerank 的证据召回仍低于 keyword**
-   （不宣称提升）。
-2. **来源/chunk 追溯**：`gpt_researcher/evidence/store.py` 用 URL 去重，chunk 有稳定 ID，可回答“这句上下文来自哪个来源”。
-3. **论断校验**：保存一份带 `orderedData` 的报告后打开 `http://127.0.0.1:8010/evidence/{research_id}`
-   或调用 `GET /api/reports/{research_id}/evidence`；展示 supported / unsupported / unverifiable 与来源链接。
-4. **受控工具**：`gpt_researcher/evidence/tools.py`，展示 Pydantic 校验、预算（`ToolBudget`）与 trace（每次调用的 ok/耗时/摘要）。
-5. **归属隔离**：两个浏览器会话（或 curl 两个 cookie jar）分别登录；A 创建报告后 B 看不到（404），A 可见。
-6. **脱敏**：`backend/server/redact.py`，日志 Filter 与错误响应会隐藏 Bearer/token/password。
-
-## 限制（演示时主动说明）
-
-- 数据集是本人标注、只有既有 5 个主题；hybrid 未被证明更好；
-- 论断校验只做字面重叠，不做语义蕴含；
-- 证据页是独立页面；归属是浏览器会话 cookie，不是账号。
+1. **固定快照评测（1.5 分钟）**：打开 `/eval-report`。先看 5 个配置的 Recall@3/MRR/nDCG 表，再讲预算档覆盖率；
+   点一个低覆盖 query 跳到明细，展开“证据/轨迹”看 top 块与 trace。
+   如实说明：rerank 改善 hybrid 内部排序，但 hybrid+rerank 的证据召回仍低于 keyword（不宣称提升）；两次运行指标差 0.0。
+2. **报告页内嵌证据（1.5 分钟）**：在主界面生成/载入 `demo_evidence` 或真实研究结果；报告下方出现证据面板：
+   每条论断显示 supported/unsupported/unverifiable、来源链接、可展开的原文片段；点“标为支持/矛盾/无关”会追加人工标注（审计保留）。
+   再打开 `/evidence/demo_evidence` 展示同一批来源与片段的独立页面。
+3. **工具模式 evidence_brief（1.5 分钟）**：在报告类型选“证据简报 · 工具模式”提交问题；
+   日志/响应里展示 5 个工具调用、19 次 trace（3 源/10 论断，1 次抓取失败被记录并继续）、trace 落库；打开结果页看证据面板。
+   （需要可用模型/搜索 API；没有 API 时该模式会生成证据摘要并保留来源，但不会调用模型。）
+4. **归属与隐私（1 分钟）**：口令会话下，新开无痕窗口登录后访问另一会话的带 owner 报告 → 404；A 自己可见。
+   查看日志脱敏与 `.env.example`（无真实 key）；`.env` 不入库。
+5. **测试与限制（0.5 分钟）**：`46 passed`；上游 99 failed/20 errors 为改造前既有问题；
+   论断校验是词级重叠不是语义蕴含；数据集为 assistant 代标待用户复核。
 
 ## 后台日志：研究卡住时怎么看
 
@@ -62,21 +66,17 @@ python -m pytest tests/test_hybrid_retrieval.py tests/test_evidence_store.py tes
 Get-Content D:\项目\gpt-researcher-hybrid-retrieval\logs\app.log -Wait -Tail 50
 ```
 
-- 卡在 "Gathering information and analyzing your research topic..." 时，先看最后几十行：
-  - 出现 `InvalidURL: Invalid port ':1]'` 或 `httpx` 相关异常 → 代理环境变量里有 `NO_PROXY=[::1]` 这类值。
-    现在的 `backend/server/app.py` 会在启动时检测并修正 `NO_PROXY`（去掉 `[::1]` 的方括号，保留 HTTP(S)_PROXY；仅本进程），**重启服务**后即可；
-    或手动把 NO_PROXY 改成 `localhost,127.0.0.1,::1` 再启动。
-  - 出现 `401` / `Unauthorized` / `rate limit` → 检查 `.env` 里的 `TAVILY_API_KEY`、`OPENAI_API_KEY`、配额；
-  - 只有 HTTP 请求记录、没有报错 → 可能只是模型/搜索较慢（详细报告要多轮）。
-- 浏览器端也可按 F12 → Network → WS → `/ws`，看有没有断开（如 1008）或错误事件。
+- 卡在 "Gathering information and analyzing your research topic..." 时：
+  - 出现 `InvalidURL: Invalid port ':1]'` / `httpx` 异常 → `NO_PROXY` 里有 `[::1]`；`backend/server/app.py` 启动时会规范化 NO_PROXY（去掉方括号、保留 HTTP(S)_PROXY，仅本进程），**重启服务**后再试；
+  - `401` / `rate limit` → 检查 `.env` 的 API Key 与配额；
+  - 只有 HTTP 记录没有报错 → 可能只是模型/搜索慢。
+- 浏览器 F12 → Network → WS → `/ws` 可看 WebSocket 事件与错误。
 
 ## 报告语言
 
-报告语言由项目配置 `LANGUAGE` 决定（默认 `english`，见 `gpt_researcher/config/variables/default.py`）。
-要生成中文报告，在 `.env` 里加一行并重启服务：
+报告语言由 `.env` 的 `LANGUAGE` 控制（默认 `english`）。本机 `.env` 已加 `LANGUAGE=chinese` 并重启验证；`.env` 不入库。改完只影响新生成的报告，旧报告不会自动翻译。
 
-```
-LANGUAGE=chinese
-```
+## 当前环境注意事项
 
-（本机 `.env` 已加；`.env` 不入库。）重启后只影响新生成的报告，已经生成的那篇英文报告不会自动翻译。
+- 本机可能有异常代理变量；启动脚本会清掉它们，应用自身也会修复/剥离异常 `NO_PROXY`；
+- 测试临时库在 `tests/_tmp/`，运行数据在 `data/`（`data/research.db`、`data/reports*.json` 等均不入库）；不要把运行数据当成交付文件提交。

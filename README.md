@@ -1,6 +1,6 @@
 > **Fork of [assafelovic/gpt-researcher](https://github.com/assafelovic/gpt-researcher).**
 > 本仓库在其基础上重构了 RAG 检索链路：数据清洗 → BM25 + 向量双路召回 → 手写 RRF 融合 → 重排截断。
-> 评测方法与结果见 [EVAL.md](EVAL.md)，**一页纸项目说明见 [docs/PROJECT.md](docs/PROJECT.md)**。
+> 评测方法与结果见 [docs/EVAL.md](docs/EVAL.md)；架构见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)；失败案例见 [docs/FAILURES.md](docs/FAILURES.md)；限制见 [docs/LIMITS.md](docs/LIMITS.md)；**一页纸项目说明见 [docs/PROJECT.md](docs/PROJECT.md)**。
 
 ## 演示
 
@@ -37,9 +37,14 @@ cd gpt-researcher-hybrid-retrieval
 pip install -r requirements.txt
 cp .env.example .env      # 填入自己的 OPENAI_API_KEY / TAVILY_API_KEY
 python main.py            # 打开 http://localhost:8000
+# 或 Windows 一键（写演示报告 + 日志，端口 8010）
+.\run_server.bat
+# 或在 PyCharm 中右键 run_server.py -> Run
 ```
 
 需要自己的 API Key（阿里云百炼或任意 OpenAI 兼容接口），不提供公共 Key。
+
+**报告语言**：由 `.env` 的 `LANGUAGE` 控制（默认 `english`；本机已设为 `chinese`）。改完需重启服务。
 
 ---
 
@@ -51,9 +56,13 @@ python main.py            # 打开 http://localhost:8000
 | 召回 | 单一向量或 keyword | **BM25（jieba 分词）+ 向量**双路召回，`context/hybrid.py` |
 | 融合 | 无 | **手写 RRF `1/(60+rank)`**，不做分数归一化 |
 | 重排 | 无 | `context/rerank.py`：Top20 → qwen3-rerank → **Top3** 送入模型 |
-| 评测 | 无 | `eval_retrieval_v2.py` 证据级 Recall@K/MRR/nDCG（35 条标注查询，`docs/EVAL.md`）；`eval_context.py` 为历史 Top-1 余弦口径 |
-| 前端 | 英文静态页 + Next.js | 中文静态页 + 会话侧边栏 |
-| 部署 | 需自行配置 | Render 一键部署 + 精简 Dockerfile |
+| 证据存储 | 无 | `gpt_researcher/evidence/`：SQLite sources（URL 去重/哈希/状态）、chunk→source、research_runs、claims、annotations、tool traces |
+| 论断校验 | 无 | 报告按句拆论断 → `supported / unsupported / unverifiable`；报告页内嵌证据面板 + `/evidence/{id}` + 人工标注（支持/矛盾/无关，追加审计） |
+| 工具模式 | 无 | 新增报告类型 **evidence_brief**：search_sources → fetch_source → extract_evidence → verify_claim → export_brief（Pydantic 入参 / URL 限制 / 预算 / trace） |
+| 评测 | 无 | **35 条查询 × 5 配置 × 3 预算档**固定快照回放；Recall@K/MRR/nDCG + 稳定性；`eval_replay.py` + `/eval-report` |
+| 前端 | 英文静态页 + Next.js | 中文静态页 + 会话侧边栏 + 报告页内嵌论断证据面板 + 评测回放页链接 |
+| 权限/隐私 | 访问口令 | 访问口令 + 每日限额 + 按浏览器会话 owner 隔离（报告/会话/导出/证据）+ 日志脱敏 |
+| 部署 | 需自行配置 | Render 一键部署 + 精简 Dockerfile；`run_server.bat/py` 本地一键（含日志复位） |
 
 ## 检索链路
 
@@ -65,30 +74,32 @@ python main.py            # 打开 http://localhost:8000
 - **k=60 的含义**：抑制头部权重，让第 1 名和第 2 名的差距不至于压倒长尾，是业界常用默认值。
 - **为什么不引入 faiss / chroma 做持久索引**：单次研究的候选块只有几十到几百，内存里算 BM25 与余弦足够；引入向量库会增加部署体积和延迟，收益在这个量级下不明显。
 
-## 评测结果
+## 证据工作台与工具模式
 
-> **2026-12-15 更新（新口径优先）**：按「必需事实是否出现在检索结果」的证据级口径重测（35 条查询，K=3，同一批快照、带 embedding）：
-> keyword Recall@3 **0.8429**；hybrid 0.7286；hybrid+rerank 0.7714（MRR/nDCG 分别为 0.7667/0.7725、0.6381/0.6741、0.7952/0.8014）。
-> **rerank 在 hybrid 内部提升排序，但 hybrid+rerank 的证据召回仍低于 keyword，因此当前不能宣称“混合检索提升召回”。**
-> 来源与限制：`docs/EVAL.md`（样本为本人从快照标注，非独立第三方）。
+![架构](docs/images/architecture.png)
 
-以下为历史口径（Top-1 最大余弦 + 2000 字符预算，5 条查询），仅作改造前基线保留，**不与新口径结论混用**：
+- **来源可追溯**：研究完成后把 sources/chunks 写入 SQLite（`data/research.db`）；chunk 稳定 ID、URL 去重、抓取状态/哈希；同一 URL 不会因为多次出现被当成多个证据；
+- **论断可校验**：报告按句拆论断，对照来源文本做**词级重叠**判定（不是语义蕴含、不是模型评审），结果 `supported / unsupported / unverifiable`；报告页内嵌面板可展开来源与原文片段；
+- **人工可改判**：`/evidence/{id}` 与报告页支持人工标注「支持/矛盾/无关」，追加审计记录不覆盖历史；可导出为评测集；
+- **工具模式**：报告类型选「证据简报 · 工具模式」，走 `search_sources → fetch_source → extract_evidence → verify_claim → export_brief`，每次调用有预算与 trace（写入 `research_tool_calls`）；网页内容按 untrusted data 处理；
+- **评测回放**：`/eval-report` 展示各配置分数、预算档覆盖率、低覆盖/失败 query 与证据/检索轨迹。
 
-固定语料回放（同一批网页，只改排序策略），5 个查询平均，预算对齐 2000 字符：
+## 评测结果（2026-12-15，固定快照；完整口径见 docs/EVAL.md）
 
-| 模式 | 平均字符 | Top-1 最大余弦相似度 | 平均耗时 |
-|---|---|---|---|
-| none（全量塞入） | 25492 | 0.712 | — |
-| keyword（上游默认） | 9937 | 0.733 | 0.21s |
-| embeddings | 10001 | 0.742 | 15.16s |
-| hybrid | 1721 | 0.755 | 1.86s |
-| **hybrid + rerank** | **1703** | **0.764** | 2.56s |
+指标：**Recall@K（K=3，块是否含必需事实，词级）/ MRR / nDCG@K**；预算实验为**截断后上下文的事实覆盖率**（1000/2000/4000 字符档）；成本只记上下文字符与调用次数，未计真实 API 费用。
 
-上下文压缩 **93%**（25492 → 1703 字符），Top-1 结果与标准答案的最大余弦相似度 0.712 → 0.764（历史口径；不代表证据覆盖率）。
+| 配置 | Recall@3 | MRR | nDCG@3 | 平均延迟 |
+|---|---|---|---|---|
+| upstream_direct（不排序） | 1.0000 | 0.7714 | 0.8241 | 0.8ms |
+| keyword | **0.8429** | 0.7667 | 0.7725 | 93.6ms |
+| embeddings | 0.8143 | 0.6381 | 0.5994 | 1874ms |
+| hybrid | 0.7286 | 0.6381 | 0.6741 | 879ms |
+| hybrid+rerank | 0.7714 | **0.7952** | **0.8014** | 1560ms |
 
-> **评测规模**：小样本固定语料回放——5 条查询 × 每查询 3 个要点，对照 5 种策略，所有指标在 2000 字符预算内计算。只用于比较策略之间的相对优劣，**不构成显著性结论**；脚本见 `eval_context.py`，语料缓存在 `eval_runs/`，可离线复现。
-
-> 诚实说明：重排相对 hybrid 仅 **+0.009**（2/5 略优、3/5 持平），样本量小，只能说方向正确、幅度有限；候选池仅 20~85 块时 RRF 已经足够好，重排的价值需要更大候选池才能体现。
+- 预算覆盖（1000/2000/4000 字符）：keyword 57.6%/80.0%/85.7%；embeddings 39.1%/78.6%/81.4%；hybrid 69.0%/72.9%/72.9%；hybrid+rerank 72.9%/77.1%/77.1%；
+- 两次固定快照运行：rank/预算指标最大绝对差 **0.0**；程序错误 0，低覆盖（1000 字符下覆盖=0）75 条；
+- **结论要如实说**：rerank 改善了 hybrid 内部排序（MRR/nDCG 提高），但 **hybrid+rerank 的证据召回仍低于 keyword**；**不能宣称“混合检索提升召回”**；
+- 旧 5 条查询的 Top-1 最大余弦/压缩 93% 只保留为历史基线（`docs/EVAL.md`），不再作为效果结论。数据集 35 条由本仓库改造者从快照标注，非独立第三方。
 
 ## 部署（Render 免费层，可选）
 
@@ -140,7 +151,12 @@ LANGUAGE=chinese
 
 - **PDF 慢**：WeasyPrint 在 0.1 核免费实例上渲染中文长报告需 1~3 分钟；已改为「点击时按需生成 + 轮询进度」，不会阻塞界面。
 - **会话持久化**：主存浏览器 `localStorage`，另存服务端 `data/sessions.json`；免费层无持久磁盘，重新部署会清空服务端那份（浏览器里的不受影响）。
-- **评测样本小**：仅 5 个查询，用于看趋势，不足以做显著性结论。
+- **评测规模与结论**：35 条查询由改造者从固定快照标注（assistant 代标、待用户复核），不是独立第三方；K=3 下 keyword 的 Recall@3 0.8429 高于 hybrid+rerank 0.7714，因此不能宣称“混合检索提升召回”。检索回放有 5 种配置 × 3 个预算档与两次运行的稳定性对比，但依然不是显著性结论。
+- **论断校验是字面重叠**，不是语义蕴含/模型评审；`unsupported` 不等于事实错误；同义/反例字段尚未进入指标。
+- **工具模式样本小**：证据简报流程的真实运行是 3 个来源/10 条论断/19 次 trace 的单次验证，含 1 次抓取失败；不是规模化效果评测。
+- **归属基于浏览器会话 cookie**，不是账号体系；无 owner 的历史/演示数据对所有已登录会话共享可见。
+- **成本**只记录上下文预算/字符与调用次数，未按 token/真实 API 费用计量。
+- 上游完整测试集 99 failed/20 errors 为改造前既有问题（已在保护分支复现）。
 - **上游 CI 的 `imports` 作业**：`gpt_researcher/utils/logger.py` 顶层 `import click`，但上游 `requirements.txt` 未声明，`setup.py` 又排除了 `uvicorn`（本机靠它顺带装上 click），属上游遗留问题，与本二创无关。
 
 ---
