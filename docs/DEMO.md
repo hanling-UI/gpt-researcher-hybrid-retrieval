@@ -19,6 +19,8 @@ $env:ACCESS_PASSWORD='testpw'
 python -m uvicorn backend.server.app:app --host 127.0.0.1 --port 8010
 ```
 
+> 用 PyCharm：打开项目目录，右键 **`run_server.py` → Run** 即可（等价于 `run_server.bat`，会自动写演示报告并启动 8010）。
+
 注意：启用口令后，按会话隔离；命令行直接写进 `data/reports.json`、无 owner 的演示报告不会显示在口令会话里
 （归属隔离演示请用两个浏览器/两个 cookie jar 分别登录）。
 
