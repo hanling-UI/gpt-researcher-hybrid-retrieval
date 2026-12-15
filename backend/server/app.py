@@ -654,6 +654,33 @@ async def get_annotations(request: Request, research_id: str):
     return {"research_id": research_id, "annotations": list_annotations(research_id)}
 
 
+@app.get("/eval-report", response_class=HTMLResponse)
+async def eval_report_page():
+    """检索评测回放报告页（阶段 E）：分数 → 失败 query → 证据/检索轨迹。"""
+    from pathlib import Path
+
+    path = Path("eval_results/replay.json")
+    if not path.exists():
+        return HTMLResponse(
+            "<html><body style='font-family:sans-serif'><h3>暂无评测回放数据</h3>"
+            "<p>请先运行 <code>python eval_replay.py</code>。</p></body></html>")
+    import json
+
+    from server.harness_page import render_eval_report
+
+    return HTMLResponse(render_eval_report(json.loads(path.read_text(encoding="utf-8"))))
+
+
+@app.get("/api/eval/stability")
+async def eval_stability():
+    from pathlib import Path
+
+    path = Path("eval_results/replay_stability.json")
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="还没有稳定性对比数据")
+    return JSONResponse(json.loads(path.read_text(encoding="utf-8")))
+
+
 @app.get("/evidence/{research_id}", response_class=HTMLResponse)
 async def evidence_page(request: Request, research_id: str):
     """论断-证据校验页面（来源状态、证据片段与人工标注）。"""

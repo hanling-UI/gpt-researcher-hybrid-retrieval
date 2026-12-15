@@ -1,8 +1,8 @@
 {
-  "version": "v2",
+  "version": "v3",
   "labeled_by": "manual (authored against fixed snapshots; facts validated as substrings)",
   "labeled_at": "2026-12-15",
-  "note": "35 条查询基于 5 份既有快照人工标注（由改造者标注，非独立第三方标注）；每条必需事实已逐条校验为快照原文子串。尚未覆盖时间范围、易混淆概念、无答案问题等类型；样本仅覆盖 RRF/BM25/rerank/chunk/中文分词 5 个主题。",
+  "note": "35 条查询基于 5 份既有快照标注（由 assistant 代标，待用户复核，非独立第三方）；每条 required_fact 已逐条校验为快照原文子串（见 gold_source_ids 与 snapshot_version）；尚未覆盖时间范围变化/无答案等类型，time_range 仅表示固定快照不限时间。",
   "queries": [
     {
       "query_id": "bm25_what",
@@ -10,7 +10,26 @@
       "required_facts": [
         "基于概率的信息检索模型"
       ],
-      "snapshot": "eval_runs/bm25.json"
+      "snapshot": "eval_runs/bm25.json",
+      "topic": "bm25",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_76ddfe2ba08f223c"
+      ],
+      "gold_urls": [
+        "https://cloud.baidu.com/article/1227977"
+      ],
+      "acceptable_synonyms": [
+        "BM25 算法",
+        "BM25 检索"
+      ],
+      "wrong_conclusions": [
+        "BM25 用余弦相似度直接给文档排序",
+        "语义向量检索不需要把文本转成向量"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2f8355a5884dfaaf"
     },
     {
       "query_id": "bm25_terms",
@@ -19,7 +38,28 @@
         "词频逆文档频率",
         "TF-IDF"
       ],
-      "snapshot": "eval_runs/bm25.json"
+      "snapshot": "eval_runs/bm25.json",
+      "topic": "bm25",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_76ddfe2ba08f223c",
+        "src_fbfd26458144dd6c"
+      ],
+      "gold_urls": [
+        "https://cloud.baidu.com/article/1227977",
+        "https://www.53ai.com/news/RAG/2024080632561.html"
+      ],
+      "acceptable_synonyms": [
+        "BM25 算法",
+        "BM25 检索"
+      ],
+      "wrong_conclusions": [
+        "BM25 用余弦相似度直接给文档排序",
+        "语义向量检索不需要把文本转成向量"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2f8355a5884dfaaf"
     },
     {
       "query_id": "bm25_sem",
@@ -27,7 +67,26 @@
       "required_facts": [
         "余弦相似度"
       ],
-      "snapshot": "eval_runs/bm25.json"
+      "snapshot": "eval_runs/bm25.json",
+      "topic": "bm25",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_55ae22f34b9cdbd5"
+      ],
+      "gold_urls": [
+        "https://www.cnblogs.com/ExMan/p/18762905"
+      ],
+      "acceptable_synonyms": [
+        "BM25 算法",
+        "BM25 检索"
+      ],
+      "wrong_conclusions": [
+        "BM25 用余弦相似度直接给文档排序",
+        "语义向量检索不需要把文本转成向量"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2f8355a5884dfaaf"
     },
     {
       "query_id": "bm25_scene",
@@ -35,7 +94,26 @@
       "required_facts": [
         "快速处理大规模数据"
       ],
-      "snapshot": "eval_runs/bm25.json"
+      "snapshot": "eval_runs/bm25.json",
+      "topic": "bm25",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_55ae22f34b9cdbd5"
+      ],
+      "gold_urls": [
+        "https://www.cnblogs.com/ExMan/p/18762905"
+      ],
+      "acceptable_synonyms": [
+        "BM25 算法",
+        "BM25 检索"
+      ],
+      "wrong_conclusions": [
+        "BM25 用余弦相似度直接给文档排序",
+        "语义向量检索不需要把文本转成向量"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2f8355a5884dfaaf"
     },
     {
       "query_id": "bm25_limit",
@@ -44,7 +122,26 @@
         "词汇表大小",
         "文本长度"
       ],
-      "snapshot": "eval_runs/bm25.json"
+      "snapshot": "eval_runs/bm25.json",
+      "topic": "bm25",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_76ddfe2ba08f223c"
+      ],
+      "gold_urls": [
+        "https://cloud.baidu.com/article/1227977"
+      ],
+      "acceptable_synonyms": [
+        "BM25 算法",
+        "BM25 检索"
+      ],
+      "wrong_conclusions": [
+        "BM25 用余弦相似度直接给文档排序",
+        "语义向量检索不需要把文本转成向量"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2f8355a5884dfaaf"
     },
     {
       "query_id": "bm25_choose",
@@ -53,7 +150,26 @@
         "各有优缺点",
         "根据具体的应用场景"
       ],
-      "snapshot": "eval_runs/bm25.json"
+      "snapshot": "eval_runs/bm25.json",
+      "topic": "bm25",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_76ddfe2ba08f223c"
+      ],
+      "gold_urls": [
+        "https://cloud.baidu.com/article/1227977"
+      ],
+      "acceptable_synonyms": [
+        "BM25 算法",
+        "BM25 检索"
+      ],
+      "wrong_conclusions": [
+        "BM25 用余弦相似度直接给文档排序",
+        "语义向量检索不需要把文本转成向量"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2f8355a5884dfaaf"
     },
     {
       "query_id": "bm25_impl",
@@ -61,7 +177,26 @@
       "required_facts": [
         "实现相对简单"
       ],
-      "snapshot": "eval_runs/bm25.json"
+      "snapshot": "eval_runs/bm25.json",
+      "topic": "bm25",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_76ddfe2ba08f223c"
+      ],
+      "gold_urls": [
+        "https://cloud.baidu.com/article/1227977"
+      ],
+      "acceptable_synonyms": [
+        "BM25 算法",
+        "BM25 检索"
+      ],
+      "wrong_conclusions": [
+        "BM25 用余弦相似度直接给文档排序",
+        "语义向量检索不需要把文本转成向量"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2f8355a5884dfaaf"
     },
     {
       "query_id": "chunk_balance",
@@ -70,7 +205,27 @@
         "过大的 chunk 会导致无关信息噪声",
         "丢失上下文连贯性"
       ],
-      "snapshot": "eval_runs/chunk.json"
+      "snapshot": "eval_runs/chunk.json",
+      "topic": "chunk",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_924d995141a34597"
+      ],
+      "gold_urls": [
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9E%E7%8E%B0"
+      ],
+      "acceptable_synonyms": [
+        "分块",
+        "chunking",
+        "文本切分"
+      ],
+      "wrong_conclusions": [
+        "chunk 越大越好，不需要分块",
+        "所有嵌入模型的上下文窗口都是 8192 token"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2127de290248071d"
     },
     {
       "query_id": "chunk_window",
@@ -79,7 +234,27 @@
         "bge-base-zh-v1.5",
         "512个token"
       ],
-      "snapshot": "eval_runs/chunk.json"
+      "snapshot": "eval_runs/chunk.json",
+      "topic": "chunk",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_730ce64e25acffe4"
+      ],
+      "gold_urls": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md"
+      ],
+      "acceptable_synonyms": [
+        "分块",
+        "chunking",
+        "文本切分"
+      ],
+      "wrong_conclusions": [
+        "chunk 越大越好，不需要分块",
+        "所有嵌入模型的上下文窗口都是 8192 token"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2127de290248071d"
     },
     {
       "query_id": "chunk_why_not_big",
@@ -88,7 +263,27 @@
         "主题稀释",
         "信息损失"
       ],
-      "snapshot": "eval_runs/chunk.json"
+      "snapshot": "eval_runs/chunk.json",
+      "topic": "chunk",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_730ce64e25acffe4"
+      ],
+      "gold_urls": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md"
+      ],
+      "acceptable_synonyms": [
+        "分块",
+        "chunking",
+        "文本切分"
+      ],
+      "wrong_conclusions": [
+        "chunk 越大越好，不需要分块",
+        "所有嵌入模型的上下文窗口都是 8192 token"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2127de290248071d"
     },
     {
       "query_id": "chunk_fixed",
@@ -97,7 +292,27 @@
         "固定大小分块",
         "最简单直接的分块方法"
       ],
-      "snapshot": "eval_runs/chunk.json"
+      "snapshot": "eval_runs/chunk.json",
+      "topic": "chunk",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_730ce64e25acffe4"
+      ],
+      "gold_urls": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md"
+      ],
+      "acceptable_synonyms": [
+        "分块",
+        "chunking",
+        "文本切分"
+      ],
+      "wrong_conclusions": [
+        "chunk 越大越好，不需要分块",
+        "所有嵌入模型的上下文窗口都是 8192 token"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2127de290248071d"
     },
     {
       "query_id": "chunk_what",
@@ -105,7 +320,27 @@
       "required_facts": [
         "将长文档切分成更小、语义连贯的片段"
       ],
-      "snapshot": "eval_runs/chunk.json"
+      "snapshot": "eval_runs/chunk.json",
+      "topic": "chunk",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_924d995141a34597"
+      ],
+      "gold_urls": [
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9E%E7%8E%B0"
+      ],
+      "acceptable_synonyms": [
+        "分块",
+        "chunking",
+        "文本切分"
+      ],
+      "wrong_conclusions": [
+        "chunk 越大越好，不需要分块",
+        "所有嵌入模型的上下文窗口都是 8192 token"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2127de290248071d"
     },
     {
       "query_id": "chunk_llm_long",
@@ -113,7 +348,27 @@
       "required_facts": [
         "更好地记住开头和结尾的信息"
       ],
-      "snapshot": "eval_runs/chunk.json"
+      "snapshot": "eval_runs/chunk.json",
+      "topic": "chunk",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_730ce64e25acffe4"
+      ],
+      "gold_urls": [
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md"
+      ],
+      "acceptable_synonyms": [
+        "分块",
+        "chunking",
+        "文本切分"
+      ],
+      "wrong_conclusions": [
+        "chunk 越大越好，不需要分块",
+        "所有嵌入模型的上下文窗口都是 8192 token"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2127de290248071d"
     },
     {
       "query_id": "chunk_cost",
@@ -121,7 +376,27 @@
       "required_facts": [
         "成本高"
       ],
-      "snapshot": "eval_runs/chunk.json"
+      "snapshot": "eval_runs/chunk.json",
+      "topic": "chunk",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_924d995141a34597"
+      ],
+      "gold_urls": [
+        "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9E%E7%8E%B0"
+      ],
+      "acceptable_synonyms": [
+        "分块",
+        "chunking",
+        "文本切分"
+      ],
+      "wrong_conclusions": [
+        "chunk 越大越好，不需要分块",
+        "所有嵌入模型的上下文窗口都是 8192 token"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "2127de290248071d"
     },
     {
       "query_id": "rerank_role",
@@ -129,7 +404,27 @@
       "required_facts": [
         "精细化重新排序"
       ],
-      "snapshot": "eval_runs/rerank.json"
+      "snapshot": "eval_runs/rerank.json",
+      "topic": "rerank",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_59dce0db58cc7eef"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2588231"
+      ],
+      "acceptable_synonyms": [
+        "重排序",
+        "Rerank 模型",
+        "精排"
+      ],
+      "wrong_conclusions": [
+        "Rerank 与初始召回无关，只用于生成最终答案",
+        "Rerank 与 Bi-Encoder 的计算方式完全相同"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "6f4057c8521f02c0"
     },
     {
       "query_id": "rerank_vs_bi",
@@ -138,7 +433,27 @@
         "交叉分析",
         "分别通过编码器"
       ],
-      "snapshot": "eval_runs/rerank.json"
+      "snapshot": "eval_runs/rerank.json",
+      "topic": "rerank",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_59dce0db58cc7eef"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2588231"
+      ],
+      "acceptable_synonyms": [
+        "重排序",
+        "Rerank 模型",
+        "精排"
+      ],
+      "wrong_conclusions": [
+        "Rerank 与初始召回无关，只用于生成最终答案",
+        "Rerank 与 Bi-Encoder 的计算方式完全相同"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "6f4057c8521f02c0"
     },
     {
       "query_id": "rerank_flow",
@@ -147,7 +462,31 @@
         "初步检索",
         "重排序"
       ],
-      "snapshot": "eval_runs/rerank.json"
+      "snapshot": "eval_runs/rerank.json",
+      "topic": "rerank",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_20cc59ee2e6ff6e6",
+        "src_59dce0db58cc7eef",
+        "src_bc219024103fe90b"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://juejin.cn/post/7507564752434167845",
+        "https://www.woshipm.com/ai/6270488.html"
+      ],
+      "acceptable_synonyms": [
+        "重排序",
+        "Rerank 模型",
+        "精排"
+      ],
+      "wrong_conclusions": [
+        "Rerank 与初始召回无关，只用于生成最终答案",
+        "Rerank 与 Bi-Encoder 的计算方式完全相同"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "6f4057c8521f02c0"
     },
     {
       "query_id": "rerank_recall",
@@ -155,7 +494,27 @@
       "required_facts": [
         "K较大，例如100"
       ],
-      "snapshot": "eval_runs/rerank.json"
+      "snapshot": "eval_runs/rerank.json",
+      "topic": "rerank",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_59dce0db58cc7eef"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2588231"
+      ],
+      "acceptable_synonyms": [
+        "重排序",
+        "Rerank 模型",
+        "精排"
+      ],
+      "wrong_conclusions": [
+        "Rerank 与初始召回无关，只用于生成最终答案",
+        "Rerank 与 Bi-Encoder 的计算方式完全相同"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "6f4057c8521f02c0"
     },
     {
       "query_id": "rerank_topn",
@@ -163,7 +522,27 @@
       "required_facts": [
         "N较小，例如5"
       ],
-      "snapshot": "eval_runs/rerank.json"
+      "snapshot": "eval_runs/rerank.json",
+      "topic": "rerank",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_59dce0db58cc7eef"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2588231"
+      ],
+      "acceptable_synonyms": [
+        "重排序",
+        "Rerank 模型",
+        "精排"
+      ],
+      "wrong_conclusions": [
+        "Rerank 与初始召回无关，只用于生成最终答案",
+        "Rerank 与 Bi-Encoder 的计算方式完全相同"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "6f4057c8521f02c0"
     },
     {
       "query_id": "rerank_models",
@@ -172,7 +551,29 @@
         "BGE-Rerank",
         "Cohere Rerank"
       ],
-      "snapshot": "eval_runs/rerank.json"
+      "snapshot": "eval_runs/rerank.json",
+      "topic": "rerank",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_59dce0db58cc7eef",
+        "src_bc219024103fe90b"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://juejin.cn/post/7507564752434167845"
+      ],
+      "acceptable_synonyms": [
+        "重排序",
+        "Rerank 模型",
+        "精排"
+      ],
+      "wrong_conclusions": [
+        "Rerank 与初始召回无关，只用于生成最终答案",
+        "Rerank 与 Bi-Encoder 的计算方式完全相同"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "6f4057c8521f02c0"
     },
     {
       "query_id": "rerank_bge",
@@ -181,7 +582,29 @@
         "智源",
         "多语言、多功能重排序模型"
       ],
-      "snapshot": "eval_runs/rerank.json"
+      "snapshot": "eval_runs/rerank.json",
+      "topic": "rerank",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_59dce0db58cc7eef",
+        "src_bc219024103fe90b"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2588231",
+        "https://juejin.cn/post/7507564752434167845"
+      ],
+      "acceptable_synonyms": [
+        "重排序",
+        "Rerank 模型",
+        "精排"
+      ],
+      "wrong_conclusions": [
+        "Rerank 与初始召回无关，只用于生成最终答案",
+        "Rerank 与 Bi-Encoder 的计算方式完全相同"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "6f4057c8521f02c0"
     },
     {
       "query_id": "rrf_full",
@@ -191,7 +614,31 @@
         "倒数排名融合",
         "只看排名"
       ],
-      "snapshot": "eval_runs/rrf.json"
+      "snapshot": "eval_runs/rrf.json",
+      "topic": "rrf",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_57bc9948485bbda5",
+        "src_b51cbcc09208f8b3",
+        "src_d517dbcd09568c73"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter4/11_hybrid_search.md",
+        "https://www.cnblogs.com/sxxs/p/19901652"
+      ],
+      "acceptable_synonyms": [
+        "Reciprocal Rank Fusion",
+        "倒数排名融合",
+        "RRF 融合"
+      ],
+      "wrong_conclusions": [
+        "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
+        "RRF 的 k 取 1 最好，取其他值没有意义"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "d73c9b932a0b9b76"
     },
     {
       "query_id": "rrf_formula",
@@ -199,7 +646,27 @@
       "required_facts": [
         "1/(k+rank)"
       ],
-      "snapshot": "eval_runs/rrf.json"
+      "snapshot": "eval_runs/rrf.json",
+      "topic": "rrf",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_d517dbcd09568c73"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2710906"
+      ],
+      "acceptable_synonyms": [
+        "Reciprocal Rank Fusion",
+        "倒数排名融合",
+        "RRF 融合"
+      ],
+      "wrong_conclusions": [
+        "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
+        "RRF 的 k 取 1 最好，取其他值没有意义"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "d73c9b932a0b9b76"
     },
     {
       "query_id": "rrf_k",
@@ -207,7 +674,29 @@
       "required_facts": [
         "k=60"
       ],
-      "snapshot": "eval_runs/rrf.json"
+      "snapshot": "eval_runs/rrf.json",
+      "topic": "rrf",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_57bc9948485bbda5",
+        "src_d517dbcd09568c73"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2710906",
+        "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter4/11_hybrid_search.md"
+      ],
+      "acceptable_synonyms": [
+        "Reciprocal Rank Fusion",
+        "倒数排名融合",
+        "RRF 融合"
+      ],
+      "wrong_conclusions": [
+        "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
+        "RRF 的 k 取 1 最好，取其他值没有意义"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "d73c9b932a0b9b76"
     },
     {
       "query_id": "rrf_range",
@@ -216,7 +705,27 @@
         "量纲不一致",
         "没有上界"
       ],
-      "snapshot": "eval_runs/rrf.json"
+      "snapshot": "eval_runs/rrf.json",
+      "topic": "rrf",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_d517dbcd09568c73"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2710906"
+      ],
+      "acceptable_synonyms": [
+        "Reciprocal Rank Fusion",
+        "倒数排名融合",
+        "RRF 融合"
+      ],
+      "wrong_conclusions": [
+        "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
+        "RRF 的 k 取 1 最好，取其他值没有意义"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "d73c9b932a0b9b76"
     },
     {
       "query_id": "rrf_k_effect",
@@ -227,7 +736,27 @@
         "赢家通吃",
         "随机排序"
       ],
-      "snapshot": "eval_runs/rrf.json"
+      "snapshot": "eval_runs/rrf.json",
+      "topic": "rrf",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_d517dbcd09568c73"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2710906"
+      ],
+      "acceptable_synonyms": [
+        "Reciprocal Rank Fusion",
+        "倒数排名融合",
+        "RRF 融合"
+      ],
+      "wrong_conclusions": [
+        "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
+        "RRF 的 k 取 1 最好，取其他值没有意义"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "d73c9b932a0b9b76"
     },
     {
       "query_id": "rrf_gap",
@@ -235,7 +764,27 @@
       "required_facts": [
         "60%"
       ],
-      "snapshot": "eval_runs/rrf.json"
+      "snapshot": "eval_runs/rrf.json",
+      "topic": "rrf",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_d517dbcd09568c73"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2710906"
+      ],
+      "acceptable_synonyms": [
+        "Reciprocal Rank Fusion",
+        "倒数排名融合",
+        "RRF 融合"
+      ],
+      "wrong_conclusions": [
+        "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
+        "RRF 的 k 取 1 最好，取其他值没有意义"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "d73c9b932a0b9b76"
     },
     {
       "query_id": "rrf_why_not_concat",
@@ -243,7 +792,27 @@
       "required_facts": [
         "直接拼一起"
       ],
-      "snapshot": "eval_runs/rrf.json"
+      "snapshot": "eval_runs/rrf.json",
+      "topic": "rrf",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_d517dbcd09568c73"
+      ],
+      "gold_urls": [
+        "https://developer.cloud.tencent.com/article/2710906"
+      ],
+      "acceptable_synonyms": [
+        "Reciprocal Rank Fusion",
+        "倒数排名融合",
+        "RRF 融合"
+      ],
+      "wrong_conclusions": [
+        "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
+        "RRF 的 k 取 1 最好，取其他值没有意义"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "d73c9b932a0b9b76"
     },
     {
       "query_id": "zh_rank",
@@ -252,7 +821,27 @@
         "相关度排序",
         "分词算法不同"
       ],
-      "snapshot": "eval_runs/zh.json"
+      "snapshot": "eval_runs/zh.json",
+      "topic": "zh",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_d4847aa5e6a8bec3"
+      ],
+      "gold_urls": [
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ],
+      "acceptable_synonyms": [
+        "中文分词",
+        "分词",
+        "中文切词"
+      ],
+      "wrong_conclusions": [
+        "中文分词对搜索结果没有影响",
+        "搜索引擎的分词算法不会影响相关度排序"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "b45c2023e82e2b95"
     },
     {
       "query_id": "zh_benefit",
@@ -261,7 +850,27 @@
         "优化速度",
         "错别字矫正"
       ],
-      "snapshot": "eval_runs/zh.json"
+      "snapshot": "eval_runs/zh.json",
+      "topic": "zh",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_d4847aa5e6a8bec3"
+      ],
+      "gold_urls": [
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ],
+      "acceptable_synonyms": [
+        "中文分词",
+        "分词",
+        "中文切词"
+      ],
+      "wrong_conclusions": [
+        "中文分词对搜索结果没有影响",
+        "搜索引擎的分词算法不会影响相关度排序"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "b45c2023e82e2b95"
     },
     {
       "query_id": "zh_steps",
@@ -270,7 +879,29 @@
         "加载词典",
         "双向最大匹配"
       ],
-      "snapshot": "eval_runs/zh.json"
+      "snapshot": "eval_runs/zh.json",
+      "topic": "zh",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_1e53d39a6a60273a",
+        "src_d4847aa5e6a8bec3"
+      ],
+      "gold_urls": [
+        "https://patents.google.com/patent/CN103678684A/zh",
+        "https://cnindex.fudan.edu.cn/e3/6a/c42600a516970/page.htm"
+      ],
+      "acceptable_synonyms": [
+        "中文分词",
+        "分词",
+        "中文切词"
+      ],
+      "wrong_conclusions": [
+        "中文分词对搜索结果没有影响",
+        "搜索引擎的分词算法不会影响相关度排序"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "b45c2023e82e2b95"
     },
     {
       "query_id": "zh_atomic",
@@ -278,7 +909,27 @@
       "required_facts": [
         "不可分割的最小语素单位"
       ],
-      "snapshot": "eval_runs/zh.json"
+      "snapshot": "eval_runs/zh.json",
+      "topic": "zh",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_d4847aa5e6a8bec3"
+      ],
+      "gold_urls": [
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ],
+      "acceptable_synonyms": [
+        "中文分词",
+        "分词",
+        "中文切词"
+      ],
+      "wrong_conclusions": [
+        "中文分词对搜索结果没有影响",
+        "搜索引擎的分词算法不会影响相关度排序"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "b45c2023e82e2b95"
     },
     {
       "query_id": "zh_methods",
@@ -287,7 +938,27 @@
         "统计法",
         "规则理解法"
       ],
-      "snapshot": "eval_runs/zh.json"
+      "snapshot": "eval_runs/zh.json",
+      "topic": "zh",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_d4847aa5e6a8bec3"
+      ],
+      "gold_urls": [
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ],
+      "acceptable_synonyms": [
+        "中文分词",
+        "分词",
+        "中文切词"
+      ],
+      "wrong_conclusions": [
+        "中文分词对搜索结果没有影响",
+        "搜索引擎的分词算法不会影响相关度排序"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "b45c2023e82e2b95"
     },
     {
       "query_id": "zh_dict",
@@ -295,7 +966,27 @@
       "required_facts": [
         "4字词为基础的词典"
       ],
-      "snapshot": "eval_runs/zh.json"
+      "snapshot": "eval_runs/zh.json",
+      "topic": "zh",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_d4847aa5e6a8bec3"
+      ],
+      "gold_urls": [
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ],
+      "acceptable_synonyms": [
+        "中文分词",
+        "分词",
+        "中文切词"
+      ],
+      "wrong_conclusions": [
+        "中文分词对搜索结果没有影响",
+        "搜索引擎的分词算法不会影响相关度排序"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "b45c2023e82e2b95"
     },
     {
       "query_id": "zh_sem",
@@ -303,7 +994,27 @@
       "required_facts": [
         "提高信息检索引擎对语义的理解"
       ],
-      "snapshot": "eval_runs/zh.json"
+      "snapshot": "eval_runs/zh.json",
+      "topic": "zh",
+      "time_range": "不限（固定快照）",
+      "gold_source_ids": [
+        "src_d4847aa5e6a8bec3"
+      ],
+      "gold_urls": [
+        "https://patents.google.com/patent/CN103678684A/zh"
+      ],
+      "acceptable_synonyms": [
+        "中文分词",
+        "分词",
+        "中文切词"
+      ],
+      "wrong_conclusions": [
+        "中文分词对搜索结果没有影响",
+        "搜索引擎的分词算法不会影响相关度排序"
+      ],
+      "annotator": "assistant (待用户复核)",
+      "labeled_at": "2026-12-15",
+      "snapshot_version": "b45c2023e82e2b95"
     }
   ]
 }

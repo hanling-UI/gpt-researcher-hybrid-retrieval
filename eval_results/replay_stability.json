@@ -1,0 +1,75 @@
+{
+  "run_a": "replay_run1.json",
+  "run_b": "replay.json",
+  "dataset": "evals/datasets/queries_v1.json",
+  "dataset_version": "v3",
+  "max_abs_metric_delta": 0.0,
+  "by_mode": {
+    "embeddings": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "budgets_fact_coverage_delta": {
+        "1000": 0.0,
+        "2000": 0.0,
+        "4000": 0.0
+      },
+      "latency_ms_a": 1874.1,
+      "latency_ms_b": 1838.9,
+      "queries": 35
+    },
+    "hybrid": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "budgets_fact_coverage_delta": {
+        "1000": 0.0,
+        "2000": 0.0,
+        "4000": 0.0
+      },
+      "latency_ms_a": 878.7,
+      "latency_ms_b": 937.2,
+      "queries": 35
+    },
+    "hybrid+rerank": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "budgets_fact_coverage_delta": {
+        "1000": 0.0,
+        "2000": 0.0,
+        "4000": 0.0
+      },
+      "latency_ms_a": 1560.4,
+      "latency_ms_b": 1511.5,
+      "queries": 35
+    },
+    "keyword": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "budgets_fact_coverage_delta": {
+        "1000": 0.0,
+        "2000": 0.0,
+        "4000": 0.0
+      },
+      "latency_ms_a": 93.6,
+      "latency_ms_b": 92.7,
+      "queries": 35
+    },
+    "upstream_direct": {
+      "recall_at_k": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_k": 0.0,
+      "budgets_fact_coverage_delta": {
+        "1000": 0.0,
+        "2000": 0.0,
+        "4000": 0.0
+      },
+      "latency_ms_a": 0.8,
+      "latency_ms_b": 0.7,
+      "queries": 35
+    }
+  },
+  "note": "两次运行的 rank/预算指标是否一致可看这里的差值；延迟受网络与本机负载影响，不作为稳定性结论。两次运行是同一固定快照，未重新联网检索。"
+}
