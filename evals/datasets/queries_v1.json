@@ -1,8 +1,8 @@
 {
-  "version": "v3",
-  "labeled_by": "manual (authored against fixed snapshots; facts validated as substrings)",
+  "version": "v4",
+  "labeled_by": "assistant（初标）+ 韩玲（复核/确认修改；非独立第三方盲标）",
   "labeled_at": "2026-12-15",
-  "note": "35 条查询基于 5 份既有快照标注（由 assistant 代标，待用户复核，非独立第三方）；每条 required_fact 已逐条校验为快照原文子串（见 gold_source_ids 与 snapshot_version）；尚未覆盖时间范围变化/无答案等类型，time_range 仅表示固定快照不限时间。",
+  "note": "35 条查询基于 5 份既有快照标注；assistant 初标、韩玲于 2026-12-15 复核并确认，16 条按复核建议修改（含 chunk_cost → chunk_strategy_impact），19 条保留。每条 required_fact 已校验为快照原文子串；仍未覆盖时间范围变化/无答案等类型，time_range 仅表示固定快照不限时间。",
   "queries": [
     {
       "query_id": "bm25_what",
@@ -27,27 +27,28 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2f8355a5884dfaaf"
+      "snapshot_version": "2f8355a5884dfaaf",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "bm25_terms",
       "query": "BM25 怎么衡量词的重要性",
       "required_facts": [
-        "词频逆文档频率",
-        "TF-IDF"
+        "词频逆文档频率（TF-IDF）",
+        "计算文档中每个词的重要性"
       ],
       "snapshot": "eval_runs/bm25.json",
       "topic": "bm25",
       "time_range": "不限（固定快照）",
       "gold_source_ids": [
-        "src_76ddfe2ba08f223c",
-        "src_fbfd26458144dd6c"
+        "src_76ddfe2ba08f223c"
       ],
       "gold_urls": [
-        "https://cloud.baidu.com/article/1227977",
-        "https://www.53ai.com/news/RAG/2024080632561.html"
+        "https://cloud.baidu.com/article/1227977"
       ],
       "acceptable_synonyms": [
         "BM25 算法",
@@ -57,9 +58,12 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2f8355a5884dfaaf"
+      "snapshot_version": "2f8355a5884dfaaf",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "bm25_sem",
@@ -84,15 +88,18 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2f8355a5884dfaaf"
+      "snapshot_version": "2f8355a5884dfaaf",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "bm25_scene",
       "query": "BM25 更适合什么场景",
       "required_facts": [
-        "快速处理大规模数据"
+        "BM25更适合需要快速处理大规模数据且对语义理解要求不高的场景"
       ],
       "snapshot": "eval_runs/bm25.json",
       "topic": "bm25",
@@ -111,16 +118,18 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2f8355a5884dfaaf"
+      "snapshot_version": "2f8355a5884dfaaf",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "bm25_limit",
       "query": "BM25 的效果受哪些因素影响",
       "required_facts": [
-        "词汇表大小",
-        "文本长度"
+        "BM25算法的效果受到词汇表大小、文本长度等因素的影响"
       ],
       "snapshot": "eval_runs/bm25.json",
       "topic": "bm25",
@@ -139,16 +148,19 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2f8355a5884dfaaf"
+      "snapshot_version": "2f8355a5884dfaaf",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "bm25_choose",
       "query": "BM25 和语义向量检索怎么选",
       "required_facts": [
-        "各有优缺点",
-        "根据具体的应用场景"
+        "在一些传统的信息检索任务中，如网页搜索、问答系统等，BM25算法已经表现得非常出色",
+        "而在一些需要更复杂语义理解的场景中，如自然语言处理、智能客服等，语义向量检索则表现得更为出色"
       ],
       "snapshot": "eval_runs/bm25.json",
       "topic": "bm25",
@@ -167,15 +179,18 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2f8355a5884dfaaf"
+      "snapshot_version": "2f8355a5884dfaaf",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "bm25_impl",
       "query": "BM25 实现起来复杂吗",
       "required_facts": [
-        "实现相对简单"
+        "BM25算法的实现相对简单"
       ],
       "snapshot": "eval_runs/bm25.json",
       "topic": "bm25",
@@ -194,9 +209,12 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2f8355a5884dfaaf"
+      "snapshot_version": "2f8355a5884dfaaf",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "chunk_balance",
@@ -223,9 +241,12 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2127de290248071d"
+      "snapshot_version": "2127de290248071d",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "chunk_window",
@@ -252,16 +273,19 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2127de290248071d"
+      "snapshot_version": "2127de290248071d",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "chunk_why_not_big",
       "query": "为什么 chunk 不是越大越好",
       "required_facts": [
-        "主题稀释",
-        "信息损失"
+        "如果一个块包含太多不相关的主题，它的语义就会被稀释，导致在检索时无法被精确匹配",
+        "过大的块会严重影响RAG系统的性能"
       ],
       "snapshot": "eval_runs/chunk.json",
       "topic": "chunk",
@@ -281,9 +305,12 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2127de290248071d"
+      "snapshot_version": "2127de290248071d",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "chunk_fixed",
@@ -310,9 +337,12 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2127de290248071d"
+      "snapshot_version": "2127de290248071d",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "chunk_what",
@@ -338,15 +368,18 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2127de290248071d"
+      "snapshot_version": "2127de290248071d",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "chunk_llm_long",
       "query": "LLM 处理很长上下文时有什么倾向",
       "required_facts": [
-        "更好地记住开头和结尾的信息"
+        "它倾向于更好地记住开头和结尾的信息，而忽略中间部分的内容"
       ],
       "snapshot": "eval_runs/chunk.json",
       "topic": "chunk",
@@ -366,15 +399,18 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2127de290248071d"
+      "snapshot_version": "2127de290248071d",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
-      "query_id": "chunk_cost",
-      "query": "chunk 过大为什么会增加成本",
+      "query_id": "chunk_strategy_impact",
+      "query": "分块策略会直接影响哪些方面",
       "required_facts": [
-        "成本高"
+        "分块策略直接决定检索召回上限、上下文利用率与成本"
       ],
       "snapshot": "eval_runs/chunk.json",
       "topic": "chunk",
@@ -394,15 +430,18 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "2127de290248071d"
+      "snapshot_version": "2127de290248071d",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "rerank_role",
       "query": "Rerank 在 RAG 里起什么作用",
       "required_facts": [
-        "精细化重新排序"
+        "对初步检索到的文档结果进行精细化重新排序"
       ],
       "snapshot": "eval_runs/rerank.json",
       "topic": "rerank",
@@ -422,16 +461,19 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "6f4057c8521f02c0"
+      "snapshot_version": "6f4057c8521f02c0",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "rerank_vs_bi",
       "query": "Rerank 模型和 Bi-Encoder 有什么不同",
       "required_facts": [
-        "交叉分析",
-        "分别通过编码器"
+        "查询和文档分别通过编码器（通常是同一个）独立地转换为向量",
+        "将查询和文档拼接在一起，作为一个完整的序列输入到模型中"
       ],
       "snapshot": "eval_runs/rerank.json",
       "topic": "rerank",
@@ -451,29 +493,28 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "6f4057c8521f02c0"
+      "snapshot_version": "6f4057c8521f02c0",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "rerank_flow",
       "query": "Rerank 在 RAG 流程中的位置",
       "required_facts": [
-        "初步检索",
-        "重排序"
+        "位于初始检索和最终生成之间",
+        "对初步检索到的大量候选文档（例如100-1000个）进行重新评分和排序"
       ],
       "snapshot": "eval_runs/rerank.json",
       "topic": "rerank",
       "time_range": "不限（固定快照）",
       "gold_source_ids": [
-        "src_20cc59ee2e6ff6e6",
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
       "gold_urls": [
-        "https://developer.cloud.tencent.com/article/2588231",
-        "https://juejin.cn/post/7507564752434167845",
-        "https://www.woshipm.com/ai/6270488.html"
+        "https://developer.cloud.tencent.com/article/2588231"
       ],
       "acceptable_synonyms": [
         "重排序",
@@ -484,9 +525,12 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "6f4057c8521f02c0"
+      "snapshot_version": "6f4057c8521f02c0",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "rerank_recall",
@@ -512,9 +556,12 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "6f4057c8521f02c0"
+      "snapshot_version": "6f4057c8521f02c0",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "rerank_topn",
@@ -540,9 +587,12 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "6f4057c8521f02c0"
+      "snapshot_version": "6f4057c8521f02c0",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "rerank_models",
@@ -571,27 +621,27 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "6f4057c8521f02c0"
+      "snapshot_version": "6f4057c8521f02c0",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "rerank_bge",
       "query": "bge-reranker-v2-m3 是什么",
       "required_facts": [
-        "智源",
-        "多语言、多功能重排序模型"
+        "智源最新的多语言、多功能重排序模型"
       ],
       "snapshot": "eval_runs/rerank.json",
       "topic": "rerank",
       "time_range": "不限（固定快照）",
       "gold_source_ids": [
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
       "gold_urls": [
-        "https://developer.cloud.tencent.com/article/2588231",
-        "https://juejin.cn/post/7507564752434167845"
+        "https://developer.cloud.tencent.com/article/2588231"
       ],
       "acceptable_synonyms": [
         "重排序",
@@ -602,9 +652,12 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "6f4057c8521f02c0"
+      "snapshot_version": "6f4057c8521f02c0",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "rrf_full",
@@ -636,9 +689,12 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "d73c9b932a0b9b76"
+      "snapshot_version": "d73c9b932a0b9b76",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "rrf_formula",
@@ -664,9 +720,12 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "d73c9b932a0b9b76"
+      "snapshot_version": "d73c9b932a0b9b76",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "rrf_k",
@@ -694,9 +753,12 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "d73c9b932a0b9b76"
+      "snapshot_version": "d73c9b932a0b9b76",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "rrf_range",
@@ -723,9 +785,12 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "d73c9b932a0b9b76"
+      "snapshot_version": "d73c9b932a0b9b76",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "rrf_k_effect",
@@ -754,15 +819,18 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "d73c9b932a0b9b76"
+      "snapshot_version": "d73c9b932a0b9b76",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "rrf_gap",
       "query": "纯关键词检索在口语化提问上的召回差距",
       "required_facts": [
-        "60%"
+        "Top-5 召回率只有向量检索的 60% 左右"
       ],
       "snapshot": "eval_runs/rrf.json",
       "topic": "rrf",
@@ -782,15 +850,19 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "d73c9b932a0b9b76"
+      "snapshot_version": "d73c9b932a0b9b76",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "rrf_why_not_concat",
       "query": "多路召回结果为什么不能直接拼接",
       "required_facts": [
-        "直接拼一起"
+        "模型上下文里塞了一堆重复、甚至互相矛盾的片段",
+        "token 成本倒是先涨上去了"
       ],
       "snapshot": "eval_runs/rrf.json",
       "topic": "rrf",
@@ -810,16 +882,19 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "d73c9b932a0b9b76"
+      "snapshot_version": "d73c9b932a0b9b76",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "zh_rank",
       "query": "中文分词对搜索结果排序有什么影响",
       "required_facts": [
-        "相关度排序",
-        "分词算法不同"
+        "中文分词的准确与否，直接影响到对搜索结果的相关度排序",
+        "搜索引擎的分词算法不同，词库的不同都会影响搜索结果的相关度"
       ],
       "snapshot": "eval_runs/zh.json",
       "topic": "zh",
@@ -839,9 +914,12 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "b45c2023e82e2b95"
+      "snapshot_version": "b45c2023e82e2b95",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "zh_benefit",
@@ -868,9 +946,12 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "b45c2023e82e2b95"
+      "snapshot_version": "b45c2023e82e2b95",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "zh_steps",
@@ -899,9 +980,12 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "b45c2023e82e2b95"
+      "snapshot_version": "b45c2023e82e2b95",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "zh_atomic",
@@ -927,9 +1011,12 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "b45c2023e82e2b95"
+      "snapshot_version": "b45c2023e82e2b95",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "zh_methods",
@@ -956,15 +1043,18 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "b45c2023e82e2b95"
+      "snapshot_version": "b45c2023e82e2b95",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     },
     {
       "query_id": "zh_dict",
       "query": "基于词典的分词速度怎么样",
       "required_facts": [
-        "4字词为基础的词典"
+        "基于4字词为基础的词典在查找4字以下成词的速度会很快"
       ],
       "snapshot": "eval_runs/zh.json",
       "topic": "zh",
@@ -984,9 +1074,12 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "b45c2023e82e2b95"
+      "snapshot_version": "b45c2023e82e2b95",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "modified"
     },
     {
       "query_id": "zh_sem",
@@ -1012,9 +1105,17 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant (待用户复核)",
+      "annotator": "assistant（初标）",
       "labeled_at": "2026-12-15",
-      "snapshot_version": "b45c2023e82e2b95"
+      "snapshot_version": "b45c2023e82e2b95",
+      "reviewed_by": "韩玲",
+      "reviewed_at": "2026-12-15",
+      "review_action": "kept"
     }
-  ]
+  ],
+  "reviewed_by": "韩玲",
+  "reviewed_at": "2026-12-15",
+  "review_status": "reviewed",
+  "review_changes": 16,
+  "review_kept": 19
 }

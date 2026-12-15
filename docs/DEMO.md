@@ -54,7 +54,7 @@ python -m pytest tests/test_hybrid_retrieval.py tests/test_evidence_store.py tes
 4. **归属与隐私（1 分钟）**：口令会话下，新开无痕窗口登录后访问另一会话的带 owner 报告 → 404；A 自己可见。
    查看日志脱敏与 `.env.example`（无真实 key）；`.env` 不入库。
 5. **测试与限制（0.5 分钟）**：`46 passed`；上游 99 failed/20 errors 为改造前既有问题；
-   论断校验是词级重叠不是语义蕴含；数据集为 assistant 代标待用户复核。
+   论断校验是词级重叠不是语义蕴含；数据集为 assistant 初标、韩玲复核（v4，16 条修改/19 条保留）。
 
 ## 后台日志：研究卡住时怎么看
 

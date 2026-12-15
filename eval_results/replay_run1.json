@@ -1,8 +1,8 @@
 {
   "run_meta": {
     "dataset": "evals/datasets/queries_v1.json",
-    "dataset_version": "v3",
-    "started_at": "2026-12-15T13:46:15.555160+00:00",
+    "dataset_version": "v4",
+    "started_at": "2026-12-15T15:25:52.722931+00:00",
     "embedding_model": "custom:text-embedding-v4",
     "rerank_backend": "dashscope",
     "rerank_top_k": "3",
@@ -20,7 +20,7 @@
       "hybrid",
       "hybrid+rerank"
     ],
-    "finished_at": "2026-12-15T13:49:01.436461+00:00"
+    "finished_at": "2026-12-15T15:28:39.892623+00:00"
   },
   "summary": {
     "modes": {
@@ -29,7 +29,7 @@
         "rank_k": 3,
         "recall_at_k": 1.0,
         "mrr": 0.7714,
-        "ndcg_at_k": 0.8241,
+        "ndcg_at_k": 0.8223,
         "avg_latency_ms": 0.8,
         "budgets": {
           "1000": {
@@ -52,24 +52,24 @@
       "keyword": {
         "queries": 35,
         "rank_k": 3,
-        "recall_at_k": 0.8429,
-        "mrr": 0.7667,
-        "ndcg_at_k": 0.7725,
-        "avg_latency_ms": 93.6,
+        "recall_at_k": 0.8,
+        "mrr": 0.7381,
+        "ndcg_at_k": 0.7439,
+        "avg_latency_ms": 100.2,
         "budgets": {
           "1000": {
-            "fact_coverage": 0.5762,
+            "fact_coverage": 0.5333,
             "avg_chars": 1000.1,
             "duplicate_ratio": 0.0
           },
           "2000": {
-            "fact_coverage": 0.8,
+            "fact_coverage": 0.7571,
             "avg_chars": 1809.4,
             "duplicate_ratio": 0.0
           },
           "4000": {
-            "fact_coverage": 0.8571,
-            "avg_chars": 3058.3,
+            "fact_coverage": 0.8143,
+            "avg_chars": 3112.6,
             "duplicate_ratio": 0.0
           }
         }
@@ -78,12 +78,12 @@
         "queries": 35,
         "rank_k": 3,
         "recall_at_k": 0.8143,
-        "mrr": 0.6381,
-        "ndcg_at_k": 0.5994,
-        "avg_latency_ms": 1874.1,
+        "mrr": 0.6429,
+        "ndcg_at_k": 0.6351,
+        "avg_latency_ms": 1829.4,
         "budgets": {
           "1000": {
-            "fact_coverage": 0.3905,
+            "fact_coverage": 0.3762,
             "avg_chars": 1000.2,
             "duplicate_ratio": 0.0
           },
@@ -102,24 +102,24 @@
       "hybrid": {
         "queries": 35,
         "rank_k": 3,
-        "recall_at_k": 0.7286,
-        "mrr": 0.6381,
-        "ndcg_at_k": 0.6741,
-        "avg_latency_ms": 878.7,
+        "recall_at_k": 0.7429,
+        "mrr": 0.6095,
+        "ndcg_at_k": 0.6512,
+        "avg_latency_ms": 941.6,
         "budgets": {
           "1000": {
-            "fact_coverage": 0.6905,
+            "fact_coverage": 0.7048,
             "avg_chars": 1001.1,
             "duplicate_ratio": 0.0
           },
           "2000": {
-            "fact_coverage": 0.7286,
-            "avg_chars": 1691.7,
+            "fact_coverage": 0.7429,
+            "avg_chars": 1703.2,
             "duplicate_ratio": 0.0
           },
           "4000": {
-            "fact_coverage": 0.7286,
-            "avg_chars": 1691.7,
+            "fact_coverage": 0.7429,
+            "avg_chars": 1703.2,
             "duplicate_ratio": 0.0
           }
         }
@@ -127,32 +127,34 @@
       "hybrid+rerank": {
         "queries": 35,
         "rank_k": 3,
-        "recall_at_k": 0.7714,
-        "mrr": 0.7952,
-        "ndcg_at_k": 0.8014,
-        "avg_latency_ms": 1560.4,
+        "recall_at_k": 0.7857,
+        "mrr": 0.7571,
+        "ndcg_at_k": 0.7752,
+        "avg_latency_ms": 1551.7,
         "budgets": {
           "1000": {
-            "fact_coverage": 0.7286,
+            "fact_coverage": 0.6857,
             "avg_chars": 1001.1,
             "duplicate_ratio": 0.0
           },
           "2000": {
-            "fact_coverage": 0.7714,
-            "avg_chars": 1690.6,
+            "fact_coverage": 0.7857,
+            "avg_chars": 1691.3,
             "duplicate_ratio": 0.0
           },
           "4000": {
-            "fact_coverage": 0.7714,
-            "avg_chars": 1691.1,
+            "fact_coverage": 0.7857,
+            "avg_chars": 1692.4,
             "duplicate_ratio": 0.0
           }
         }
       }
     },
-    "failures": 75
+    "errors": 0,
+    "low_coverage_cases": 80
   },
-  "failures": [
+  "errors": [],
+  "low_coverage_cases": [
     {
       "query_id": "bm25_what",
       "mode": "upstream_direct",
@@ -174,6 +176,11 @@
       "reason": "1000 字符预算下证据覆盖为 0"
     },
     {
+      "query_id": "bm25_terms",
+      "mode": "hybrid+rerank",
+      "reason": "1000 字符预算下证据覆盖为 0"
+    },
+    {
       "query_id": "bm25_sem",
       "mode": "embeddings",
       "reason": "1000 字符预算下证据覆盖为 0"
@@ -186,21 +193,6 @@
     {
       "query_id": "bm25_choose",
       "mode": "upstream_direct",
-      "reason": "1000 字符预算下证据覆盖为 0"
-    },
-    {
-      "query_id": "bm25_choose",
-      "mode": "keyword",
-      "reason": "1000 字符预算下证据覆盖为 0"
-    },
-    {
-      "query_id": "bm25_choose",
-      "mode": "embeddings",
-      "reason": "1000 字符预算下证据覆盖为 0"
-    },
-    {
-      "query_id": "bm25_choose",
-      "mode": "hybrid",
       "reason": "1000 字符预算下证据覆盖为 0"
     },
     {
@@ -309,6 +301,36 @@
       "reason": "1000 字符预算下证据覆盖为 0"
     },
     {
+      "query_id": "rerank_vs_bi",
+      "mode": "keyword",
+      "reason": "1000 字符预算下证据覆盖为 0"
+    },
+    {
+      "query_id": "rerank_vs_bi",
+      "mode": "embeddings",
+      "reason": "1000 字符预算下证据覆盖为 0"
+    },
+    {
+      "query_id": "rerank_flow",
+      "mode": "keyword",
+      "reason": "1000 字符预算下证据覆盖为 0"
+    },
+    {
+      "query_id": "rerank_flow",
+      "mode": "embeddings",
+      "reason": "1000 字符预算下证据覆盖为 0"
+    },
+    {
+      "query_id": "rerank_flow",
+      "mode": "hybrid",
+      "reason": "1000 字符预算下证据覆盖为 0"
+    },
+    {
+      "query_id": "rerank_flow",
+      "mode": "hybrid+rerank",
+      "reason": "1000 字符预算下证据覆盖为 0"
+    },
+    {
       "query_id": "rerank_recall",
       "mode": "upstream_direct",
       "reason": "1000 字符预算下证据覆盖为 0"
@@ -366,6 +388,11 @@
     {
       "query_id": "rerank_bge",
       "mode": "upstream_direct",
+      "reason": "1000 字符预算下证据覆盖为 0"
+    },
+    {
+      "query_id": "rerank_bge",
+      "mode": "keyword",
       "reason": "1000 字符预算下证据覆盖为 0"
     },
     {
@@ -539,7 +566,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 19.0,
+      "latency_ms": 19.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -631,7 +658,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 19.0
+          "latency_ms": 19.7
         }
       ]
     },
@@ -644,7 +671,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 751.6,
+      "latency_ms": 828.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -748,7 +775,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 751.6
+          "latency_ms": 828.3
         }
       ]
     },
@@ -761,7 +788,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 888.1,
+      "latency_ms": 1215.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -865,7 +892,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 888.1
+          "latency_ms": 1215.5
         }
       ]
     },
@@ -878,7 +905,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 743.8,
+      "latency_ms": 976.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -970,7 +997,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 743.8
+          "latency_ms": 976.1
         }
       ]
     },
@@ -983,7 +1010,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1642.5,
+      "latency_ms": 1552.2,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -1075,7 +1102,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1642.5
+          "latency_ms": 1552.2
         }
       ]
     },
@@ -1086,14 +1113,13 @@
       "snapshot": "eval_runs/bm25.json",
       "snapshot_version": "2f8355a5884dfaaf",
       "gold_source_ids": [
-        "src_76ddfe2ba08f223c",
-        "src_fbfd26458144dd6c"
+        "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
-        "ndcg_at_k": 0.6934,
+        "ndcg_at_k": 0.6309,
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
@@ -1138,7 +1164,7 @@
           "rank": 3,
           "title_or_source": "https://www.53ai.com/news/RAG/2024080632561.html",
           "chars": 8662,
-          "fact_hit": true
+          "fact_hit": false
         }
       ],
       "error": "",
@@ -1155,7 +1181,7 @@
           "rank_metrics": {
             "recall_at_k": 1.0,
             "mrr": 0.5,
-            "ndcg_at_k": 0.6934,
+            "ndcg_at_k": 0.6309,
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
@@ -1183,7 +1209,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.8
         }
       ]
     },
@@ -1194,10 +1220,9 @@
       "snapshot": "eval_runs/bm25.json",
       "snapshot_version": "2f8355a5884dfaaf",
       "gold_source_ids": [
-        "src_76ddfe2ba08f223c",
-        "src_fbfd26458144dd6c"
+        "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 34.2,
+      "latency_ms": 35.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -1285,7 +1310,7 @@
               "blocks": 2
             }
           },
-          "latency_ms": 34.2
+          "latency_ms": 35.8
         }
       ]
     },
@@ -1296,14 +1321,13 @@
       "snapshot": "eval_runs/bm25.json",
       "snapshot_version": "2f8355a5884dfaaf",
       "gold_source_ids": [
-        "src_76ddfe2ba08f223c",
-        "src_fbfd26458144dd6c"
+        "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 924.8,
+      "latency_ms": 932.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
-        "ndcg_at_k": 0.2961,
+        "ndcg_at_k": 0.6309,
         "chunks_used": 8,
         "top_k_chunks": 3,
         "facts_covered": [
@@ -1354,13 +1378,13 @@
           "rank": 4,
           "title_or_source": "https://www.53ai.com/news/RAG/2024080632561.html",
           "chars": 1117,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 5,
           "title_or_source": "https://www.53ai.com/news/RAG/2024080632561.html",
           "chars": 1082,
-          "fact_hit": true
+          "fact_hit": false
         }
       ],
       "error": "",
@@ -1377,7 +1401,7 @@
           "rank_metrics": {
             "recall_at_k": 1.0,
             "mrr": 0.5,
-            "ndcg_at_k": 0.2961,
+            "ndcg_at_k": 0.6309,
             "chunks_used": 8,
             "top_k_chunks": 3,
             "facts_covered": [
@@ -1405,7 +1429,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 924.8
+          "latency_ms": 932.0
         }
       ]
     },
@@ -1416,14 +1440,13 @@
       "snapshot": "eval_runs/bm25.json",
       "snapshot_version": "2f8355a5884dfaaf",
       "gold_source_ids": [
-        "src_76ddfe2ba08f223c",
-        "src_fbfd26458144dd6c"
+        "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 999.8,
+      "latency_ms": 920.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
-        "ndcg_at_k": 0.6934,
+        "ndcg_at_k": 0.6309,
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
@@ -1468,7 +1491,7 @@
           "rank": 3,
           "title_or_source": "https://www.53ai.com/news/RAG/2024080632561.html",
           "chars": 513,
-          "fact_hit": true
+          "fact_hit": false
         }
       ],
       "error": "",
@@ -1485,7 +1508,7 @@
           "rank_metrics": {
             "recall_at_k": 1.0,
             "mrr": 0.5,
-            "ndcg_at_k": 0.6934,
+            "ndcg_at_k": 0.6309,
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
@@ -1513,7 +1536,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 999.8
+          "latency_ms": 920.1
         }
       ]
     },
@@ -1524,36 +1547,35 @@
       "snapshot": "eval_runs/bm25.json",
       "snapshot_version": "2f8355a5884dfaaf",
       "gold_source_ids": [
-        "src_76ddfe2ba08f223c",
-        "src_fbfd26458144dd6c"
+        "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1412.3,
+      "latency_ms": 1620.5,
       "rank_metrics": {
-        "recall_at_k": 0.5,
-        "mrr": 1.0,
-        "ndcg_at_k": 1.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_k": 0.0,
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
           false,
-          true
+          false
         ]
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 0.5,
+          "fact_coverage": 0.0,
           "context_chars": 1001,
           "duplicate_ratio": 0.0,
           "blocks": 2
         },
         "2000": {
-          "fact_coverage": 0.5,
+          "fact_coverage": 0.0,
           "context_chars": 1713,
           "duplicate_ratio": 0.0,
           "blocks": 3
         },
         "4000": {
-          "fact_coverage": 0.5,
+          "fact_coverage": 0.0,
           "context_chars": 1713,
           "duplicate_ratio": 0.0,
           "blocks": 3
@@ -1564,7 +1586,7 @@
           "rank": 1,
           "title_or_source": "https://www.53ai.com/news/RAG/2024080632561.html",
           "chars": 513,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 2,
@@ -1591,37 +1613,37 @@
           "stage": "retrieve",
           "blocks": 3,
           "rank_metrics": {
-            "recall_at_k": 0.5,
-            "mrr": 1.0,
-            "ndcg_at_k": 1.0,
+            "recall_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
               false,
-              true
+              false
             ]
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 0.5,
+              "fact_coverage": 0.0,
               "context_chars": 1001,
               "duplicate_ratio": 0.0,
               "blocks": 2
             },
             "2000": {
-              "fact_coverage": 0.5,
+              "fact_coverage": 0.0,
               "context_chars": 1713,
               "duplicate_ratio": 0.0,
               "blocks": 3
             },
             "4000": {
-              "fact_coverage": 0.5,
+              "fact_coverage": 0.0,
               "context_chars": 1713,
               "duplicate_ratio": 0.0,
               "blocks": 3
             }
           },
-          "latency_ms": 1412.3
+          "latency_ms": 1620.5
         }
       ]
     },
@@ -1739,7 +1761,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 31.8,
+      "latency_ms": 33.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -1831,7 +1853,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 31.8
+          "latency_ms": 33.5
         }
       ]
     },
@@ -1844,7 +1866,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 1045.8,
+      "latency_ms": 756.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -1948,7 +1970,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1045.8
+          "latency_ms": 756.0
         }
       ]
     },
@@ -1961,7 +1983,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 707.7,
+      "latency_ms": 725.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2053,7 +2075,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 707.7
+          "latency_ms": 725.7
         }
       ]
     },
@@ -2066,7 +2088,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 1331.4,
+      "latency_ms": 1416.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2158,7 +2180,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1331.4
+          "latency_ms": 1416.5
         }
       ]
     },
@@ -2171,7 +2193,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2263,7 +2285,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -2276,7 +2298,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 33.2,
+      "latency_ms": 34.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2362,7 +2384,7 @@
               "blocks": 2
             }
           },
-          "latency_ms": 33.2
+          "latency_ms": 34.6
         }
       ]
     },
@@ -2375,7 +2397,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 708.3,
+      "latency_ms": 951.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2479,7 +2501,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 708.3
+          "latency_ms": 951.5
         }
       ]
     },
@@ -2492,7 +2514,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 855.9,
+      "latency_ms": 1101.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2584,7 +2606,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 855.9
+          "latency_ms": 1101.9
         }
       ]
     },
@@ -2597,7 +2619,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 1316.1,
+      "latency_ms": 1401.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2689,7 +2711,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1316.1
+          "latency_ms": 1401.7
         }
       ]
     },
@@ -2710,7 +2732,6 @@
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          true,
           true
         ]
       },
@@ -2772,7 +2793,6 @@
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              true,
               true
             ]
           },
@@ -2809,7 +2829,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 31.8,
+      "latency_ms": 34.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2817,7 +2837,6 @@
         "chunks_used": 1,
         "top_k_chunks": 1,
         "facts_covered": [
-          true,
           true
         ]
       },
@@ -2867,7 +2886,6 @@
             "chunks_used": 1,
             "top_k_chunks": 1,
             "facts_covered": [
-              true,
               true
             ]
           },
@@ -2891,7 +2909,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 31.8
+          "latency_ms": 34.0
         }
       ]
     },
@@ -2904,7 +2922,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1001.5,
+      "latency_ms": 744.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2912,7 +2930,6 @@
         "chunks_used": 8,
         "top_k_chunks": 3,
         "facts_covered": [
-          true,
           true
         ]
       },
@@ -2986,7 +3003,6 @@
             "chunks_used": 8,
             "top_k_chunks": 3,
             "facts_covered": [
-              true,
               true
             ]
           },
@@ -3010,7 +3026,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1001.5
+          "latency_ms": 744.5
         }
       ]
     },
@@ -3023,7 +3039,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 671.9,
+      "latency_ms": 684.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -3031,7 +3047,6 @@
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          true,
           true
         ]
       },
@@ -3093,7 +3108,6 @@
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              true,
               true
             ]
           },
@@ -3117,7 +3131,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 671.9
+          "latency_ms": 684.7
         }
       ]
     },
@@ -3130,7 +3144,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1508.1,
+      "latency_ms": 1355.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -3138,7 +3152,6 @@
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          true,
           true
         ]
       },
@@ -3200,7 +3213,6 @@
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              true,
               true
             ]
           },
@@ -3224,7 +3236,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1508.1
+          "latency_ms": 1355.2
         }
       ]
     },
@@ -3344,11 +3356,11 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 32.6,
+      "latency_ms": 31.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
-        "mrr": 0.5,
-        "ndcg_at_k": 0.6309,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
         "chunks_used": 7,
         "top_k_chunks": 3,
         "facts_covered": [
@@ -3358,7 +3370,7 @@
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 0.0,
+          "fact_coverage": 1.0,
           "context_chars": 1000,
           "duplicate_ratio": 0.0,
           "blocks": 1
@@ -3381,7 +3393,7 @@
           "rank": 1,
           "title_or_source": "https://cloud.baidu.com/article/1227977",
           "chars": 1059,
-          "fact_hit": false
+          "fact_hit": true
         },
         {
           "rank": 2,
@@ -3421,8 +3433,8 @@
           "blocks": 7,
           "rank_metrics": {
             "recall_at_k": 1.0,
-            "mrr": 0.5,
-            "ndcg_at_k": 0.6309,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
             "chunks_used": 7,
             "top_k_chunks": 3,
             "facts_covered": [
@@ -3432,7 +3444,7 @@
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 0.0,
+              "fact_coverage": 1.0,
               "context_chars": 1000,
               "duplicate_ratio": 0.0,
               "blocks": 1
@@ -3450,7 +3462,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 32.6
+          "latency_ms": 31.5
         }
       ]
     },
@@ -3463,11 +3475,11 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1329.4,
+      "latency_ms": 696.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
-        "mrr": 0.3333,
-        "ndcg_at_k": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_k": 0.9197,
         "chunks_used": 10,
         "top_k_chunks": 3,
         "facts_covered": [
@@ -3477,7 +3489,7 @@
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 0.0,
+          "fact_coverage": 1.0,
           "context_chars": 1000,
           "duplicate_ratio": 0.0,
           "blocks": 1
@@ -3500,7 +3512,7 @@
           "rank": 1,
           "title_or_source": "https://cloud.baidu.com/article/1227977",
           "chars": 1059,
-          "fact_hit": false
+          "fact_hit": true
         },
         {
           "rank": 2,
@@ -3540,8 +3552,8 @@
           "blocks": 10,
           "rank_metrics": {
             "recall_at_k": 1.0,
-            "mrr": 0.3333,
-            "ndcg_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 0.9197,
             "chunks_used": 10,
             "top_k_chunks": 3,
             "facts_covered": [
@@ -3551,7 +3563,7 @@
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 0.0,
+              "fact_coverage": 1.0,
               "context_chars": 1000,
               "duplicate_ratio": 0.0,
               "blocks": 1
@@ -3569,7 +3581,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1329.4
+          "latency_ms": 696.1
         }
       ]
     },
@@ -3582,33 +3594,33 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 608.7,
+      "latency_ms": 880.1,
       "rank_metrics": {
-        "recall_at_k": 0.0,
-        "mrr": 0.0,
-        "ndcg_at_k": 0.0,
+        "recall_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_k": 0.6309,
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          false,
-          false
+          true,
+          true
         ]
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 0.0,
+          "fact_coverage": 1.0,
           "context_chars": 1001,
           "duplicate_ratio": 0.0,
           "blocks": 2
         },
         "2000": {
-          "fact_coverage": 0.0,
+          "fact_coverage": 1.0,
           "context_chars": 1459,
           "duplicate_ratio": 0.0,
           "blocks": 3
         },
         "4000": {
-          "fact_coverage": 0.0,
+          "fact_coverage": 1.0,
           "context_chars": 1459,
           "duplicate_ratio": 0.0,
           "blocks": 3
@@ -3625,7 +3637,7 @@
           "rank": 2,
           "title_or_source": "https://cloud.baidu.com/article/1227977",
           "chars": 560,
-          "fact_hit": false
+          "fact_hit": true
         },
         {
           "rank": 3,
@@ -3646,37 +3658,37 @@
           "stage": "retrieve",
           "blocks": 3,
           "rank_metrics": {
-            "recall_at_k": 0.0,
-            "mrr": 0.0,
-            "ndcg_at_k": 0.0,
+            "recall_at_k": 1.0,
+            "mrr": 0.5,
+            "ndcg_at_k": 0.6309,
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              false,
-              false
+              true,
+              true
             ]
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 0.0,
+              "fact_coverage": 1.0,
               "context_chars": 1001,
               "duplicate_ratio": 0.0,
               "blocks": 2
             },
             "2000": {
-              "fact_coverage": 0.0,
+              "fact_coverage": 1.0,
               "context_chars": 1459,
               "duplicate_ratio": 0.0,
               "blocks": 3
             },
             "4000": {
-              "fact_coverage": 0.0,
+              "fact_coverage": 1.0,
               "context_chars": 1459,
               "duplicate_ratio": 0.0,
               "blocks": 3
             }
           },
-          "latency_ms": 608.7
+          "latency_ms": 880.1
         }
       ]
     },
@@ -3689,16 +3701,16 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1316.7,
+      "latency_ms": 1356.5,
       "rank_metrics": {
-        "recall_at_k": 0.0,
-        "mrr": 0.0,
-        "ndcg_at_k": 0.0,
+        "recall_at_k": 1.0,
+        "mrr": 0.3333,
+        "ndcg_at_k": 0.5,
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          false,
-          false
+          true,
+          true
         ]
       },
       "budgets": {
@@ -3709,13 +3721,13 @@
           "blocks": 3
         },
         "2000": {
-          "fact_coverage": 0.0,
+          "fact_coverage": 1.0,
           "context_chars": 1478,
           "duplicate_ratio": 0.0,
           "blocks": 3
         },
         "4000": {
-          "fact_coverage": 0.0,
+          "fact_coverage": 1.0,
           "context_chars": 1478,
           "duplicate_ratio": 0.0,
           "blocks": 3
@@ -3738,7 +3750,7 @@
           "rank": 3,
           "title_or_source": "https://cloud.baidu.com/article/1227977",
           "chars": 560,
-          "fact_hit": false
+          "fact_hit": true
         }
       ],
       "error": "",
@@ -3753,14 +3765,14 @@
           "stage": "retrieve",
           "blocks": 3,
           "rank_metrics": {
-            "recall_at_k": 0.0,
-            "mrr": 0.0,
-            "ndcg_at_k": 0.0,
+            "recall_at_k": 1.0,
+            "mrr": 0.3333,
+            "ndcg_at_k": 0.5,
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              false,
-              false
+              true,
+              true
             ]
           },
           "budgets": {
@@ -3771,19 +3783,19 @@
               "blocks": 3
             },
             "2000": {
-              "fact_coverage": 0.0,
+              "fact_coverage": 1.0,
               "context_chars": 1478,
               "duplicate_ratio": 0.0,
               "blocks": 3
             },
             "4000": {
-              "fact_coverage": 0.0,
+              "fact_coverage": 1.0,
               "context_chars": 1478,
               "duplicate_ratio": 0.0,
               "blocks": 3
             }
           },
-          "latency_ms": 1316.7
+          "latency_ms": 1356.5
         }
       ]
     },
@@ -3796,7 +3808,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 0.3,
+      "latency_ms": 0.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -3888,7 +3900,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 0.3
+          "latency_ms": 0.2
         }
       ]
     },
@@ -3901,7 +3913,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 31.2,
+      "latency_ms": 32.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -4005,7 +4017,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 31.2
+          "latency_ms": 32.8
         }
       ]
     },
@@ -4018,7 +4030,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 741.6,
+      "latency_ms": 682.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -4122,7 +4134,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 741.6
+          "latency_ms": 682.6
         }
       ]
     },
@@ -4135,7 +4147,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 713.7,
+      "latency_ms": 801.3,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -4227,7 +4239,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 713.7
+          "latency_ms": 801.3
         }
       ]
     },
@@ -4240,7 +4252,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1594.6,
+      "latency_ms": 1460.0,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -4332,7 +4344,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1594.6
+          "latency_ms": 1460.0
         }
       ]
     },
@@ -4345,7 +4357,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -4433,7 +4445,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -4446,7 +4458,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 55.1,
+      "latency_ms": 56.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -4546,7 +4558,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 55.1
+          "latency_ms": 56.0
         }
       ]
     },
@@ -4559,7 +4571,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 1295.5,
+      "latency_ms": 1274.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -4665,7 +4677,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1295.5
+          "latency_ms": 1274.9
         }
       ]
     },
@@ -4678,7 +4690,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 791.4,
+      "latency_ms": 791.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -4772,7 +4784,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 791.4
+          "latency_ms": 791.0
         }
       ]
     },
@@ -4785,7 +4797,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 1401.7,
+      "latency_ms": 1478.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -4879,7 +4891,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1401.7
+          "latency_ms": 1478.4
         }
       ]
     },
@@ -4993,7 +5005,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 54.3,
+      "latency_ms": 56.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -5075,7 +5087,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 54.3
+          "latency_ms": 56.6
         }
       ]
     },
@@ -5088,7 +5100,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1521.4,
+      "latency_ms": 1597.6,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -5194,7 +5206,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1521.4
+          "latency_ms": 1597.6
         }
       ]
     },
@@ -5207,7 +5219,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 795.7,
+      "latency_ms": 892.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.3333,
@@ -5301,7 +5313,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 795.7
+          "latency_ms": 892.6
         }
       ]
     },
@@ -5314,7 +5326,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1427.3,
+      "latency_ms": 1679.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -5408,7 +5420,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1427.3
+          "latency_ms": 1679.3
         }
       ]
     },
@@ -5522,15 +5534,15 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 53.4,
+      "latency_ms": 68.4,
       "rank_metrics": {
-        "recall_at_k": 1.0,
+        "recall_at_k": 0.5,
         "mrr": 1.0,
         "ndcg_at_k": 1.0,
         "chunks_used": 1,
         "top_k_chunks": 1,
         "facts_covered": [
-          true,
+          false,
           true
         ]
       },
@@ -5542,13 +5554,13 @@
           "blocks": 1
         },
         "2000": {
-          "fact_coverage": 1.0,
+          "fact_coverage": 0.5,
           "context_chars": 1169,
           "duplicate_ratio": 0.0,
           "blocks": 1
         },
         "4000": {
-          "fact_coverage": 1.0,
+          "fact_coverage": 0.5,
           "context_chars": 1169,
           "duplicate_ratio": 0.0,
           "blocks": 1
@@ -5574,13 +5586,13 @@
           "stage": "retrieve",
           "blocks": 1,
           "rank_metrics": {
-            "recall_at_k": 1.0,
+            "recall_at_k": 0.5,
             "mrr": 1.0,
             "ndcg_at_k": 1.0,
             "chunks_used": 1,
             "top_k_chunks": 1,
             "facts_covered": [
-              true,
+              false,
               true
             ]
           },
@@ -5592,19 +5604,19 @@
               "blocks": 1
             },
             "2000": {
-              "fact_coverage": 1.0,
+              "fact_coverage": 0.5,
               "context_chars": 1169,
               "duplicate_ratio": 0.0,
               "blocks": 1
             },
             "4000": {
-              "fact_coverage": 1.0,
+              "fact_coverage": 0.5,
               "context_chars": 1169,
               "duplicate_ratio": 0.0,
               "blocks": 1
             }
           },
-          "latency_ms": 53.4
+          "latency_ms": 68.4
         }
       ]
     },
@@ -5617,7 +5629,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1216.2,
+      "latency_ms": 1402.5,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -5723,7 +5735,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1216.2
+          "latency_ms": 1402.5
         }
       ]
     },
@@ -5736,7 +5748,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 844.5,
+      "latency_ms": 735.6,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 1.0,
@@ -5830,7 +5842,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 844.5
+          "latency_ms": 735.6
         }
       ]
     },
@@ -5843,7 +5855,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1600.8,
+      "latency_ms": 1386.7,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 1.0,
@@ -5937,7 +5949,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1600.8
+          "latency_ms": 1386.7
         }
       ]
     },
@@ -6051,7 +6063,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 53.5,
+      "latency_ms": 60.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -6151,7 +6163,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 53.5
+          "latency_ms": 60.4
         }
       ]
     },
@@ -6164,7 +6176,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1282.8,
+      "latency_ms": 992.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -6270,7 +6282,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1282.8
+          "latency_ms": 992.6
         }
       ]
     },
@@ -6283,7 +6295,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 678.4,
+      "latency_ms": 828.7,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 1.0,
@@ -6377,7 +6389,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 678.4
+          "latency_ms": 828.7
         }
       ]
     },
@@ -6390,7 +6402,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1542.0,
+      "latency_ms": 1397.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -6484,7 +6496,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1542.0
+          "latency_ms": 1397.2
         }
       ]
     },
@@ -6497,7 +6509,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -6583,7 +6595,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -6596,7 +6608,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 55.6,
+      "latency_ms": 58.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -6700,7 +6712,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 55.6
+          "latency_ms": 58.1
         }
       ]
     },
@@ -6713,7 +6725,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 1556.7,
+      "latency_ms": 2120.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -6817,7 +6829,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1556.7
+          "latency_ms": 2120.3
         }
       ]
     },
@@ -6830,7 +6842,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 750.2,
+      "latency_ms": 698.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -6922,7 +6934,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 750.2
+          "latency_ms": 698.5
         }
       ]
     },
@@ -6935,7 +6947,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 1377.2,
+      "latency_ms": 1321.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7027,7 +7039,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1377.2
+          "latency_ms": 1321.7
         }
       ]
     },
@@ -7040,7 +7052,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -7126,7 +7138,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -7139,7 +7151,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 57.6,
+      "latency_ms": 56.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7243,7 +7255,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 57.6
+          "latency_ms": 56.5
         }
       ]
     },
@@ -7256,7 +7268,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 959.1,
+      "latency_ms": 1031.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7360,7 +7372,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 959.1
+          "latency_ms": 1031.6
         }
       ]
     },
@@ -7373,7 +7385,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 995.0,
+      "latency_ms": 1036.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7465,7 +7477,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 995.0
+          "latency_ms": 1036.3
         }
       ]
     },
@@ -7478,7 +7490,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1683.0,
+      "latency_ms": 1672.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7570,20 +7582,20 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1683.0
+          "latency_ms": 1672.2
         }
       ]
     },
     {
-      "query_id": "chunk_cost",
-      "query": "chunk 过大为什么会增加成本",
+      "query_id": "chunk_strategy_impact",
+      "query": "分块策略会直接影响哪些方面",
       "mode": "upstream_direct",
       "snapshot": "eval_runs/chunk.json",
       "snapshot_version": "2127de290248071d",
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7669,26 +7681,26 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
     {
-      "query_id": "chunk_cost",
-      "query": "chunk 过大为什么会增加成本",
+      "query_id": "chunk_strategy_impact",
+      "query": "分块策略会直接影响哪些方面",
       "mode": "keyword",
       "snapshot": "eval_runs/chunk.json",
       "snapshot_version": "2127de290248071d",
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 55.0,
+      "latency_ms": 58.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
         "ndcg_at_k": 1.0,
-        "chunks_used": 2,
-        "top_k_chunks": 2,
+        "chunks_used": 6,
+        "top_k_chunks": 3,
         "facts_covered": [
           true
         ]
@@ -7708,9 +7720,9 @@
         },
         "4000": {
           "fact_coverage": 1.0,
-          "context_chars": 2102,
+          "context_chars": 4003,
           "duplicate_ratio": 0.0,
-          "blocks": 2
+          "blocks": 4
         }
       },
       "top_blocks": [
@@ -7722,9 +7734,27 @@
         },
         {
           "rank": 2,
-          "title_or_source": "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
-          "chars": 924,
-          "fact_hit": true
+          "title_or_source": "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+          "chars": 1163,
+          "fact_hit": false
+        },
+        {
+          "rank": 3,
+          "title_or_source": "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+          "chars": 1192,
+          "fact_hit": false
+        },
+        {
+          "rank": 4,
+          "title_or_source": "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+          "chars": 1165,
+          "fact_hit": false
+        },
+        {
+          "rank": 5,
+          "title_or_source": "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+          "chars": 1169,
+          "fact_hit": false
         }
       ],
       "error": "",
@@ -7737,13 +7767,13 @@
         },
         {
           "stage": "retrieve",
-          "blocks": 2,
+          "blocks": 6,
           "rank_metrics": {
             "recall_at_k": 1.0,
             "mrr": 1.0,
             "ndcg_at_k": 1.0,
-            "chunks_used": 2,
-            "top_k_chunks": 2,
+            "chunks_used": 6,
+            "top_k_chunks": 3,
             "facts_covered": [
               true
             ]
@@ -7763,29 +7793,29 @@
             },
             "4000": {
               "fact_coverage": 1.0,
-              "context_chars": 2102,
+              "context_chars": 4003,
               "duplicate_ratio": 0.0,
-              "blocks": 2
+              "blocks": 4
             }
           },
-          "latency_ms": 55.0
+          "latency_ms": 58.0
         }
       ]
     },
     {
-      "query_id": "chunk_cost",
-      "query": "chunk 过大为什么会增加成本",
+      "query_id": "chunk_strategy_impact",
+      "query": "分块策略会直接影响哪些方面",
       "mode": "embeddings",
       "snapshot": "eval_runs/chunk.json",
       "snapshot_version": "2127de290248071d",
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 1211.9,
+      "latency_ms": 991.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
-        "ndcg_at_k": 0.4693,
+        "ndcg_at_k": 1.0,
         "chunks_used": 20,
         "top_k_chunks": 3,
         "facts_covered": [
@@ -7822,25 +7852,25 @@
         {
           "rank": 2,
           "title_or_source": "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
-          "chars": 1173,
+          "chars": 859,
           "fact_hit": false
         },
         {
           "rank": 3,
-          "title_or_source": "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
-          "chars": 1171,
+          "title_or_source": "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+          "chars": 1163,
           "fact_hit": false
         },
         {
           "rank": 4,
           "title_or_source": "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
-          "chars": 1192,
+          "chars": 1169,
           "fact_hit": false
         },
         {
           "rank": 5,
           "title_or_source": "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
-          "chars": 859,
+          "chars": 1173,
           "fact_hit": false
         }
       ],
@@ -7858,7 +7888,7 @@
           "rank_metrics": {
             "recall_at_k": 1.0,
             "mrr": 1.0,
-            "ndcg_at_k": 0.4693,
+            "ndcg_at_k": 1.0,
             "chunks_used": 20,
             "top_k_chunks": 3,
             "facts_covered": [
@@ -7885,20 +7915,20 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1211.9
+          "latency_ms": 991.4
         }
       ]
     },
     {
-      "query_id": "chunk_cost",
-      "query": "chunk 过大为什么会增加成本",
+      "query_id": "chunk_strategy_impact",
+      "query": "分块策略会直接影响哪些方面",
       "mode": "hybrid",
       "snapshot": "eval_runs/chunk.json",
       "snapshot_version": "2127de290248071d",
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 785.4,
+      "latency_ms": 730.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7912,19 +7942,19 @@
       "budgets": {
         "1000": {
           "fact_coverage": 1.0,
-          "context_chars": 1002,
+          "context_chars": 1001,
           "duplicate_ratio": 0.0,
-          "blocks": 3
+          "blocks": 2
         },
         "2000": {
           "fact_coverage": 1.0,
-          "context_chars": 1566,
+          "context_chars": 1968,
           "duplicate_ratio": 0.0,
           "blocks": 3
         },
         "4000": {
           "fact_coverage": 1.0,
-          "context_chars": 1566,
+          "context_chars": 1968,
           "duplicate_ratio": 0.0,
           "blocks": 3
         }
@@ -7938,14 +7968,14 @@
         },
         {
           "rank": 2,
-          "title_or_source": "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
-          "chars": 265,
-          "fact_hit": true
+          "title_or_source": "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+          "chars": 675,
+          "fact_hit": false
         },
         {
           "rank": 3,
           "title_or_source": "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
-          "chars": 621,
+          "chars": 613,
           "fact_hit": false
         }
       ],
@@ -7973,41 +8003,41 @@
           "budgets": {
             "1000": {
               "fact_coverage": 1.0,
-              "context_chars": 1002,
+              "context_chars": 1001,
               "duplicate_ratio": 0.0,
-              "blocks": 3
+              "blocks": 2
             },
             "2000": {
               "fact_coverage": 1.0,
-              "context_chars": 1566,
+              "context_chars": 1968,
               "duplicate_ratio": 0.0,
               "blocks": 3
             },
             "4000": {
               "fact_coverage": 1.0,
-              "context_chars": 1566,
+              "context_chars": 1968,
               "duplicate_ratio": 0.0,
               "blocks": 3
             }
           },
-          "latency_ms": 785.4
+          "latency_ms": 730.2
         }
       ]
     },
     {
-      "query_id": "chunk_cost",
-      "query": "chunk 过大为什么会增加成本",
+      "query_id": "chunk_strategy_impact",
+      "query": "分块策略会直接影响哪些方面",
       "mode": "hybrid+rerank",
       "snapshot": "eval_runs/chunk.json",
       "snapshot_version": "2127de290248071d",
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 1430.0,
+      "latency_ms": 1664.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
-        "ndcg_at_k": 0.9197,
+        "ndcg_at_k": 1.0,
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
@@ -8023,13 +8053,13 @@
         },
         "2000": {
           "fact_coverage": 1.0,
-          "context_chars": 1977,
+          "context_chars": 2002,
           "duplicate_ratio": 0.0,
           "blocks": 3
         },
         "4000": {
           "fact_coverage": 1.0,
-          "context_chars": 1977,
+          "context_chars": 2023,
           "duplicate_ratio": 0.0,
           "blocks": 3
         }
@@ -8043,15 +8073,15 @@
         },
         {
           "rank": 2,
-          "title_or_source": "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
-          "chars": 621,
+          "title_or_source": "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+          "chars": 675,
           "fact_hit": false
         },
         {
           "rank": 3,
-          "title_or_source": "https://rag.deeptoai.com/docs/rag-project-analysis/02-pipeline-deep-dive/01-%E5%88%86%E5%9D%97%E7%AD%96%E7%95%A5%E5%AE%9",
-          "chars": 676,
-          "fact_hit": true
+          "title_or_source": "https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter2/05_text_chunking.md",
+          "chars": 668,
+          "fact_hit": false
         }
       ],
       "error": "",
@@ -8068,7 +8098,7 @@
           "rank_metrics": {
             "recall_at_k": 1.0,
             "mrr": 1.0,
-            "ndcg_at_k": 0.9197,
+            "ndcg_at_k": 1.0,
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
@@ -8084,18 +8114,18 @@
             },
             "2000": {
               "fact_coverage": 1.0,
-              "context_chars": 1977,
+              "context_chars": 2002,
               "duplicate_ratio": 0.0,
               "blocks": 3
             },
             "4000": {
               "fact_coverage": 1.0,
-              "context_chars": 1977,
+              "context_chars": 2023,
               "duplicate_ratio": 0.0,
               "blocks": 3
             }
           },
-          "latency_ms": 1430.0
+          "latency_ms": 1664.1
         }
       ]
     },
@@ -8213,7 +8243,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 50.1,
+      "latency_ms": 51.0,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -8299,7 +8329,7 @@
               "blocks": 2
             }
           },
-          "latency_ms": 50.1
+          "latency_ms": 51.0
         }
       ]
     },
@@ -8312,7 +8342,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1642.8,
+      "latency_ms": 917.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -8416,7 +8446,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1642.8
+          "latency_ms": 917.3
         }
       ]
     },
@@ -8429,7 +8459,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 701.8,
+      "latency_ms": 868.1,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -8521,7 +8551,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 701.8
+          "latency_ms": 868.1
         }
       ]
     },
@@ -8534,7 +8564,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1300.7,
+      "latency_ms": 1413.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -8626,7 +8656,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1300.7
+          "latency_ms": 1413.0
         }
       ]
     },
@@ -8639,7 +8669,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -8733,7 +8763,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -8746,7 +8776,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 48.9,
+      "latency_ms": 57.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -8760,7 +8790,7 @@
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 1.0,
+          "fact_coverage": 0.0,
           "context_chars": 1000,
           "duplicate_ratio": 0.0,
           "blocks": 1
@@ -8816,7 +8846,7 @@
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 1.0,
+              "fact_coverage": 0.0,
               "context_chars": 1000,
               "duplicate_ratio": 0.0,
               "blocks": 1
@@ -8834,7 +8864,7 @@
               "blocks": 2
             }
           },
-          "latency_ms": 48.9
+          "latency_ms": 57.3
         }
       ]
     },
@@ -8847,7 +8877,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1165.2,
+      "latency_ms": 1620.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -8861,7 +8891,7 @@
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 1.0,
+          "fact_coverage": 0.0,
           "context_chars": 1000,
           "duplicate_ratio": 0.0,
           "blocks": 1
@@ -8935,7 +8965,7 @@
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 1.0,
+              "fact_coverage": 0.0,
               "context_chars": 1000,
               "duplicate_ratio": 0.0,
               "blocks": 1
@@ -8953,7 +8983,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1165.2
+          "latency_ms": 1620.2
         }
       ]
     },
@@ -8966,33 +8996,33 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 785.5,
+      "latency_ms": 845.2,
       "rank_metrics": {
-        "recall_at_k": 0.5,
+        "recall_at_k": 1.0,
         "mrr": 1.0,
         "ndcg_at_k": 1.0,
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          false,
+          true,
           true
         ]
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 0.5,
+          "fact_coverage": 1.0,
           "context_chars": 1001,
           "duplicate_ratio": 0.0,
           "blocks": 2
         },
         "2000": {
-          "fact_coverage": 0.5,
+          "fact_coverage": 1.0,
           "context_chars": 1618,
           "duplicate_ratio": 0.0,
           "blocks": 3
         },
         "4000": {
-          "fact_coverage": 0.5,
+          "fact_coverage": 1.0,
           "context_chars": 1618,
           "duplicate_ratio": 0.0,
           "blocks": 3
@@ -9009,7 +9039,7 @@
           "rank": 2,
           "title_or_source": "https://developer.cloud.tencent.com/article/2588231",
           "chars": 553,
-          "fact_hit": false
+          "fact_hit": true
         },
         {
           "rank": 3,
@@ -9030,37 +9060,37 @@
           "stage": "retrieve",
           "blocks": 3,
           "rank_metrics": {
-            "recall_at_k": 0.5,
+            "recall_at_k": 1.0,
             "mrr": 1.0,
             "ndcg_at_k": 1.0,
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              false,
+              true,
               true
             ]
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 0.5,
+              "fact_coverage": 1.0,
               "context_chars": 1001,
               "duplicate_ratio": 0.0,
               "blocks": 2
             },
             "2000": {
-              "fact_coverage": 0.5,
+              "fact_coverage": 1.0,
               "context_chars": 1618,
               "duplicate_ratio": 0.0,
               "blocks": 3
             },
             "4000": {
-              "fact_coverage": 0.5,
+              "fact_coverage": 1.0,
               "context_chars": 1618,
               "duplicate_ratio": 0.0,
               "blocks": 3
             }
           },
-          "latency_ms": 785.5
+          "latency_ms": 845.2
         }
       ]
     },
@@ -9073,7 +9103,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1378.6,
+      "latency_ms": 1561.7,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 1.0,
@@ -9081,8 +9111,8 @@
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          false,
-          true
+          true,
+          false
         ]
       },
       "budgets": {
@@ -9143,8 +9173,8 @@
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              false,
-              true
+              true,
+              false
             ]
           },
           "budgets": {
@@ -9167,7 +9197,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1378.6
+          "latency_ms": 1561.7
         }
       ]
     },
@@ -9178,9 +9208,7 @@
       "snapshot": "eval_runs/rerank.json",
       "snapshot_version": "6f4057c8521f02c0",
       "gold_source_ids": [
-        "src_20cc59ee2e6ff6e6",
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
       "latency_ms": 0.2,
       "rank_metrics": {
@@ -9225,13 +9253,13 @@
           "rank": 2,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 3018,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 3,
           "title_or_source": "https://www.woshipm.com/ai/6270488.html",
           "chars": 1901,
-          "fact_hit": true
+          "fact_hit": false
         }
       ],
       "error": "",
@@ -9287,37 +9315,35 @@
       "snapshot": "eval_runs/rerank.json",
       "snapshot_version": "6f4057c8521f02c0",
       "gold_source_ids": [
-        "src_20cc59ee2e6ff6e6",
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 49.9,
+      "latency_ms": 51.2,
       "rank_metrics": {
-        "recall_at_k": 1.0,
-        "mrr": 1.0,
-        "ndcg_at_k": 1.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_k": 0.0,
         "chunks_used": 4,
         "top_k_chunks": 3,
         "facts_covered": [
-          true,
-          true
+          false,
+          false
         ]
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 1.0,
+          "fact_coverage": 0.0,
           "context_chars": 1000,
           "duplicate_ratio": 0.0,
           "blocks": 1
         },
         "2000": {
-          "fact_coverage": 1.0,
+          "fact_coverage": 0.0,
           "context_chars": 2001,
           "duplicate_ratio": 0.0,
           "blocks": 2
         },
         "4000": {
-          "fact_coverage": 1.0,
+          "fact_coverage": 0.0,
           "context_chars": 3607,
           "duplicate_ratio": 0.0,
           "blocks": 4
@@ -9328,25 +9354,25 @@
           "rank": 1,
           "title_or_source": "https://developer.cloud.tencent.com/article/2588231",
           "chars": 1109,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 2,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 1116,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 3,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 1046,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 4,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 333,
-          "fact_hit": true
+          "fact_hit": false
         }
       ],
       "error": "",
@@ -9361,37 +9387,37 @@
           "stage": "retrieve",
           "blocks": 4,
           "rank_metrics": {
-            "recall_at_k": 1.0,
-            "mrr": 1.0,
-            "ndcg_at_k": 1.0,
+            "recall_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
             "chunks_used": 4,
             "top_k_chunks": 3,
             "facts_covered": [
-              true,
-              true
+              false,
+              false
             ]
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 1.0,
+              "fact_coverage": 0.0,
               "context_chars": 1000,
               "duplicate_ratio": 0.0,
               "blocks": 1
             },
             "2000": {
-              "fact_coverage": 1.0,
+              "fact_coverage": 0.0,
               "context_chars": 2001,
               "duplicate_ratio": 0.0,
               "blocks": 2
             },
             "4000": {
-              "fact_coverage": 1.0,
+              "fact_coverage": 0.0,
               "context_chars": 3607,
               "duplicate_ratio": 0.0,
               "blocks": 4
             }
           },
-          "latency_ms": 49.9
+          "latency_ms": 51.2
         }
       ]
     },
@@ -9402,15 +9428,13 @@
       "snapshot": "eval_runs/rerank.json",
       "snapshot_version": "6f4057c8521f02c0",
       "gold_source_ids": [
-        "src_20cc59ee2e6ff6e6",
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 956.0,
+      "latency_ms": 1452.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
-        "mrr": 1.0,
-        "ndcg_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_k": 0.6309,
         "chunks_used": 20,
         "top_k_chunks": 3,
         "facts_covered": [
@@ -9420,7 +9444,7 @@
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 0.5,
+          "fact_coverage": 0.0,
           "context_chars": 1001,
           "duplicate_ratio": 0.0,
           "blocks": 2
@@ -9443,7 +9467,7 @@
           "rank": 1,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 333,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 2,
@@ -9455,19 +9479,19 @@
           "rank": 3,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 1059,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 4,
           "title_or_source": "https://developer.cloud.tencent.com/article/2588231",
           "chars": 1032,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 5,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 1046,
-          "fact_hit": true
+          "fact_hit": false
         }
       ],
       "error": "",
@@ -9483,8 +9507,8 @@
           "blocks": 20,
           "rank_metrics": {
             "recall_at_k": 1.0,
-            "mrr": 1.0,
-            "ndcg_at_k": 1.0,
+            "mrr": 0.5,
+            "ndcg_at_k": 0.6309,
             "chunks_used": 20,
             "top_k_chunks": 3,
             "facts_covered": [
@@ -9494,7 +9518,7 @@
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 0.5,
+              "fact_coverage": 0.0,
               "context_chars": 1001,
               "duplicate_ratio": 0.0,
               "blocks": 2
@@ -9512,7 +9536,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 956.0
+          "latency_ms": 1452.2
         }
       ]
     },
@@ -9523,37 +9547,35 @@
       "snapshot": "eval_runs/rerank.json",
       "snapshot_version": "6f4057c8521f02c0",
       "gold_source_ids": [
-        "src_20cc59ee2e6ff6e6",
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 875.5,
+      "latency_ms": 883.8,
       "rank_metrics": {
-        "recall_at_k": 1.0,
-        "mrr": 1.0,
-        "ndcg_at_k": 1.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_k": 0.0,
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          true,
-          true
+          false,
+          false
         ]
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 1.0,
+          "fact_coverage": 0.0,
           "context_chars": 1001,
           "duplicate_ratio": 0.0,
           "blocks": 2
         },
         "2000": {
-          "fact_coverage": 1.0,
+          "fact_coverage": 0.0,
           "context_chars": 1700,
           "duplicate_ratio": 0.0,
           "blocks": 3
         },
         "4000": {
-          "fact_coverage": 1.0,
+          "fact_coverage": 0.0,
           "context_chars": 1700,
           "duplicate_ratio": 0.0,
           "blocks": 3
@@ -9564,19 +9586,19 @@
           "rank": 1,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 549,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 2,
           "title_or_source": "https://developer.cloud.tencent.com/article/2588231",
           "chars": 553,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 3,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 596,
-          "fact_hit": true
+          "fact_hit": false
         }
       ],
       "error": "",
@@ -9591,37 +9613,37 @@
           "stage": "retrieve",
           "blocks": 3,
           "rank_metrics": {
-            "recall_at_k": 1.0,
-            "mrr": 1.0,
-            "ndcg_at_k": 1.0,
+            "recall_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              true,
-              true
+              false,
+              false
             ]
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 1.0,
+              "fact_coverage": 0.0,
               "context_chars": 1001,
               "duplicate_ratio": 0.0,
               "blocks": 2
             },
             "2000": {
-              "fact_coverage": 1.0,
+              "fact_coverage": 0.0,
               "context_chars": 1700,
               "duplicate_ratio": 0.0,
               "blocks": 3
             },
             "4000": {
-              "fact_coverage": 1.0,
+              "fact_coverage": 0.0,
               "context_chars": 1700,
               "duplicate_ratio": 0.0,
               "blocks": 3
             }
           },
-          "latency_ms": 875.5
+          "latency_ms": 883.8
         }
       ]
     },
@@ -9632,15 +9654,13 @@
       "snapshot": "eval_runs/rerank.json",
       "snapshot_version": "6f4057c8521f02c0",
       "gold_source_ids": [
-        "src_20cc59ee2e6ff6e6",
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1456.7,
+      "latency_ms": 1514.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
-        "mrr": 1.0,
-        "ndcg_at_k": 1.0,
+        "mrr": 0.3333,
+        "ndcg_at_k": 0.5,
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
@@ -9650,7 +9670,7 @@
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 1.0,
+          "fact_coverage": 0.0,
           "context_chars": 1001,
           "duplicate_ratio": 0.0,
           "blocks": 2
@@ -9673,13 +9693,13 @@
           "rank": 1,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 596,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 2,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 549,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 3,
@@ -9701,8 +9721,8 @@
           "blocks": 3,
           "rank_metrics": {
             "recall_at_k": 1.0,
-            "mrr": 1.0,
-            "ndcg_at_k": 1.0,
+            "mrr": 0.3333,
+            "ndcg_at_k": 0.5,
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
@@ -9712,7 +9732,7 @@
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 1.0,
+              "fact_coverage": 0.0,
               "context_chars": 1001,
               "duplicate_ratio": 0.0,
               "blocks": 2
@@ -9730,7 +9750,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1456.7
+          "latency_ms": 1514.9
         }
       ]
     },
@@ -9848,7 +9868,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 48.3,
+      "latency_ms": 49.2,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -9952,7 +9972,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 48.3
+          "latency_ms": 49.2
         }
       ]
     },
@@ -9965,7 +9985,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 2039.7,
+      "latency_ms": 1576.1,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10069,7 +10089,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 2039.7
+          "latency_ms": 1576.1
         }
       ]
     },
@@ -10082,7 +10102,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 735.1,
+      "latency_ms": 761.8,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10174,7 +10194,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 735.1
+          "latency_ms": 761.8
         }
       ]
     },
@@ -10187,7 +10207,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1464.3,
+      "latency_ms": 1459.4,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10279,7 +10299,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1464.3
+          "latency_ms": 1459.4
         }
       ]
     },
@@ -10292,7 +10312,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -10384,7 +10404,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -10397,7 +10417,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 62.1,
+      "latency_ms": 49.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -10501,7 +10521,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 62.1
+          "latency_ms": 49.7
         }
       ]
     },
@@ -10514,7 +10534,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1951.7,
+      "latency_ms": 1232.0,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10618,7 +10638,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1951.7
+          "latency_ms": 1232.0
         }
       ]
     },
@@ -10631,7 +10651,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 867.3,
+      "latency_ms": 847.3,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10723,7 +10743,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 867.3
+          "latency_ms": 847.3
         }
       ]
     },
@@ -10736,7 +10756,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1534.2,
+      "latency_ms": 1961.5,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10828,7 +10848,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1534.2
+          "latency_ms": 1961.5
         }
       ]
     },
@@ -10950,7 +10970,7 @@
         "src_59dce0db58cc7eef",
         "src_bc219024103fe90b"
       ],
-      "latency_ms": 48.4,
+      "latency_ms": 49.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -11032,7 +11052,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 48.4
+          "latency_ms": 49.8
         }
       ]
     },
@@ -11046,7 +11066,7 @@
         "src_59dce0db58cc7eef",
         "src_bc219024103fe90b"
       ],
-      "latency_ms": 1469.2,
+      "latency_ms": 750.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -11152,7 +11172,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1469.2
+          "latency_ms": 750.5
         }
       ]
     },
@@ -11166,7 +11186,7 @@
         "src_59dce0db58cc7eef",
         "src_bc219024103fe90b"
       ],
-      "latency_ms": 759.3,
+      "latency_ms": 969.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -11260,7 +11280,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 759.3
+          "latency_ms": 969.0
         }
       ]
     },
@@ -11274,7 +11294,7 @@
         "src_59dce0db58cc7eef",
         "src_bc219024103fe90b"
       ],
-      "latency_ms": 1342.3,
+      "latency_ms": 1424.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -11368,7 +11388,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1342.3
+          "latency_ms": 1424.5
         }
       ]
     },
@@ -11379,8 +11399,7 @@
       "snapshot": "eval_runs/rerank.json",
       "snapshot_version": "6f4057c8521f02c0",
       "gold_source_ids": [
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
       "latency_ms": 0.2,
       "rank_metrics": {
@@ -11390,7 +11409,6 @@
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          true,
           true
         ]
       },
@@ -11425,7 +11443,7 @@
           "rank": 2,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 3018,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 3,
@@ -11452,7 +11470,6 @@
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              true,
               true
             ]
           },
@@ -11487,24 +11504,22 @@
       "snapshot": "eval_runs/rerank.json",
       "snapshot_version": "6f4057c8521f02c0",
       "gold_source_ids": [
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 49.2,
+      "latency_ms": 55.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
-        "mrr": 1.0,
-        "ndcg_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_k": 0.6309,
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          true,
           true
         ]
       },
       "budgets": {
         "1000": {
-          "fact_coverage": 0.5,
+          "fact_coverage": 0.0,
           "context_chars": 1000,
           "duplicate_ratio": 0.0,
           "blocks": 1
@@ -11527,7 +11542,7 @@
           "rank": 1,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 1116,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 2,
@@ -11555,18 +11570,17 @@
           "blocks": 3,
           "rank_metrics": {
             "recall_at_k": 1.0,
-            "mrr": 1.0,
-            "ndcg_at_k": 1.0,
+            "mrr": 0.5,
+            "ndcg_at_k": 0.6309,
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              true,
               true
             ]
           },
           "budgets": {
             "1000": {
-              "fact_coverage": 0.5,
+              "fact_coverage": 0.0,
               "context_chars": 1000,
               "duplicate_ratio": 0.0,
               "blocks": 1
@@ -11584,7 +11598,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 49.2
+          "latency_ms": 55.6
         }
       ]
     },
@@ -11595,18 +11609,16 @@
       "snapshot": "eval_runs/rerank.json",
       "snapshot_version": "6f4057c8521f02c0",
       "gold_source_ids": [
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1635.8,
+      "latency_ms": 1319.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
-        "ndcg_at_k": 0.2961,
+        "ndcg_at_k": 0.6309,
         "chunks_used": 20,
         "top_k_chunks": 3,
         "facts_covered": [
-          true,
           true
         ]
       },
@@ -11659,7 +11671,7 @@
           "rank": 5,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 1059,
-          "fact_hit": true
+          "fact_hit": false
         }
       ],
       "error": "",
@@ -11676,11 +11688,10 @@
           "rank_metrics": {
             "recall_at_k": 1.0,
             "mrr": 0.5,
-            "ndcg_at_k": 0.2961,
+            "ndcg_at_k": 0.6309,
             "chunks_used": 20,
             "top_k_chunks": 3,
             "facts_covered": [
-              true,
               true
             ]
           },
@@ -11704,7 +11715,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1635.8
+          "latency_ms": 1319.6
         }
       ]
     },
@@ -11715,18 +11726,16 @@
       "snapshot": "eval_runs/rerank.json",
       "snapshot_version": "6f4057c8521f02c0",
       "gold_source_ids": [
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 852.4,
+      "latency_ms": 824.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
-        "mrr": 1.0,
-        "ndcg_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_k": 0.6309,
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          true,
           true
         ]
       },
@@ -11755,7 +11764,7 @@
           "rank": 1,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 567,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 2,
@@ -11783,12 +11792,11 @@
           "blocks": 3,
           "rank_metrics": {
             "recall_at_k": 1.0,
-            "mrr": 1.0,
-            "ndcg_at_k": 1.0,
+            "mrr": 0.5,
+            "ndcg_at_k": 0.6309,
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              true,
               true
             ]
           },
@@ -11812,7 +11820,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 852.4
+          "latency_ms": 824.0
         }
       ]
     },
@@ -11823,10 +11831,9 @@
       "snapshot": "eval_runs/rerank.json",
       "snapshot_version": "6f4057c8521f02c0",
       "gold_source_ids": [
-        "src_59dce0db58cc7eef",
-        "src_bc219024103fe90b"
+        "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1472.9,
+      "latency_ms": 1564.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -11834,7 +11841,6 @@
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
-          true,
           true
         ]
       },
@@ -11869,7 +11875,7 @@
           "rank": 2,
           "title_or_source": "https://juejin.cn/post/7507564752434167845",
           "chars": 567,
-          "fact_hit": true
+          "fact_hit": false
         },
         {
           "rank": 3,
@@ -11896,7 +11902,6 @@
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
-              true,
               true
             ]
           },
@@ -11920,7 +11925,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1472.9
+          "latency_ms": 1564.5
         }
       ]
     },
@@ -11935,7 +11940,7 @@
         "src_b51cbcc09208f8b3",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 0.3,
+      "latency_ms": 0.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -12037,7 +12042,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.3
+          "latency_ms": 0.2
         }
       ]
     },
@@ -12052,7 +12057,7 @@
         "src_b51cbcc09208f8b3",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 92.1,
+      "latency_ms": 89.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -12154,7 +12159,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 92.1
+          "latency_ms": 89.8
         }
       ]
     },
@@ -12169,7 +12174,7 @@
         "src_b51cbcc09208f8b3",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 2119.9,
+      "latency_ms": 1993.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -12277,7 +12282,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 2119.9
+          "latency_ms": 1993.9
         }
       ]
     },
@@ -12292,7 +12297,7 @@
         "src_b51cbcc09208f8b3",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1061.7,
+      "latency_ms": 837.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -12388,7 +12393,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1061.7
+          "latency_ms": 837.9
         }
       ]
     },
@@ -12403,7 +12408,7 @@
         "src_b51cbcc09208f8b3",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 2420.2,
+      "latency_ms": 1554.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -12499,7 +12504,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 2420.2
+          "latency_ms": 1554.5
         }
       ]
     },
@@ -12512,7 +12517,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -12610,7 +12615,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -12623,7 +12628,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 89.6,
+      "latency_ms": 93.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -12721,7 +12726,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 89.6
+          "latency_ms": 93.8
         }
       ]
     },
@@ -12734,7 +12739,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 3141.5,
+      "latency_ms": 2066.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -12838,7 +12843,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 3141.5
+          "latency_ms": 2066.3
         }
       ]
     },
@@ -12851,7 +12856,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 911.1,
+      "latency_ms": 1229.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -12943,7 +12948,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 911.1
+          "latency_ms": 1229.0
         }
       ]
     },
@@ -12956,7 +12961,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1581.4,
+      "latency_ms": 1518.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -13048,7 +13053,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1581.4
+          "latency_ms": 1518.7
         }
       ]
     },
@@ -13174,7 +13179,7 @@
         "src_57bc9948485bbda5",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 90.4,
+      "latency_ms": 91.8,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -13254,7 +13259,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 90.4
+          "latency_ms": 91.8
         }
       ]
     },
@@ -13268,7 +13273,7 @@
         "src_57bc9948485bbda5",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 2541.5,
+      "latency_ms": 1827.5,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -13372,7 +13377,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 2541.5
+          "latency_ms": 1827.5
         }
       ]
     },
@@ -13386,7 +13391,7 @@
         "src_57bc9948485bbda5",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 932.4,
+      "latency_ms": 1090.3,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -13478,7 +13483,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 932.4
+          "latency_ms": 1090.3
         }
       ]
     },
@@ -13492,7 +13497,7 @@
         "src_57bc9948485bbda5",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1582.1,
+      "latency_ms": 1514.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.3333,
@@ -13584,7 +13589,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1582.1
+          "latency_ms": 1514.0
         }
       ]
     },
@@ -13710,7 +13715,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 90.2,
+      "latency_ms": 90.9,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 0.3333,
@@ -13810,7 +13815,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 90.2
+          "latency_ms": 90.9
         }
       ]
     },
@@ -13823,7 +13828,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1830.0,
+      "latency_ms": 1948.7,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 0.5,
@@ -13929,7 +13934,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1830.0
+          "latency_ms": 1948.7
         }
       ]
     },
@@ -13942,7 +13947,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 820.6,
+      "latency_ms": 942.5,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -14036,7 +14041,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 820.6
+          "latency_ms": 942.5
         }
       ]
     },
@@ -14049,7 +14054,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1487.6,
+      "latency_ms": 1536.2,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 1.0,
@@ -14143,7 +14148,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1487.6
+          "latency_ms": 1536.2
         }
       ]
     },
@@ -14156,7 +14161,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 0.3,
+      "latency_ms": 0.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -14260,7 +14265,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.3
+          "latency_ms": 0.2
         }
       ]
     },
@@ -14273,7 +14278,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 87.5,
+      "latency_ms": 92.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -14377,7 +14382,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 87.5
+          "latency_ms": 92.7
         }
       ]
     },
@@ -14390,7 +14395,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 2815.2,
+      "latency_ms": 1990.0,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -14500,7 +14505,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 2815.2
+          "latency_ms": 1990.0
         }
       ]
     },
@@ -14513,7 +14518,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 968.7,
+      "latency_ms": 870.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -14611,7 +14616,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 968.7
+          "latency_ms": 870.8
         }
       ]
     },
@@ -14624,7 +14629,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1510.9,
+      "latency_ms": 1534.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -14722,7 +14727,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1510.9
+          "latency_ms": 1534.4
         }
       ]
     },
@@ -14846,7 +14851,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 96.1,
+      "latency_ms": 92.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -14926,7 +14931,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 96.1
+          "latency_ms": 92.3
         }
       ]
     },
@@ -14939,7 +14944,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 2642.3,
+      "latency_ms": 2099.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -15043,7 +15048,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 2642.3
+          "latency_ms": 2099.5
         }
       ]
     },
@@ -15056,7 +15061,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 803.4,
+      "latency_ms": 967.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -15148,7 +15153,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 803.4
+          "latency_ms": 967.9
         }
       ]
     },
@@ -15161,7 +15166,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1678.4,
+      "latency_ms": 1425.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -15253,7 +15258,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1678.4
+          "latency_ms": 1425.4
         }
       ]
     },
@@ -15266,7 +15271,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -15274,6 +15279,7 @@
         "chunks_used": 4,
         "top_k_chunks": 3,
         "facts_covered": [
+          true,
           true
         ]
       },
@@ -15341,6 +15347,7 @@
             "chunks_used": 4,
             "top_k_chunks": 3,
             "facts_covered": [
+              true,
               true
             ]
           },
@@ -15364,7 +15371,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -15377,7 +15384,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 88.5,
+      "latency_ms": 97.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -15385,6 +15392,7 @@
         "chunks_used": 6,
         "top_k_chunks": 3,
         "facts_covered": [
+          true,
           true
         ]
       },
@@ -15458,6 +15466,7 @@
             "chunks_used": 6,
             "top_k_chunks": 3,
             "facts_covered": [
+              true,
               true
             ]
           },
@@ -15481,7 +15490,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 88.5
+          "latency_ms": 97.6
         }
       ]
     },
@@ -15494,7 +15503,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 2638.2,
+      "latency_ms": 3578.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -15502,6 +15511,7 @@
         "chunks_used": 20,
         "top_k_chunks": 3,
         "facts_covered": [
+          true,
           true
         ]
       },
@@ -15575,6 +15585,7 @@
             "chunks_used": 20,
             "top_k_chunks": 3,
             "facts_covered": [
+              true,
               true
             ]
           },
@@ -15598,7 +15609,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 2638.2
+          "latency_ms": 3578.2
         }
       ]
     },
@@ -15611,7 +15622,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1073.9,
+      "latency_ms": 870.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -15619,6 +15630,7 @@
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
+          true,
           true
         ]
       },
@@ -15680,6 +15692,7 @@
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
+              true,
               true
             ]
           },
@@ -15703,7 +15716,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1073.9
+          "latency_ms": 870.0
         }
       ]
     },
@@ -15716,7 +15729,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1569.0,
+      "latency_ms": 1452.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -15724,6 +15737,7 @@
         "chunks_used": 3,
         "top_k_chunks": 3,
         "facts_covered": [
+          true,
           true
         ]
       },
@@ -15785,6 +15799,7 @@
             "chunks_used": 3,
             "top_k_chunks": 3,
             "facts_covered": [
+              true,
               true
             ]
           },
@@ -15808,7 +15823,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1569.0
+          "latency_ms": 1452.2
         }
       ]
     },
@@ -15940,7 +15955,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 133.5,
+      "latency_ms": 142.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -16046,7 +16061,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 133.5
+          "latency_ms": 142.9
         }
       ]
     },
@@ -16059,7 +16074,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 3687.0,
+      "latency_ms": 2991.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -16165,7 +16180,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 3687.0
+          "latency_ms": 2991.8
         }
       ]
     },
@@ -16178,7 +16193,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1167.4,
+      "latency_ms": 1336.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -16272,7 +16287,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1167.4
+          "latency_ms": 1336.8
         }
       ]
     },
@@ -16285,7 +16300,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1645.5,
+      "latency_ms": 1799.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -16379,7 +16394,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1645.5
+          "latency_ms": 1799.2
         }
       ]
     },
@@ -16392,7 +16407,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 0.3,
+      "latency_ms": 0.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -16498,7 +16513,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.3
+          "latency_ms": 0.5
         }
       ]
     },
@@ -16511,7 +16526,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 144.1,
+      "latency_ms": 162.5,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -16617,7 +16632,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 144.1
+          "latency_ms": 162.5
         }
       ]
     },
@@ -16630,7 +16645,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 2581.1,
+      "latency_ms": 3231.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -16736,7 +16751,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 2581.1
+          "latency_ms": 3231.6
         }
       ]
     },
@@ -16749,7 +16764,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1026.5,
+      "latency_ms": 1037.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -16843,7 +16858,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1026.5
+          "latency_ms": 1037.0
         }
       ]
     },
@@ -16856,7 +16871,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1830.8,
+      "latency_ms": 1654.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -16950,7 +16965,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1830.8
+          "latency_ms": 1654.5
         }
       ]
     },
@@ -16964,7 +16979,7 @@
         "src_1e53d39a6a60273a",
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 0.5,
+      "latency_ms": 0.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -17070,7 +17085,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.5
+          "latency_ms": 0.4
         }
       ]
     },
@@ -17084,7 +17099,7 @@
         "src_1e53d39a6a60273a",
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 134.3,
+      "latency_ms": 168.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -17190,7 +17205,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 134.3
+          "latency_ms": 168.1
         }
       ]
     },
@@ -17204,7 +17219,7 @@
         "src_1e53d39a6a60273a",
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 3009.6,
+      "latency_ms": 3573.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17310,7 +17325,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 3009.6
+          "latency_ms": 3573.4
         }
       ]
     },
@@ -17324,7 +17339,7 @@
         "src_1e53d39a6a60273a",
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1187.3,
+      "latency_ms": 1161.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17418,7 +17433,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1187.3
+          "latency_ms": 1161.9
         }
       ]
     },
@@ -17432,7 +17447,7 @@
         "src_1e53d39a6a60273a",
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1735.2,
+      "latency_ms": 1757.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17526,7 +17541,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1735.2
+          "latency_ms": 1757.3
         }
       ]
     },
@@ -17656,7 +17671,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 137.4,
+      "latency_ms": 139.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17742,7 +17757,7 @@
               "blocks": 2
             }
           },
-          "latency_ms": 137.4
+          "latency_ms": 139.4
         }
       ]
     },
@@ -17755,7 +17770,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 3201.2,
+      "latency_ms": 4524.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17859,7 +17874,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 3201.2
+          "latency_ms": 4524.2
         }
       ]
     },
@@ -17872,7 +17887,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1060.8,
+      "latency_ms": 1051.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17964,7 +17979,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1060.8
+          "latency_ms": 1051.6
         }
       ]
     },
@@ -17977,7 +17992,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1803.9,
+      "latency_ms": 1717.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -18069,7 +18084,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1803.9
+          "latency_ms": 1717.2
         }
       ]
     },
@@ -18082,7 +18097,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 0.3,
+      "latency_ms": 0.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -18188,7 +18203,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.3
+          "latency_ms": 0.6
         }
       ]
     },
@@ -18201,7 +18216,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 136.3,
+      "latency_ms": 148.5,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -18307,7 +18322,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 136.3
+          "latency_ms": 148.5
         }
       ]
     },
@@ -18320,7 +18335,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 2564.8,
+      "latency_ms": 3640.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -18426,7 +18441,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 2564.8
+          "latency_ms": 3640.3
         }
       ]
     },
@@ -18439,7 +18454,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1022.9,
+      "latency_ms": 1496.6,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -18533,7 +18548,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1022.9
+          "latency_ms": 1496.6
         }
       ]
     },
@@ -18546,7 +18561,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1672.4,
+      "latency_ms": 1703.0,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -18640,7 +18655,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1672.4
+          "latency_ms": 1703.0
         }
       ]
     },
@@ -18770,7 +18785,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 133.6,
+      "latency_ms": 145.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -18874,7 +18889,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 133.6
+          "latency_ms": 145.1
         }
       ]
     },
@@ -18887,7 +18902,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 3040.8,
+      "latency_ms": 3442.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -18991,7 +19006,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 3040.8
+          "latency_ms": 3442.5
         }
       ]
     },
@@ -19004,7 +19019,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1165.1,
+      "latency_ms": 1204.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -19096,7 +19111,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1165.1
+          "latency_ms": 1204.3
         }
       ]
     },
@@ -19109,7 +19124,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1844.3,
+      "latency_ms": 1769.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -19201,7 +19216,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1844.3
+          "latency_ms": 1769.7
         }
       ]
     },
@@ -19331,7 +19346,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 134.4,
+      "latency_ms": 144.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -19429,7 +19444,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 134.4
+          "latency_ms": 144.4
         }
       ]
     },
@@ -19442,7 +19457,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 3236.2,
+      "latency_ms": 2865.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -19546,7 +19561,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 3236.2
+          "latency_ms": 2865.0
         }
       ]
     },
@@ -19559,7 +19574,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1033.9,
+      "latency_ms": 1055.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -19651,7 +19666,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1033.9
+          "latency_ms": 1055.7
         }
       ]
     },
@@ -19664,7 +19679,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1718.3,
+      "latency_ms": 1711.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -19756,7 +19771,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1718.3
+          "latency_ms": 1711.5
         }
       ]
     }

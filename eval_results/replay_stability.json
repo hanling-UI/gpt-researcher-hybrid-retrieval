@@ -2,7 +2,7 @@
   "run_a": "replay_run1.json",
   "run_b": "replay.json",
   "dataset": "evals/datasets/queries_v1.json",
-  "dataset_version": "v3",
+  "dataset_version": "v4",
   "max_abs_metric_delta": 0.0,
   "by_mode": {
     "embeddings": {
@@ -14,8 +14,8 @@
         "2000": 0.0,
         "4000": 0.0
       },
-      "latency_ms_a": 1874.1,
-      "latency_ms_b": 1838.9,
+      "latency_ms_a": 1829.4,
+      "latency_ms_b": 1880.5,
       "queries": 35
     },
     "hybrid": {
@@ -27,8 +27,8 @@
         "2000": 0.0,
         "4000": 0.0
       },
-      "latency_ms_a": 878.7,
-      "latency_ms_b": 937.2,
+      "latency_ms_a": 941.6,
+      "latency_ms_b": 913.4,
       "queries": 35
     },
     "hybrid+rerank": {
@@ -40,8 +40,8 @@
         "2000": 0.0,
         "4000": 0.0
       },
-      "latency_ms_a": 1560.4,
-      "latency_ms_b": 1511.5,
+      "latency_ms_a": 1551.7,
+      "latency_ms_b": 1601.0,
       "queries": 35
     },
     "keyword": {
@@ -53,8 +53,8 @@
         "2000": 0.0,
         "4000": 0.0
       },
-      "latency_ms_a": 93.6,
-      "latency_ms_b": 92.7,
+      "latency_ms_a": 100.2,
+      "latency_ms_b": 95.4,
       "queries": 35
     },
     "upstream_direct": {

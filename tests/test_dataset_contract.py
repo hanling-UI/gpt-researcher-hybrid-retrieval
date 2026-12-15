@@ -9,7 +9,7 @@ DATASET = ROOT / "evals" / "datasets" / "queries_v1.json"
 REQUIRED_FIELDS = [
     "query_id", "query", "topic", "time_range", "gold_source_ids", "required_facts",
     "acceptable_synonyms", "wrong_conclusions", "annotator", "labeled_at",
-    "snapshot", "snapshot_version",
+    "snapshot", "snapshot_version", "reviewed_by", "reviewed_at", "review_action",
 ]
 
 

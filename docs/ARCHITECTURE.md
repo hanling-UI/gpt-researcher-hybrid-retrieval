@@ -21,7 +21,7 @@
 | 报告存储 | `backend/server/report_store.py` | `data/reports.json`：报告正文/orderedData/owner；供 `/evidence/{id}` 与可见性判断 |
 | 论断校验 | `gpt_researcher/evidence/claims.py`、`research_tools.py` | 词级重叠 → supported/unsupported/unverifiable；证据片段可追溯 |
 | 页面 | `evidence_page.py`、`harness_page.py` | `/evidence/{id}`；`/eval-report` 从分数跳失败 query 与 trace |
-| 回放评测 | `eval_replay.py`、`eval_replay_stability.py` | 35 条固定快照 × 5 配置 × 3 预算；写 `eval_results/replay*.json` |
+| 回放评测 | `eval_replay.py`、`eval_replay_stability.py` | 35 条固定快照（v4，用户已复核）× 5 配置 × 3 预算；写 `eval_results/replay*.json` |
 | 安全/隐私 | `backend/server/proxy_env.py`、`redact.py`、`access.py`、`report_store.py` | 代理修复；日志/错误脱敏；口令/限额；owner 隔离（无 owner 历史数据兼容共享） |
 
 ## 数据流

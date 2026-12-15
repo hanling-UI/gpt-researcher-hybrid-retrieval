@@ -21,7 +21,7 @@
 | `backend/server/proxy_env.py`、`redact.py` | 异常 NO_PROXY 修复；密钥/日志脱敏 |
 | `backend/server/app.py`、`server_utils.py`、`websocket_manager.py` | 证据/标注 API、报告接入、owner、WS 证据事件、页面路由 |
 | `frontend/index.html`、`scripts.js`、`styles.css` | 中文界面、报告页内嵌证据面板、人工标注、工具模式选项、评测回放入口 |
-| `eval_retrieval_v2.py`、`eval_replay.py`、`eval_replay_stability.py`、`evals/datasets/queries_v1.json` | 证据级检索评测（三模式）；5 配置×3 预算固定快照回放與稳定性；35 条标注数据 v3 |
+| `eval_retrieval_v2.py`、`eval_replay.py`、`eval_replay_stability.py`、`evals/datasets/queries_v1.json` | 证据级检索评测（三模式）；5 配置×3 预算固定快照回放與稳定性；35 条标注数据 v4（用户已复核） |
 | `run_server.py/.ps1/.bat`、`demo_evidence.py`、`.env.example` | 本地一键启动、真实来源演示报告、运行配置示例 |
 | 测试（`tests/test_evidence_*`、`test_owner_isolation`、`test_redact`、`test_proxy_env`、`test_research_evidence`、`test_research_tools`、`test_dataset_contract`） | 新增证据/工具/权限/数据契约测试 |
 

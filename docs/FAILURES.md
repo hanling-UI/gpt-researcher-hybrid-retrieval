@@ -16,7 +16,8 @@
 | 单 Agent/多 Agent worker 不产出总结 | 模型把全部 LLM 调用花在工具轮次，summary 为空（发生在项目一的 A/B 对照中，已统一修复） | Last-step `chat_completion(messages)` 强制产出总结；预算耗尽停止循环 | 项目一 A/B 复跑（本仓库 tool mode 在工具循环之外独立生成报告，不受同一问题影响） |
 | 报告页无证据面板 | 证据只存在独立页 `/evidence/{id}` | 报告页 `#reportContainer` 下新增 `#evidencePanel`；WebSocket `evidence` 事件触发渲染；会话保存保留 evidence | 真实研究 + 页面 DOM 验证；`/api/reports/{id}/evidence` 200 |
 | 旧演示报告在口令会话下 404 | owner 隔离把所有无 owner 数据判为不可见 | 无 owner 的历史/演示数据对已登录会话兼容可见；带 owner 数据仍按 owner 隔离 | 两个会话 HTTP 验证；demo_evidence 可看 |
-| 数据集字段不全 | 只有 query/facts/snapshot，缺时间范围、相关来源、同义、反例、标注人/时间、快照版本 | 数据 v3 补齐字段；`gold_source_ids` 由事实命中页面派生；`tests/test_dataset_contract.py` 校验事实确实在快照中 | 46 定向测试 passed |
+| 数据集字段不全 | 只有 query/facts/snapshot，缺时间范围、相关来源、同义、反例、标注人/时间、快照版本 | 数据 v3 补齐字段、v4 完成用户复核（16 条修改）；`gold_source_ids` 由事实命中页面派生；`tests/test_dataset_contract.py` 校验事实确实在快照中 | 46 定向测试 passed |
+| 35 条标注存在片段化/问答错位 | 第二轮复核发现 16 条事实过短、未回答提问或循环（如 `rrf_gap` 只有 `60%`；`chunk_cost` 的“为什么”在快照中无解释） | 韩玲确认后：15 条改成完整原句、`chunk_cost` 改为 `chunk_strategy_impact`；重算 gold 并重跑回放 | v4；新指标见 `docs/EVAL.md` |
 | 旧数值被当效果结论 | 5 条查询 Top-1 余弦 / 压缩 93% 被误读为检索提升 | 改用 35 条证据级评测；README/EVAL 明确旧口径仅历史；`eval_context.py` 不再作为结论 | 文档与 `eval_results/` |
 
 ## 2. 攻击面/不可信输入处理

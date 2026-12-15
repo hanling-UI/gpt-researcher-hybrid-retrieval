@@ -1,5 +1,5 @@
 {
-  "status": "pending_user_review",
+  "status": "applied",
   "date": "2026-12-15",
   "dataset": "evals/datasets/queries_v1.json",
   "scope": "second-pass review by assistant; every proposed fact is an exact snapshot substring (verified)",
@@ -88,5 +88,7 @@
     },
     "option_drop": "删除 chunk_cost",
     "recommended": "option_change"
-  }
+  },
+  "applied_at": "2026-12-15",
+  "applied_dataset_version": "v4"
 }

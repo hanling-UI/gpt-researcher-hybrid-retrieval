@@ -6,12 +6,12 @@
 
 ## 1. 检索评测口径与数据集
 
-- 数据集：`evals/datasets/queries_v1.json`，**35 条查询（v3）**，来自 5 份既有固定快照（RRF、BM25、rerank、chunk、中文分词）。
-- 每条查询包含：`query_id/query/topic/time_range/gold_source_ids/required_facts/acceptable_synonyms/wrong_conclusions/annotator/labeled_at/snapshot/snapshot_version`；
+- 数据集：`evals/datasets/queries_v1.json`，**35 条查询（v4）**，来自 5 份既有固定快照（RRF、BM25、rerank、chunk、中文分词）；2026-12-15 由 assistant 初标、韩玲复核确认：**16 条按复核建议修改、19 条保留**。
+- 每条查询包含：`query_id/query/topic/time_range/gold_source_ids/required_facts/acceptable_synonyms/wrong_conclusions/annotator/labeled_at/snapshot/snapshot_version`，以及复核字段 `reviewed_by/reviewed_at/review_action`；
   - `gold_source_ids` 由快照中包含必需事实的页面 URL 派生；每条 `required_facts` 逐条校验为快照原文子串；
   - `time_range` 目前统一为“不限（固定快照）”，**没有做时间过滤实验**；
   - `acceptable_synonyms` 与 `wrong_conclusions` 已写入数据文件，**尚未进入自动指标**（词级事实覆盖不使用同义/反例）；
-  - 标注人为 assistant（待用户复核），不是独立第三方。
+  - 标注人：assistant（初标）；复核人：韩玲（16 条修改、19 条保留）；仍是合作复核，不是独立第三方盲标。
 - 指标（`gpt_researcher/evidence/metrics.py`）：
   - **Recall@K（事实覆盖）** = 前 K 块中出现的必需事实 / 全部必需事实；
   - **MRR** = 第一个含任一事实的块的排名倒数；
@@ -25,17 +25,19 @@
 
 | 配置 | Recall@3 | MRR | nDCG@3 | 平均延迟 | 1000/2000/4000 字符事实覆盖 |
 |---|---|---|---|---|---|
-| upstream_direct（不排序） | 1.0000 | 0.7714 | 0.8241 | 0.8ms | 24.3% / 47.6% / 68.6% |
-| keyword | **0.8429** | 0.7667 | 0.7725 | 93.6ms | 57.6% / 80.0% / 85.7% |
-| embeddings | 0.8143 | 0.6381 | 0.5994 | 1874ms | 39.1% / 78.6% / 81.4% |
-| hybrid | 0.7286 | 0.6381 | 0.6741 | 879ms | 69.0% / 72.9% / 72.9% |
-| hybrid+rerank | 0.7714 | **0.7952** | **0.8014** | 1560ms | 72.9% / 77.1% / 77.1% |
+| upstream_direct（不排序） | 1.0000 | 0.7714 | 0.8223 | 0.7ms | 24.3% / 47.6% / 68.6% |
+| keyword | 0.8000 | 0.7381 | 0.7439 | 95.4ms | 53.3% / 75.7% / 81.4% |
+| embeddings | 0.8143 | 0.6429 | 0.6351 | 1881ms | 37.6% / 78.6% / 81.4% |
+| hybrid | 0.7429 | 0.6095 | 0.6512 | 913ms | 70.5% / 74.3% / 74.3% |
+| hybrid+rerank | 0.7857 | **0.7571** | **0.7752** | 1601ms | 68.6% / 78.6% / 78.6% |
 
-- **观察**：rerank 在 hybrid 内部提升排序（MRR 0.638→0.795、nDCG 0.674→0.801）；但 **hybrid+rerank 的证据召回（0.7714）仍低于 keyword（0.8429）**，**不能宣称“混合检索提升召回”**；
+> v4 复核修改了 16 条标签（15 条改为完整原句、`chunk_cost` 改为 `chunk_strategy_impact`）；相比 v3，指标发生变化（例如 keyword Recall@3 0.8429→0.8000、hybrid+rerank 0.7714→0.7857）。v3 数字只作历史，不再引用。
+
+- **观察**：rerank 在 hybrid 内部提升排序（MRR 0.6095→0.7571、nDCG 0.6512→0.7752），且 hybrid+rerank 的 MRR/nDCG 高于 keyword；但 **hybrid+rerank 的 Recall@3（0.7857）仍低于 keyword（0.8000），embeddings 更高（0.8143）**，**不能宣称“混合检索提升召回”**；
 - `upstream_direct` 的 Recall@3=1.0 是因为直接把整页文档作为块（无排序、上下文极长），到 1000 字符预算时覆盖率只有 24.3%，与压缩后配置不可直接比“谁更好”；
 - 预算档结果：更大的预算提高覆盖率但代价是上下文变长；hybrid/rerank 最多返回 3 块，因此 2000→4000 无增益；
 - **稳定性**：两次固定快照运行（`replay_run1.json` vs `replay.json`）rank/预算指标最大绝对差 **0.0**（`eval_results/replay_stability.json`）；延迟受机器/网络影响，不作稳定性结论；
-- 程序错误 0 条；低覆盖（1000 字符下覆盖率=0）75 条，记录在 `replay.json.low_coverage_cases`；
+- 程序错误 0 条；低覆盖（1000 字符下覆盖率=0）80 条，记录在 `replay.json.low_coverage_cases`；
 - 成本口径：仅记录上下文预算/字符、调用配置与耗时，**未计真实 API 费用**。
 
 命令：
@@ -72,7 +74,7 @@ python eval_retrieval_v2.py --with-embeddings   # 旧脚本：keyword/hybrid/hyb
 
 ## 5. 限制（必须一起报告）
 
-- 35 条查询/事实由改造者从快照标注，不是独立第三方；仍有选择偏差；
+- 35 条查询/事实由 assistant 初标、韩玲复核（16 条修改、19 条保留），但不是独立第三方盲标；仍有选择偏差；
 - 事实覆盖按字面子串判定，不识别同义改写；`acceptable_synonyms` 尚未进入指标；
 - 没有做时间范围、无答案、易混淆概念、反例结论（`wrong_conclusions`）的实验；
 - 论断校验是词级重叠，**不做语义蕴含/矛盾判定，也不调用模型评审**；unsupported 不等于“事实错误”；
