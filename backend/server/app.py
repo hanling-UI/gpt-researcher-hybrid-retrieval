@@ -486,9 +486,8 @@ def _save_sessions_file(items: list) -> None:
 
 def _session_visible(item: dict, owner: str) -> bool:
     stored = item.get("_owner")
-    if stored == owner:
-        return True
-    return owner == "local" and not stored
+    # 历史/演示会话没有 owner：保持改造前的共享可见；带 owner 的会话互相隔离
+    return (not stored) or stored == owner
 
 
 @app.get("/api/sessions")
@@ -524,7 +523,8 @@ async def save_sessions(payload: dict, request: Request):
         })
 
     owner = _owner(request)
-    kept = [s for s in _load_sessions_file() if not _session_visible(s, owner)]
+    # 只替换本会话自己的数据；其他 owner 的保留；无 owner 的历史数据被本次保存认领
+    kept = [s for s in _load_sessions_file() if s.get("_owner") and s.get("_owner") != owner]
     _save_sessions_file(kept + cleaned)
     return {"ok": True, "count": len(cleaned)}
 
