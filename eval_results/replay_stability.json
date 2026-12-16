@@ -15,7 +15,7 @@
         "4000": 0.0
       },
       "latency_ms_a": 1829.4,
-      "latency_ms_b": 1880.5,
+      "latency_ms_b": 2089.0,
       "queries": 35
     },
     "hybrid": {
@@ -28,7 +28,7 @@
         "4000": 0.0
       },
       "latency_ms_a": 941.6,
-      "latency_ms_b": 913.4,
+      "latency_ms_b": 869.6,
       "queries": 35
     },
     "hybrid+rerank": {
@@ -41,7 +41,7 @@
         "4000": 0.0
       },
       "latency_ms_a": 1551.7,
-      "latency_ms_b": 1601.0,
+      "latency_ms_b": 1621.9,
       "queries": 35
     },
     "keyword": {
@@ -54,7 +54,7 @@
         "4000": 0.0
       },
       "latency_ms_a": 100.2,
-      "latency_ms_b": 95.4,
+      "latency_ms_b": 96.4,
       "queries": 35
     },
     "upstream_direct": {
@@ -67,7 +67,7 @@
         "4000": 0.0
       },
       "latency_ms_a": 0.8,
-      "latency_ms_b": 0.7,
+      "latency_ms_b": 0.6,
       "queries": 35
     }
   },

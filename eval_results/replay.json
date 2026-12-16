@@ -2,7 +2,7 @@
   "run_meta": {
     "dataset": "evals/datasets/queries_v1.json",
     "dataset_version": "v4",
-    "started_at": "2026-12-15T15:28:53.480307+00:00",
+    "started_at": "2026-12-16T12:51:53.590444+00:00",
     "embedding_model": "custom:text-embedding-v4",
     "rerank_backend": "dashscope",
     "rerank_top_k": "3",
@@ -20,7 +20,7 @@
       "hybrid",
       "hybrid+rerank"
     ],
-    "finished_at": "2026-12-15T15:31:42.478805+00:00"
+    "finished_at": "2026-12-16T12:54:49.499580+00:00"
   },
   "summary": {
     "modes": {
@@ -30,7 +30,7 @@
         "recall_at_k": 1.0,
         "mrr": 0.7714,
         "ndcg_at_k": 0.8223,
-        "avg_latency_ms": 0.7,
+        "avg_latency_ms": 0.6,
         "budgets": {
           "1000": {
             "fact_coverage": 0.2429,
@@ -55,7 +55,7 @@
         "recall_at_k": 0.8,
         "mrr": 0.7381,
         "ndcg_at_k": 0.7439,
-        "avg_latency_ms": 95.4,
+        "avg_latency_ms": 96.4,
         "budgets": {
           "1000": {
             "fact_coverage": 0.5333,
@@ -80,7 +80,7 @@
         "recall_at_k": 0.8143,
         "mrr": 0.6429,
         "ndcg_at_k": 0.6351,
-        "avg_latency_ms": 1880.5,
+        "avg_latency_ms": 2089.0,
         "budgets": {
           "1000": {
             "fact_coverage": 0.3762,
@@ -105,7 +105,7 @@
         "recall_at_k": 0.7429,
         "mrr": 0.6095,
         "ndcg_at_k": 0.6512,
-        "avg_latency_ms": 913.4,
+        "avg_latency_ms": 869.6,
         "budgets": {
           "1000": {
             "fact_coverage": 0.7048,
@@ -130,7 +130,7 @@
         "recall_at_k": 0.7857,
         "mrr": 0.7571,
         "ndcg_at_k": 0.7752,
-        "avg_latency_ms": 1601.0,
+        "avg_latency_ms": 1621.9,
         "budgets": {
           "1000": {
             "fact_coverage": 0.6857,
@@ -566,7 +566,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 17.6,
+      "latency_ms": 14.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -658,7 +658,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 17.6
+          "latency_ms": 14.2
         }
       ]
     },
@@ -671,7 +671,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 790.9,
+      "latency_ms": 760.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -775,7 +775,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 790.9
+          "latency_ms": 760.7
         }
       ]
     },
@@ -788,7 +788,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1952.7,
+      "latency_ms": 1089.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -892,7 +892,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1952.7
+          "latency_ms": 1089.7
         }
       ]
     },
@@ -905,7 +905,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 719.1,
+      "latency_ms": 652.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -997,7 +997,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 719.1
+          "latency_ms": 652.7
         }
       ]
     },
@@ -1010,7 +1010,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1465.3,
+      "latency_ms": 1558.6,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -1102,7 +1102,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1465.3
+          "latency_ms": 1558.6
         }
       ]
     },
@@ -1323,7 +1323,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 755.6,
+      "latency_ms": 647.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -1429,7 +1429,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 755.6
+          "latency_ms": 647.1
         }
       ]
     },
@@ -1442,7 +1442,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1034.8,
+      "latency_ms": 699.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -1536,7 +1536,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1034.8
+          "latency_ms": 699.8
         }
       ]
     },
@@ -1549,7 +1549,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1459.4,
+      "latency_ms": 1463.5,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -1643,7 +1643,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1459.4
+          "latency_ms": 1463.5
         }
       ]
     },
@@ -1761,7 +1761,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 34.1,
+      "latency_ms": 32.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -1853,7 +1853,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 34.1
+          "latency_ms": 32.0
         }
       ]
     },
@@ -1866,7 +1866,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 759.0,
+      "latency_ms": 1467.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -1970,7 +1970,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 759.0
+          "latency_ms": 1467.4
         }
       ]
     },
@@ -1983,7 +1983,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 666.7,
+      "latency_ms": 719.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2075,7 +2075,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 666.7
+          "latency_ms": 719.8
         }
       ]
     },
@@ -2088,7 +2088,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 1455.0,
+      "latency_ms": 1300.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2180,7 +2180,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1455.0
+          "latency_ms": 1300.3
         }
       ]
     },
@@ -2193,7 +2193,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2285,7 +2285,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -2298,7 +2298,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 33.3,
+      "latency_ms": 32.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2384,7 +2384,7 @@
               "blocks": 2
             }
           },
-          "latency_ms": 33.3
+          "latency_ms": 32.9
         }
       ]
     },
@@ -2397,7 +2397,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 627.0,
+      "latency_ms": 644.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2501,7 +2501,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 627.0
+          "latency_ms": 644.0
         }
       ]
     },
@@ -2514,7 +2514,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 749.0,
+      "latency_ms": 698.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2606,7 +2606,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 749.0
+          "latency_ms": 698.6
         }
       ]
     },
@@ -2619,7 +2619,7 @@
       "gold_source_ids": [
         "src_55ae22f34b9cdbd5"
       ],
-      "latency_ms": 1298.6,
+      "latency_ms": 1469.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2711,7 +2711,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1298.6
+          "latency_ms": 1469.7
         }
       ]
     },
@@ -2724,7 +2724,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 0.3,
+      "latency_ms": 0.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -2816,7 +2816,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 0.3
+          "latency_ms": 0.2
         }
       ]
     },
@@ -2829,7 +2829,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 31.9,
+      "latency_ms": 31.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -2909,7 +2909,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 31.9
+          "latency_ms": 31.6
         }
       ]
     },
@@ -2922,7 +2922,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1249.5,
+      "latency_ms": 861.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -3026,7 +3026,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1249.5
+          "latency_ms": 861.8
         }
       ]
     },
@@ -3039,7 +3039,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 696.6,
+      "latency_ms": 809.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -3131,7 +3131,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 696.6
+          "latency_ms": 809.5
         }
       ]
     },
@@ -3144,7 +3144,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1324.2,
+      "latency_ms": 1379.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -3236,7 +3236,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1324.2
+          "latency_ms": 1379.7
         }
       ]
     },
@@ -3356,7 +3356,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 33.4,
+      "latency_ms": 32.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -3462,7 +3462,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 33.4
+          "latency_ms": 32.4
         }
       ]
     },
@@ -3475,7 +3475,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 906.6,
+      "latency_ms": 1001.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -3581,7 +3581,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 906.6
+          "latency_ms": 1001.9
         }
       ]
     },
@@ -3594,7 +3594,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 796.4,
+      "latency_ms": 651.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -3688,7 +3688,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 796.4
+          "latency_ms": 651.8
         }
       ]
     },
@@ -3701,7 +3701,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1529.8,
+      "latency_ms": 1223.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.3333,
@@ -3795,7 +3795,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1529.8
+          "latency_ms": 1223.9
         }
       ]
     },
@@ -3913,7 +3913,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 32.0,
+      "latency_ms": 31.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -4017,7 +4017,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 32.0
+          "latency_ms": 31.4
         }
       ]
     },
@@ -4030,7 +4030,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1018.8,
+      "latency_ms": 1559.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -4134,7 +4134,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1018.8
+          "latency_ms": 1559.1
         }
       ]
     },
@@ -4147,7 +4147,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 725.8,
+      "latency_ms": 768.1,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -4239,7 +4239,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 725.8
+          "latency_ms": 768.1
         }
       ]
     },
@@ -4252,7 +4252,7 @@
       "gold_source_ids": [
         "src_76ddfe2ba08f223c"
       ],
-      "latency_ms": 1453.2,
+      "latency_ms": 1422.0,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -4344,7 +4344,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1453.2
+          "latency_ms": 1422.0
         }
       ]
     },
@@ -4357,7 +4357,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 0.3,
+      "latency_ms": 0.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -4445,7 +4445,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.3
+          "latency_ms": 0.2
         }
       ]
     },
@@ -4458,7 +4458,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 53.7,
+      "latency_ms": 61.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -4558,7 +4558,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 53.7
+          "latency_ms": 61.6
         }
       ]
     },
@@ -4571,7 +4571,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 1273.2,
+      "latency_ms": 1235.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -4677,7 +4677,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1273.2
+          "latency_ms": 1235.5
         }
       ]
     },
@@ -4690,7 +4690,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 917.3,
+      "latency_ms": 1080.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -4784,7 +4784,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 917.3
+          "latency_ms": 1080.1
         }
       ]
     },
@@ -4797,7 +4797,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 2498.7,
+      "latency_ms": 1570.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -4891,7 +4891,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 2498.7
+          "latency_ms": 1570.3
         }
       ]
     },
@@ -5005,7 +5005,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 55.4,
+      "latency_ms": 72.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -5087,7 +5087,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 55.4
+          "latency_ms": 72.7
         }
       ]
     },
@@ -5100,7 +5100,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1735.4,
+      "latency_ms": 1265.2,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -5206,7 +5206,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1735.4
+          "latency_ms": 1265.2
         }
       ]
     },
@@ -5219,7 +5219,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 905.0,
+      "latency_ms": 722.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.3333,
@@ -5313,7 +5313,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 905.0
+          "latency_ms": 722.4
         }
       ]
     },
@@ -5326,7 +5326,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1373.5,
+      "latency_ms": 1373.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -5420,7 +5420,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1373.5
+          "latency_ms": 1373.7
         }
       ]
     },
@@ -5534,7 +5534,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 54.0,
+      "latency_ms": 58.1,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 1.0,
@@ -5616,7 +5616,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 54.0
+          "latency_ms": 58.1
         }
       ]
     },
@@ -5629,7 +5629,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1160.8,
+      "latency_ms": 1833.6,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -5735,7 +5735,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1160.8
+          "latency_ms": 1833.6
         }
       ]
     },
@@ -5748,7 +5748,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1124.7,
+      "latency_ms": 758.9,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 1.0,
@@ -5842,7 +5842,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1124.7
+          "latency_ms": 758.9
         }
       ]
     },
@@ -5855,7 +5855,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1614.3,
+      "latency_ms": 1403.3,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 1.0,
@@ -5949,7 +5949,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1614.3
+          "latency_ms": 1403.3
         }
       ]
     },
@@ -5962,7 +5962,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 0.4,
+      "latency_ms": 0.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -6050,7 +6050,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.4
+          "latency_ms": 0.2
         }
       ]
     },
@@ -6063,7 +6063,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 57.3,
+      "latency_ms": 56.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -6163,7 +6163,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 57.3
+          "latency_ms": 56.3
         }
       ]
     },
@@ -6176,7 +6176,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1764.3,
+      "latency_ms": 1403.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -6282,7 +6282,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1764.3
+          "latency_ms": 1403.7
         }
       ]
     },
@@ -6295,7 +6295,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 904.6,
+      "latency_ms": 811.8,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 1.0,
@@ -6389,7 +6389,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 904.6
+          "latency_ms": 811.8
         }
       ]
     },
@@ -6402,7 +6402,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1533.9,
+      "latency_ms": 1366.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -6496,7 +6496,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1533.9
+          "latency_ms": 1366.7
         }
       ]
     },
@@ -6608,7 +6608,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 58.0,
+      "latency_ms": 55.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -6712,7 +6712,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 58.0
+          "latency_ms": 55.3
         }
       ]
     },
@@ -6725,7 +6725,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 1565.0,
+      "latency_ms": 1253.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -6829,7 +6829,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1565.0
+          "latency_ms": 1253.7
         }
       ]
     },
@@ -6842,7 +6842,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 750.3,
+      "latency_ms": 735.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -6934,7 +6934,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 750.3
+          "latency_ms": 735.5
         }
       ]
     },
@@ -6947,7 +6947,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 1516.8,
+      "latency_ms": 1408.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7039,7 +7039,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1516.8
+          "latency_ms": 1408.2
         }
       ]
     },
@@ -7052,7 +7052,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 0.3,
+      "latency_ms": 0.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -7138,7 +7138,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.3
+          "latency_ms": 0.2
         }
       ]
     },
@@ -7151,7 +7151,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 54.9,
+      "latency_ms": 54.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7255,7 +7255,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 54.9
+          "latency_ms": 54.0
         }
       ]
     },
@@ -7268,7 +7268,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 989.2,
+      "latency_ms": 1724.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7372,7 +7372,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 989.2
+          "latency_ms": 1724.3
         }
       ]
     },
@@ -7385,7 +7385,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 788.4,
+      "latency_ms": 748.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7477,7 +7477,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 788.4
+          "latency_ms": 748.7
         }
       ]
     },
@@ -7490,7 +7490,7 @@
       "gold_source_ids": [
         "src_730ce64e25acffe4"
       ],
-      "latency_ms": 1457.6,
+      "latency_ms": 1525.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7582,7 +7582,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1457.6
+          "latency_ms": 1525.8
         }
       ]
     },
@@ -7595,7 +7595,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7681,7 +7681,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -7694,7 +7694,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 55.6,
+      "latency_ms": 57.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7798,7 +7798,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 55.6
+          "latency_ms": 57.7
         }
       ]
     },
@@ -7811,7 +7811,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 1154.6,
+      "latency_ms": 1343.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -7915,7 +7915,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1154.6
+          "latency_ms": 1343.1
         }
       ]
     },
@@ -7928,7 +7928,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 726.8,
+      "latency_ms": 777.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -8020,7 +8020,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 726.8
+          "latency_ms": 777.4
         }
       ]
     },
@@ -8033,7 +8033,7 @@
       "gold_source_ids": [
         "src_924d995141a34597"
       ],
-      "latency_ms": 1390.2,
+      "latency_ms": 1448.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -8125,7 +8125,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1390.2
+          "latency_ms": 1448.5
         }
       ]
     },
@@ -8243,7 +8243,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 49.3,
+      "latency_ms": 54.0,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -8329,7 +8329,7 @@
               "blocks": 2
             }
           },
-          "latency_ms": 49.3
+          "latency_ms": 54.0
         }
       ]
     },
@@ -8342,7 +8342,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 932.4,
+      "latency_ms": 1449.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -8446,7 +8446,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 932.4
+          "latency_ms": 1449.6
         }
       ]
     },
@@ -8459,7 +8459,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 870.7,
+      "latency_ms": 794.8,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -8551,7 +8551,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 870.7
+          "latency_ms": 794.8
         }
       ]
     },
@@ -8564,7 +8564,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1525.6,
+      "latency_ms": 1481.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -8656,7 +8656,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1525.6
+          "latency_ms": 1481.1
         }
       ]
     },
@@ -8776,7 +8776,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 49.2,
+      "latency_ms": 58.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -8864,7 +8864,7 @@
               "blocks": 2
             }
           },
-          "latency_ms": 49.2
+          "latency_ms": 58.5
         }
       ]
     },
@@ -8877,7 +8877,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 845.4,
+      "latency_ms": 1447.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -8983,7 +8983,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 845.4
+          "latency_ms": 1447.9
         }
       ]
     },
@@ -8996,7 +8996,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 847.3,
+      "latency_ms": 724.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -9090,7 +9090,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 847.3
+          "latency_ms": 724.9
         }
       ]
     },
@@ -9103,7 +9103,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1435.8,
+      "latency_ms": 1764.0,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 1.0,
@@ -9197,7 +9197,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1435.8
+          "latency_ms": 1764.0
         }
       ]
     },
@@ -9317,7 +9317,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 55.4,
+      "latency_ms": 50.7,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -9417,7 +9417,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 55.4
+          "latency_ms": 50.7
         }
       ]
     },
@@ -9430,7 +9430,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1820.5,
+      "latency_ms": 828.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -9536,7 +9536,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1820.5
+          "latency_ms": 828.1
         }
       ]
     },
@@ -9549,7 +9549,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1091.3,
+      "latency_ms": 798.2,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -9643,7 +9643,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1091.3
+          "latency_ms": 798.2
         }
       ]
     },
@@ -9656,7 +9656,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1379.0,
+      "latency_ms": 1434.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.3333,
@@ -9750,7 +9750,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1379.0
+          "latency_ms": 1434.6
         }
       ]
     },
@@ -9763,7 +9763,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 0.4,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -9855,7 +9855,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.4
+          "latency_ms": 0.3
         }
       ]
     },
@@ -9868,7 +9868,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 49.8,
+      "latency_ms": 51.4,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -9972,7 +9972,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 49.8
+          "latency_ms": 51.4
         }
       ]
     },
@@ -9985,7 +9985,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 868.4,
+      "latency_ms": 1517.7,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10089,7 +10089,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 868.4
+          "latency_ms": 1517.7
         }
       ]
     },
@@ -10102,7 +10102,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 736.4,
+      "latency_ms": 988.6,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10194,7 +10194,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 736.4
+          "latency_ms": 988.6
         }
       ]
     },
@@ -10207,7 +10207,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1485.9,
+      "latency_ms": 1838.0,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10299,7 +10299,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1485.9
+          "latency_ms": 1838.0
         }
       ]
     },
@@ -10417,7 +10417,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 56.8,
+      "latency_ms": 59.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -10521,7 +10521,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 56.8
+          "latency_ms": 59.7
         }
       ]
     },
@@ -10534,7 +10534,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1040.4,
+      "latency_ms": 1360.4,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10638,7 +10638,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1040.4
+          "latency_ms": 1360.4
         }
       ]
     },
@@ -10651,7 +10651,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1128.2,
+      "latency_ms": 756.9,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10743,7 +10743,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1128.2
+          "latency_ms": 756.9
         }
       ]
     },
@@ -10756,7 +10756,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1893.9,
+      "latency_ms": 1473.7,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -10848,7 +10848,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1893.9
+          "latency_ms": 1473.7
         }
       ]
     },
@@ -10862,7 +10862,7 @@
         "src_59dce0db58cc7eef",
         "src_bc219024103fe90b"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -10956,7 +10956,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -10970,7 +10970,7 @@
         "src_59dce0db58cc7eef",
         "src_bc219024103fe90b"
       ],
-      "latency_ms": 49.6,
+      "latency_ms": 61.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -11052,7 +11052,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 49.6
+          "latency_ms": 61.3
         }
       ]
     },
@@ -11066,7 +11066,7 @@
         "src_59dce0db58cc7eef",
         "src_bc219024103fe90b"
       ],
-      "latency_ms": 1099.3,
+      "latency_ms": 1578.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -11172,7 +11172,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1099.3
+          "latency_ms": 1578.3
         }
       ]
     },
@@ -11186,7 +11186,7 @@
         "src_59dce0db58cc7eef",
         "src_bc219024103fe90b"
       ],
-      "latency_ms": 750.0,
+      "latency_ms": 756.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -11280,7 +11280,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 750.0
+          "latency_ms": 756.6
         }
       ]
     },
@@ -11294,7 +11294,7 @@
         "src_59dce0db58cc7eef",
         "src_bc219024103fe90b"
       ],
-      "latency_ms": 1662.2,
+      "latency_ms": 2097.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -11388,7 +11388,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1662.2
+          "latency_ms": 2097.1
         }
       ]
     },
@@ -11506,7 +11506,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 48.7,
+      "latency_ms": 53.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -11598,7 +11598,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 48.7
+          "latency_ms": 53.7
         }
       ]
     },
@@ -11611,7 +11611,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1617.9,
+      "latency_ms": 1708.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -11715,7 +11715,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1617.9
+          "latency_ms": 1708.1
         }
       ]
     },
@@ -11728,7 +11728,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 736.4,
+      "latency_ms": 782.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -11820,7 +11820,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 736.4
+          "latency_ms": 782.2
         }
       ]
     },
@@ -11833,7 +11833,7 @@
       "gold_source_ids": [
         "src_59dce0db58cc7eef"
       ],
-      "latency_ms": 1339.3,
+      "latency_ms": 1423.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -11925,7 +11925,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1339.3
+          "latency_ms": 1423.7
         }
       ]
     },
@@ -11940,7 +11940,7 @@
         "src_b51cbcc09208f8b3",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 0.3,
+      "latency_ms": 0.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -12042,7 +12042,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.3
+          "latency_ms": 0.2
         }
       ]
     },
@@ -12057,7 +12057,7 @@
         "src_b51cbcc09208f8b3",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 92.4,
+      "latency_ms": 88.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -12159,7 +12159,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 92.4
+          "latency_ms": 88.1
         }
       ]
     },
@@ -12174,7 +12174,7 @@
         "src_b51cbcc09208f8b3",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 2679.5,
+      "latency_ms": 3835.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -12282,7 +12282,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 2679.5
+          "latency_ms": 3835.4
         }
       ]
     },
@@ -12297,7 +12297,7 @@
         "src_b51cbcc09208f8b3",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 900.8,
+      "latency_ms": 898.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -12393,7 +12393,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 900.8
+          "latency_ms": 898.2
         }
       ]
     },
@@ -12408,7 +12408,7 @@
         "src_b51cbcc09208f8b3",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1653.2,
+      "latency_ms": 1841.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -12504,7 +12504,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1653.2
+          "latency_ms": 1841.9
         }
       ]
     },
@@ -12628,7 +12628,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 88.0,
+      "latency_ms": 88.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -12726,7 +12726,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 88.0
+          "latency_ms": 88.4
         }
       ]
     },
@@ -12739,7 +12739,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 2459.8,
+      "latency_ms": 2115.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -12843,7 +12843,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 2459.8
+          "latency_ms": 2115.9
         }
       ]
     },
@@ -12856,7 +12856,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 888.4,
+      "latency_ms": 985.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -12948,7 +12948,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 888.4
+          "latency_ms": 985.8
         }
       ]
     },
@@ -12961,7 +12961,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1611.5,
+      "latency_ms": 1509.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -13053,7 +13053,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1611.5
+          "latency_ms": 1509.7
         }
       ]
     },
@@ -13067,7 +13067,7 @@
         "src_57bc9948485bbda5",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -13165,7 +13165,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -13179,7 +13179,7 @@
         "src_57bc9948485bbda5",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 104.8,
+      "latency_ms": 91.9,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -13259,7 +13259,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 104.8
+          "latency_ms": 91.9
         }
       ]
     },
@@ -13273,7 +13273,7 @@
         "src_57bc9948485bbda5",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1757.6,
+      "latency_ms": 2227.5,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -13377,7 +13377,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 1757.6
+          "latency_ms": 2227.5
         }
       ]
     },
@@ -13391,7 +13391,7 @@
         "src_57bc9948485bbda5",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 833.6,
+      "latency_ms": 842.1,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -13483,7 +13483,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 833.6
+          "latency_ms": 842.1
         }
       ]
     },
@@ -13497,7 +13497,7 @@
         "src_57bc9948485bbda5",
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 2121.0,
+      "latency_ms": 1646.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.3333,
@@ -13589,7 +13589,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 2121.0
+          "latency_ms": 1646.3
         }
       ]
     },
@@ -13715,7 +13715,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 91.4,
+      "latency_ms": 89.1,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 0.3333,
@@ -13815,7 +13815,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 91.4
+          "latency_ms": 89.1
         }
       ]
     },
@@ -13828,7 +13828,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 2886.7,
+      "latency_ms": 2913.4,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 0.5,
@@ -13934,7 +13934,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 2886.7
+          "latency_ms": 2913.4
         }
       ]
     },
@@ -13947,7 +13947,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 984.9,
+      "latency_ms": 868.8,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -14041,7 +14041,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 984.9
+          "latency_ms": 868.8
         }
       ]
     },
@@ -14054,7 +14054,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1614.0,
+      "latency_ms": 1842.5,
       "rank_metrics": {
         "recall_at_k": 0.5,
         "mrr": 1.0,
@@ -14148,7 +14148,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1614.0
+          "latency_ms": 1842.5
         }
       ]
     },
@@ -14161,7 +14161,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -14265,7 +14265,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -14278,7 +14278,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 89.3,
+      "latency_ms": 100.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -14382,7 +14382,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 89.3
+          "latency_ms": 100.0
         }
       ]
     },
@@ -14395,7 +14395,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 3426.2,
+      "latency_ms": 2628.5,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -14505,7 +14505,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 3426.2
+          "latency_ms": 2628.5
         }
       ]
     },
@@ -14518,7 +14518,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 896.5,
+      "latency_ms": 791.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -14616,7 +14616,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 896.5
+          "latency_ms": 791.2
         }
       ]
     },
@@ -14629,7 +14629,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1488.6,
+      "latency_ms": 1940.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -14727,7 +14727,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1488.6
+          "latency_ms": 1940.4
         }
       ]
     },
@@ -14851,7 +14851,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 94.3,
+      "latency_ms": 90.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -14931,7 +14931,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 94.3
+          "latency_ms": 90.7
         }
       ]
     },
@@ -14944,7 +14944,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 2392.9,
+      "latency_ms": 2903.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -15048,7 +15048,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 2392.9
+          "latency_ms": 2903.9
         }
       ]
     },
@@ -15061,7 +15061,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 827.3,
+      "latency_ms": 971.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -15153,7 +15153,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 827.3
+          "latency_ms": 971.6
         }
       ]
     },
@@ -15166,7 +15166,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1421.6,
+      "latency_ms": 1512.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -15258,7 +15258,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1421.6
+          "latency_ms": 1512.6
         }
       ]
     },
@@ -15271,7 +15271,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -15371,7 +15371,7 @@
               "blocks": 1
             }
           },
-          "latency_ms": 0.2
+          "latency_ms": 0.3
         }
       ]
     },
@@ -15384,7 +15384,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 88.2,
+      "latency_ms": 96.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -15490,7 +15490,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 88.2
+          "latency_ms": 96.3
         }
       ]
     },
@@ -15503,7 +15503,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1920.6,
+      "latency_ms": 4054.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -15609,7 +15609,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 1920.6
+          "latency_ms": 4054.3
         }
       ]
     },
@@ -15622,7 +15622,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 772.2,
+      "latency_ms": 908.7,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -15716,7 +15716,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 772.2
+          "latency_ms": 908.7
         }
       ]
     },
@@ -15729,7 +15729,7 @@
       "gold_source_ids": [
         "src_d517dbcd09568c73"
       ],
-      "latency_ms": 1578.0,
+      "latency_ms": 1553.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -15823,7 +15823,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1578.0
+          "latency_ms": 1553.9
         }
       ]
     },
@@ -15955,7 +15955,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 136.2,
+      "latency_ms": 134.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -16061,7 +16061,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 136.2
+          "latency_ms": 134.3
         }
       ]
     },
@@ -16074,7 +16074,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 3672.9,
+      "latency_ms": 2892.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -16180,7 +16180,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 3672.9
+          "latency_ms": 2892.5
         }
       ]
     },
@@ -16193,7 +16193,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1133.9,
+      "latency_ms": 1093.5,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -16287,7 +16287,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1133.9
+          "latency_ms": 1093.5
         }
       ]
     },
@@ -16300,7 +16300,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1809.0,
+      "latency_ms": 2011.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -16394,7 +16394,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1809.0
+          "latency_ms": 2011.1
         }
       ]
     },
@@ -16526,7 +16526,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 136.0,
+      "latency_ms": 144.1,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -16632,7 +16632,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 136.0
+          "latency_ms": 144.1
         }
       ]
     },
@@ -16645,7 +16645,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 3440.7,
+      "latency_ms": 3091.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -16751,7 +16751,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 3440.7
+          "latency_ms": 3091.6
         }
       ]
     },
@@ -16764,7 +16764,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1508.5,
+      "latency_ms": 1033.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -16858,7 +16858,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1508.5
+          "latency_ms": 1033.6
         }
       ]
     },
@@ -16871,7 +16871,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1840.8,
+      "latency_ms": 1699.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -16965,7 +16965,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1840.8
+          "latency_ms": 1699.0
         }
       ]
     },
@@ -17099,7 +17099,7 @@
         "src_1e53d39a6a60273a",
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 133.8,
+      "latency_ms": 134.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -17205,7 +17205,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 133.8
+          "latency_ms": 134.9
         }
       ]
     },
@@ -17219,7 +17219,7 @@
         "src_1e53d39a6a60273a",
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 2903.3,
+      "latency_ms": 5681.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17325,7 +17325,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 2903.3
+          "latency_ms": 5681.1
         }
       ]
     },
@@ -17339,7 +17339,7 @@
         "src_1e53d39a6a60273a",
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1078.7,
+      "latency_ms": 1417.2,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17433,7 +17433,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1078.7
+          "latency_ms": 1417.2
         }
       ]
     },
@@ -17447,7 +17447,7 @@
         "src_1e53d39a6a60273a",
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1700.8,
+      "latency_ms": 1827.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17541,7 +17541,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1700.8
+          "latency_ms": 1827.0
         }
       ]
     },
@@ -17671,7 +17671,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 134.7,
+      "latency_ms": 138.8,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17757,7 +17757,7 @@
               "blocks": 2
             }
           },
-          "latency_ms": 134.7
+          "latency_ms": 138.8
         }
       ]
     },
@@ -17770,7 +17770,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 2975.6,
+      "latency_ms": 3625.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17874,7 +17874,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 2975.6
+          "latency_ms": 3625.3
         }
       ]
     },
@@ -17887,7 +17887,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1290.2,
+      "latency_ms": 1092.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -17979,7 +17979,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1290.2
+          "latency_ms": 1092.9
         }
       ]
     },
@@ -17992,7 +17992,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1856.2,
+      "latency_ms": 1789.0,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -18084,7 +18084,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1856.2
+          "latency_ms": 1789.0
         }
       ]
     },
@@ -18216,7 +18216,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 135.3,
+      "latency_ms": 133.8,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -18322,7 +18322,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 135.3
+          "latency_ms": 133.8
         }
       ]
     },
@@ -18335,7 +18335,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 2851.0,
+      "latency_ms": 2810.4,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -18441,7 +18441,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 2851.0
+          "latency_ms": 2810.4
         }
       ]
     },
@@ -18454,7 +18454,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1068.6,
+      "latency_ms": 997.7,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -18548,7 +18548,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1068.6
+          "latency_ms": 997.7
         }
       ]
     },
@@ -18561,7 +18561,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1624.8,
+      "latency_ms": 2726.7,
       "rank_metrics": {
         "recall_at_k": 0.0,
         "mrr": 0.0,
@@ -18655,7 +18655,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1624.8
+          "latency_ms": 2726.7
         }
       ]
     },
@@ -18785,7 +18785,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 138.2,
+      "latency_ms": 134.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -18889,7 +18889,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 138.2
+          "latency_ms": 134.6
         }
       ]
     },
@@ -18902,7 +18902,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 3015.0,
+      "latency_ms": 3451.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -19006,7 +19006,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 3015.0
+          "latency_ms": 3451.6
         }
       ]
     },
@@ -19019,7 +19019,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1040.6,
+      "latency_ms": 1093.1,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -19111,7 +19111,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1040.6
+          "latency_ms": 1093.1
         }
       ]
     },
@@ -19124,7 +19124,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1809.0,
+      "latency_ms": 1734.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -19216,7 +19216,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1809.0
+          "latency_ms": 1734.3
         }
       ]
     },
@@ -19346,7 +19346,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 138.4,
+      "latency_ms": 148.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -19444,7 +19444,7 @@
               "blocks": 4
             }
           },
-          "latency_ms": 138.4
+          "latency_ms": 148.6
         }
       ]
     },
@@ -19457,7 +19457,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 4299.6,
+      "latency_ms": 3662.6,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -19561,7 +19561,7 @@
               "blocks": 5
             }
           },
-          "latency_ms": 4299.6
+          "latency_ms": 3662.6
         }
       ]
     },
@@ -19574,7 +19574,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1079.5,
+      "latency_ms": 1205.3,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 0.5,
@@ -19666,7 +19666,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1079.5
+          "latency_ms": 1205.3
         }
       ]
     },
@@ -19679,7 +19679,7 @@
       "gold_source_ids": [
         "src_d4847aa5e6a8bec3"
       ],
-      "latency_ms": 1814.3,
+      "latency_ms": 1706.9,
       "rank_metrics": {
         "recall_at_k": 1.0,
         "mrr": 1.0,
@@ -19771,7 +19771,7 @@
               "blocks": 3
             }
           },
-          "latency_ms": 1814.3
+          "latency_ms": 1706.9
         }
       ]
     }
