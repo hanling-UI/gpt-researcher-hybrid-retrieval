@@ -100,6 +100,10 @@ def warmup() -> None:
     _ensure_jieba()
 
 
+_OTHER_WORD_PATTERN = r"(?:(?![A-Za-z\u4e00-\u9fff\u3400-\u4dbf])[^\W\d_])+"
+_OTHER_WORD = re.compile(_OTHER_WORD_PATTERN)
+
+
 def _fallback_cut(text: str) -> list[str]:
     """没有 jieba 时的降级切法：英文按词、中文按二元组（bigram）。
 
@@ -107,7 +111,7 @@ def _fallback_cut(text: str) -> list[str]:
     "检索"仍能命中；坏处是词表膨胀约 2 倍、同义不同字序匹配不上。
     """
     out: list[str] = []
-    for run in re.findall(r"[\u4e00-\u9fff]+|[A-Za-z0-9_]+", text):
+    for run in re.findall(r"[\u4e00-\u9fff]+|[A-Za-z0-9_]+|" + _OTHER_WORD_PATTERN, text):
         if _CJK.match(run):
             if len(run) == 1:
                 out.append(run)
@@ -118,15 +122,35 @@ def _fallback_cut(text: str) -> list[str]:
     return out
 
 
-def _cut(text: str, mode: str) -> list[str]:
-    """切成原始词条（还没去停用词、没做复数还原）。"""
-    _ensure_jieba()
-    if _JIEBA is None:
-        return _fallback_cut(text)
+def _jieba_cut(text: str, mode: str) -> list[str]:
     if mode == "precise":
         return list(_JIEBA.lcut(text))
     # search 模式：长词会额外拆出子词条，召回优先
     return list(_JIEBA.lcut_for_search(text))
+
+
+def _cut(text: str, mode: str) -> list[str]:
+    """切成原始词条（还没去停用词、没做复数还原）。
+
+    jieba 会把俄语、希腊语等非中英文文字逐个字符切开；后续 tokenize 会丢弃
+    单字符，导致这些语言的关键词整词消失（BM25 全为 0）。因此遇到这类连续
+    字母时按完整词保留，其余中文/英文片段仍交给 jieba。
+    """
+    _ensure_jieba()
+    if _JIEBA is None:
+        return _fallback_cut(text)
+    if not _OTHER_WORD.search(text):
+        return _jieba_cut(text, mode)
+    out: list[str] = []
+    pos = 0
+    for match in _OTHER_WORD.finditer(text):
+        if match.start() > pos:
+            out.extend(_jieba_cut(text[pos : match.start()], mode))
+        out.append(match.group(0))
+        pos = match.end()
+    if pos < len(text):
+        out.extend(_jieba_cut(text[pos:], mode))
+    return out
 
 
 def _stem_en(token: str) -> str:
