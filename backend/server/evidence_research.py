@@ -1,4 +1,4 @@
-"""阶段 D：工具驱动的证据简报流程。
+"""工具驱动的证据简报流程。
 
 search_sources → fetch_source → extract_evidence → 生成简报 → verify_claim → export_brief
 每一步都走受控工具（Pydantic 校验、预算、trace），与普通 GPT Researcher 流程并存。

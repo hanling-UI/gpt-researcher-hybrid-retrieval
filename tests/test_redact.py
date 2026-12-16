@@ -1,4 +1,4 @@
-"""阶段 F 测试：日志/错误消息脱敏。"""
+"""日志/错误消息脱敏。"""
 from backend.server.redact import redact_env, redact_secrets
 
 

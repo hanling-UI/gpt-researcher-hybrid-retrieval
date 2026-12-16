@@ -1,4 +1,4 @@
-"""评测回放报告页（阶段 E）：分数 → 失败 query → 证据/检索轨迹。"""
+"""评测回放报告页：分数 → 失败 query → 证据/检索轨迹。"""
 from __future__ import annotations
 
 HTML = r"""<!DOCTYPE html>

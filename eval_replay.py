@@ -1,4 +1,4 @@
-"""阶段 E：可回放的检索评测 harness。
+"""可回放的检索评测 harness。
 
 在固定语料快照上对比多个检索配置，记录：
 - query、快照版本、检索配置、模型版本（embedding/rerank）

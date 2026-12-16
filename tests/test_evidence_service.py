@@ -1,4 +1,4 @@
-"""阶段 C 测试：报告级论断-证据校验。"""
+"""报告级论断-证据校验。"""
 from backend.server.evidence_service import evidence_for_report
 
 

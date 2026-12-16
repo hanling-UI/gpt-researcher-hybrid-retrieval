@@ -1,4 +1,4 @@
-"""项目一阶段 A 测试：来源去重、chunk→source 追溯、论断校验。"""
+"""来源去重、chunk→source 追溯、论断校验。"""
 import shutil
 import uuid
 from pathlib import Path

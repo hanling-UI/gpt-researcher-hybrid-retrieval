@@ -1,4 +1,4 @@
-"""阶段 C 测试：真实研究来源/论断证据落库与人工标注。"""
+"""真实研究来源/论断证据落库与人工标注。"""
 import shutil
 import uuid
 from pathlib import Path

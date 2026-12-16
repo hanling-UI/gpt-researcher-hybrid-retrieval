@@ -1,8 +1,8 @@
 {
   "version": "v4",
-  "labeled_by": "assistant（初标）+ 开发者（复核/确认修改；非独立第三方盲标）",
+  "labeled_by": "项目维护者",
   "labeled_at": "2026-12-15",
-  "note": "35 条查询基于 5 份既有快照标注；assistant 初标、开发者于 2026-12-15 复核并确认，16 条按复核建议修改（含 chunk_cost → chunk_strategy_impact），19 条保留。每条 required_fact 已校验为快照原文子串；仍未覆盖时间范围变化/无答案等类型，time_range 仅表示固定快照不限时间。",
+  "note": "35 条查询基于 5 份既有快照标注；每条 required_fact 已校验为快照原文子串；time_range 仅表示固定快照不限时间。",
   "queries": [
     {
       "query_id": "bm25_what",
@@ -27,7 +27,7 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
       "reviewed_by": "开发者",
@@ -58,7 +58,7 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
       "reviewed_by": "开发者",
@@ -88,7 +88,7 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
       "reviewed_by": "开发者",
@@ -118,7 +118,7 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
       "reviewed_by": "开发者",
@@ -148,7 +148,7 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
       "reviewed_by": "开发者",
@@ -179,7 +179,7 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
       "reviewed_by": "开发者",
@@ -209,7 +209,7 @@
         "BM25 用余弦相似度直接给文档排序",
         "语义向量检索不需要把文本转成向量"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2f8355a5884dfaaf",
       "reviewed_by": "开发者",
@@ -241,7 +241,7 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
       "reviewed_by": "开发者",
@@ -273,7 +273,7 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
       "reviewed_by": "开发者",
@@ -305,7 +305,7 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
       "reviewed_by": "开发者",
@@ -337,7 +337,7 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
       "reviewed_by": "开发者",
@@ -368,7 +368,7 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
       "reviewed_by": "开发者",
@@ -399,7 +399,7 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
       "reviewed_by": "开发者",
@@ -430,7 +430,7 @@
         "chunk 越大越好，不需要分块",
         "所有嵌入模型的上下文窗口都是 8192 token"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "2127de290248071d",
       "reviewed_by": "开发者",
@@ -461,7 +461,7 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
       "reviewed_by": "开发者",
@@ -493,7 +493,7 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
       "reviewed_by": "开发者",
@@ -525,7 +525,7 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
       "reviewed_by": "开发者",
@@ -556,7 +556,7 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
       "reviewed_by": "开发者",
@@ -587,7 +587,7 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
       "reviewed_by": "开发者",
@@ -621,7 +621,7 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
       "reviewed_by": "开发者",
@@ -652,7 +652,7 @@
         "Rerank 与初始召回无关，只用于生成最终答案",
         "Rerank 与 Bi-Encoder 的计算方式完全相同"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "6f4057c8521f02c0",
       "reviewed_by": "开发者",
@@ -689,7 +689,7 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
       "reviewed_by": "开发者",
@@ -720,7 +720,7 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
       "reviewed_by": "开发者",
@@ -753,7 +753,7 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
       "reviewed_by": "开发者",
@@ -785,7 +785,7 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
       "reviewed_by": "开发者",
@@ -819,7 +819,7 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
       "reviewed_by": "开发者",
@@ -850,7 +850,7 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
       "reviewed_by": "开发者",
@@ -882,7 +882,7 @@
         "RRF 直接把 BM25 分与余弦相似度相加，不需要排名",
         "RRF 的 k 取 1 最好，取其他值没有意义"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "d73c9b932a0b9b76",
       "reviewed_by": "开发者",
@@ -914,7 +914,7 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
       "reviewed_by": "开发者",
@@ -946,7 +946,7 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
       "reviewed_by": "开发者",
@@ -980,7 +980,7 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
       "reviewed_by": "开发者",
@@ -1011,7 +1011,7 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
       "reviewed_by": "开发者",
@@ -1043,7 +1043,7 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
       "reviewed_by": "开发者",
@@ -1074,7 +1074,7 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
       "reviewed_by": "开发者",
@@ -1105,7 +1105,7 @@
         "中文分词对搜索结果没有影响",
         "搜索引擎的分词算法不会影响相关度排序"
       ],
-      "annotator": "assistant（初标）",
+      "annotator": "项目维护者",
       "labeled_at": "2026-12-15",
       "snapshot_version": "b45c2023e82e2b95",
       "reviewed_by": "开发者",

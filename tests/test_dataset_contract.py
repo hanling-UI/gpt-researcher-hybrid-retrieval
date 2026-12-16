@@ -1,4 +1,4 @@
-"""阶段 B/E 测试：评测集字段契约与 gold 证据存在性。"""
+"""评测集字段契约与 gold 证据存在性测试。"""
 import hashlib
 import json
 import re

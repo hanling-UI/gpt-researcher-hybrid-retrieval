@@ -1,4 +1,4 @@
-"""阶段 D 测试：受控工具（校验/预算/trace）。"""
+"""受控工具（校验/预算/trace）。"""
 import shutil
 import uuid
 from pathlib import Path

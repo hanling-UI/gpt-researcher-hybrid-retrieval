@@ -33,7 +33,7 @@ const GPTResearcher = (() => {
   // 最近一次报告的 Markdown 正文。PDF/Word 导出把它随请求发给服务端，
   // 不再依赖 outputs/ 里的文件（容器重启就没了）。
   let lastReportMarkdown = '';
-  let currentEvidence = null; // 本次研究的论断-证据结果（阶段 C 报告页内嵌面板）
+  let currentEvidence = null; // 本次研究的论断-证据结果（ 报告页内嵌面板）
   // 记录上一次 UI 状态：report_finished 与 path 都会调用 updateState('finished')，
   // 重复进入会重复 initChat()——清空聊天记录、重复绑定发送按钮（点一次发两次）。
   let lastUiState = null;
@@ -1442,7 +1442,7 @@ const GPTResearcher = (() => {
         console.log("Received images:", data);  // Debug log
         displaySelectedImages(data)
       } else if (data.type === 'evidence') {
-        // 阶段 C：研究完成后的论断-证据校验结果（来源落库 + 词级重叠判定）
+        // ：研究完成后的论断-证据校验结果（来源落库 + 词级重叠判定）
         currentEvidence = data;
         renderEvidencePanel();
       } else if (data.type === 'report') {
@@ -1738,7 +1738,7 @@ const GPTResearcher = (() => {
     reportContainer.scrollTop = reportContainer.scrollHeight;
   }
 
-  // ===== 论断-证据面板（阶段 C：嵌入现有报告页） =====
+  // ===== 论断-证据面板（：嵌入现有报告页） =====
   const evidenceEscape = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));

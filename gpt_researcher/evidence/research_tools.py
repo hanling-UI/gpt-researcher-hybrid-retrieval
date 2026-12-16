@@ -1,4 +1,4 @@
-"""阶段 D：服务研究流程的受控工具。
+"""服务研究流程的受控工具。
 
 工具：search_sources(query, time_range, domains) / fetch_source(url) /
       extract_evidence(source_id, question) / verify_claim(claim_id, evidence_ids) /

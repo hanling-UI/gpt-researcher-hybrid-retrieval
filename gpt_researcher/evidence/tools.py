@@ -1,4 +1,4 @@
-"""受控工具层：入参校验、调用预算与 trace（项目一阶段 D）。
+"""受控工具层：入参校验、调用预算与 trace。
 
 模型（或上层编排）只能通过这些函数读取证据；每次调用都被记录：
   name / args / ok / error_type / duration_ms / result_summary

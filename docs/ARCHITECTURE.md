@@ -1,39 +1,34 @@
-# 架构与流程
+# 系统架构
 
-日期：2026-12-15　分支：`feat/engineering-upgrade`
-
-> 图表：
-> - 系统架构：[docs/diagrams/architecture.png](diagrams/architecture.png)
-> - 检索与证据链路：[docs/diagrams/retrieval-pipeline.png](diagrams/retrieval-pipeline.png)
+> 系统架构图：[docs/diagrams/architecture.png](diagrams/architecture.png)
 >
-> 图覆盖：研究/工具模式、SQLite 证据库、报告页内嵌证据面板、`/evidence/{id}`、`/eval-report`、检索配置与固定快照评测。
+> 检索与证据链路图：[docs/diagrams/retrieval-pipeline.png](diagrams/retrieval-pipeline.png)
 
 ## 组件与职责
 
 | 层 | 位置 | 职责 |
 |---|---|---|
-| 前端 | `frontend/` | 中文研究主界面、会话侧栏、报告渲染、内嵌论断证据面板、人工标注按钮、`/eval-report` 链接 |
-| 接入 | `backend/server/app.py`、`websocket_manager.py` | 访问口令 gate、每日限额、owner 隔离、HTTP 与 WS、证据/标注 API、页面路由 |
-| 研究执行 | GPTResearcher 原流程 | 规划问题 → 检索/抓取 → 清洗 → 混合召回/重排 → 报告 |
-| 工具模式 | `backend/server/evidence_research.py` | 报告类型 `evidence_brief`：search_sources → fetch_source → extract_evidence → verify_claim → export_brief |
-| 证据落库 | `backend/server/research_evidence.py` | 普通研究完成后：sources/chunks/claims/research_run/annotations/traces 写入 SQLite；同步报告记录 |
-| 证据库 | `gpt_researcher/evidence/store.py` | `data/research.db`：sources、chunks、claims、research_runs、research_sources、claim_annotations、research_tool_calls |
-| 报告存储 | `backend/server/report_store.py` | `data/reports.json`：报告正文/orderedData/owner；供 `/evidence/{id}` 与可见性判断 |
-| 论断校验 | `gpt_researcher/evidence/claims.py`、`research_tools.py` | 词级重叠 → supported/unsupported/unverifiable；证据片段可追溯 |
-| 页面 | `evidence_page.py`、`harness_page.py` | `/evidence/{id}`；`/eval-report` 从分数跳失败 query 与 trace |
-| 回放评测 | `eval_replay.py`、`eval_replay_stability.py` | 35 条固定快照（v4，用户已复核）× 5 配置 × 3 预算；写 `eval_results/replay*.json` |
-| 安全/隐私 | `backend/server/proxy_env.py`、`redact.py`、`access.py`、`report_store.py` | 代理修复；日志/错误脱敏；口令/限额；owner 隔离（无 owner 历史数据兼容共享） |
+| 前端 | `frontend/` | 中文研究界面、会话侧栏、报告渲染、论断证据面板、人工标注按钮和 `/eval-report` 入口 |
+| 接入 | `backend/server/app.py`、`websocket_manager.py` | 访问口令、每日限额、owner 隔离、HTTP 与 WebSocket、证据与标注 API、页面路由 |
+| 研究执行 | GPTResearcher 流程 | 问题规划、检索与抓取、清洗、混合召回与重排、报告生成 |
+| 工具模式 | `backend/server/evidence_research.py` | `evidence_brief` 报告类型，通过受控工具完成检索、抓取、证据提取、校验和导出 |
+| 证据落库 | `backend/server/research_evidence.py` | 研究完成后写入来源、文本块、论断、运行记录、标注和工具调用 |
+| 证据库 | `gpt_researcher/evidence/store.py` | SQLite 数据库 `data/research.db` |
+| 报告存储 | `backend/server/report_store.py` | `data/reports.json`，保存报告正文、有序数据和 owner |
+| 论断校验 | `gpt_researcher/evidence/claims.py`、`research_tools.py` | 词级重叠判定，状态为 `supported`、`unsupported` 或 `unverifiable` |
+| 页面 | `evidence_page.py`、`harness_page.py` | `/evidence/{id}` 与 `/eval-report` |
+| 评测回放 | `eval_replay.py`、`eval_replay_stability.py` | 固定快照、多检索配置对比、逐查询结果与阶段 trace |
+| 安全与隐私 | `backend/server/proxy_env.py`、`redact.py`、`access.py`、`report_store.py` | 代理修复、日志脱敏、访问口令、每日限额和 owner 隔离 |
 
 ## 数据流
 
-1. **普通研究**：WebSocket `start` → GPTResearcher 生成报告与 sources → `persist_research_evidence` 落库、校验论断 → 发送 `evidence` 事件 → 前端报告页内嵌面板。
-2. **工具模式**：report_type=`evidence_brief` → `run_evidence_brief` 用 5 个受控工具检索/抓取/抽证据/校验/导出，所有调用写 trace → 发送 `report` + `evidence` 事件。
-3. **人工复核**：报告页或 `/evidence/{id}` 标注支持/矛盾/无关 → `claim_annotations` 追加审计 → 可导出。
-4. **评测回放**：读取 5 份固定快照 → 5 种检索配置 → 3 个字符预算 → 指标与 trace 写入 `replay.json` → `/eval-report` 展示。
+1. 普通研究：WebSocket 请求进入研究流程，生成报告和 sources，随后写入证据库并校验论断；前端报告页展示证据面板。
+2. 工具模式：`evidence_brief` 报告类型按顺序调用 `search_sources`、`fetch_source`、`extract_evidence`、`verify_claim` 和 `export_brief`，所有调用写入 trace。
+3. 人工复核：报告页或 `/evidence/{id}` 支持标注支持、矛盾或无关；标注以追加记录保存，不覆盖历史。
+4. 评测回放：读取固定快照，运行多种检索配置，生成指标和检索 trace，结果写入 `eval_results/` 并在 `/eval-report` 展示。
 
-## 已知边界
+## 边界
 
-- 归属基于浏览器会话 cookie；无 owner 历史/演示数据兼容共享；
-- 论断校验为字面重叠，不是语义蕴含或模型评审；
-- 检索效果当前未证明 hybrid 优于 keyword（见 `docs/EVAL.md`）；
-- 详细限制见 `docs/LIMITS.md`，失败案例见 `docs/FAILURES.md`。
+- 报告、会话、导出和标注的归属基于浏览器会话 cookie；没有 owner 的历史数据按共享数据处理。
+- 论断校验基于词级重叠，不做语义蕴含或模型评审。
+- 检索效果以固定快照上的证据级指标为准；完整结果和复现方式见 README 的评测部分和 `eval_results/`。

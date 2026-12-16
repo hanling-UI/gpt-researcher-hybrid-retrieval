@@ -186,7 +186,7 @@ async def handle_start_command(websocket, data: str, manager):
         owner = websocket.cookies.get(access.OWNER_COOKIE) or "local"
 
     if report_type == "evidence_brief":
-        # 阶段 D：工具驱动的证据简报流程（search/fetch/extract/verify/export）
+        # 工具驱动的证据简报流程（search/fetch/extract/verify/export）
         try:
             from .evidence_research import run_evidence_brief
         except ImportError:  # 兼容 server.* 导入路径

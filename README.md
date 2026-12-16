@@ -68,7 +68,7 @@ python main.py
 | hybrid | 0.7429 | 0.6095 | 0.6512 |
 | hybrid+rerank | 0.7857 | 0.7571 | 0.7752 |
 
-在本次评测中，`hybrid+rerank` 的 MRR 和 nDCG 高于 `keyword`，Recall@3 仍低于 `keyword` 和 `embeddings`。指标定义、数据构建、原始结果与限制见 [docs/EVAL.md](docs/EVAL.md)。
+在本次评测中，`hybrid+rerank` 的 MRR 和 nDCG 高于 `keyword`，Recall@3 仍低于 `keyword` 和 `embeddings`。评测脚本位于 `eval_replay.py` 与 `eval_replay_stability.py`，固定快照结果写入 `eval_results/`。
 
 运行评测：
 
@@ -93,17 +93,16 @@ gpt_researcher/       研究流程与检索、证据、评测模块
 frontend/             静态研究界面与报告证据面板
 evals/datasets/       标注查询与快照元数据
 eval_results/         回放和评测原始结果
-docs/                 架构、评测、演示、限制与失败案例
+docs/                 架构文档、上游文档与静态资源
 tests/                回归测试
 ```
 
 ## 已知限制
 
-- 评测集基于 35 条查询和 5 份固定快照，规模有限，不代表通用检索基准。标签经项目维护者复核，不是独立第三方标注。
+- 评测集基于 35 条查询和 5 份固定快照，规模有限，不代表通用检索基准。
 - 论断校验采用词级重叠，不做语义蕴含或矛盾判断，也不调用模型评审。
 - 研究和工具模式依赖外部搜索与模型 API，结果受服务可用性、配额和检索结果影响。
 - 报告和会话的可见性基于浏览器会话 cookie，不是账号体系。
-- 上游测试集中的既有失败在本次开发前就已存在，详见 [docs/LIMITS.md](docs/LIMITS.md)。
 
 ## 上游与许可证
 
@@ -112,9 +111,3 @@ tests/                回归测试
 ## 文档
 
 - [架构与数据流](docs/ARCHITECTURE.md)
-- [评测方法与结果](docs/EVAL.md)
-- [演示与复现](docs/DEMO.md)
-- [项目说明](docs/PROJECT.md)
-- [失败案例与处理](docs/FAILURES.md)
-- [已知限制](docs/LIMITS.md)
-- [上游差异与贡献边界](docs/UPSTREAM_DIFF.md)

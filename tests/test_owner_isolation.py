@@ -1,4 +1,4 @@
-"""项目一阶段 F 测试：报告/会话归属隔离（带 owner 的互相隔离，历史/演示数据共享可见）。"""
+"""报告/会话归属隔离（带 owner 的互相隔离，历史/演示数据共享可见）。"""
 import shutil
 import uuid
 from pathlib import Path

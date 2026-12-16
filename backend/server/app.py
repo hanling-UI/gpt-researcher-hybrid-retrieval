@@ -656,7 +656,7 @@ async def get_annotations(request: Request, research_id: str):
 
 @app.get("/eval-report", response_class=HTMLResponse)
 async def eval_report_page():
-    """检索评测回放报告页（阶段 E）：分数 → 失败 query → 证据/检索轨迹。"""
+    """检索评测回放报告页：分数 → 失败 query → 证据/检索轨迹。"""
     from pathlib import Path
 
     path = Path("eval_results/replay.json")

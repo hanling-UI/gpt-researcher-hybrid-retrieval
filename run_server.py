@@ -1,4 +1,4 @@
-"""在 PyCharm 里直接 Run 这个文件即可启动项目一的服务（8010）。
+"""在 PyCharm 里直接 Run 这个文件即可启动本项目的服务（8010）。
 
 会先写入一条带来源的演示报告（data/reports.json），再通过项目根 main.py 启动服务：
 main.py 已配置 logs/app.log 文件日志并 load_dotenv()，所以卡住时直接看 logs/app.log。

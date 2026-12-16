@@ -1,4 +1,4 @@
-"""阶段 D 测试：服务研究流程的受控工具（校验/预算/trace）。"""
+"""服务研究流程的受控工具（校验/预算/trace）。"""
 import asyncio
 import shutil
 import uuid
