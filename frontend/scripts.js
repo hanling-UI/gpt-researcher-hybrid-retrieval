@@ -39,6 +39,9 @@ const GPTResearcher = (() => {
   let lastUiState = null;
   // 本次运行收到的所有消息，用来在浏览器端生成 JSON 日志（不依赖服务端文件）
   let sessionLog = [];
+  // 最近一次报告的导出链接（md/json/pdf/docx）。saveCurrentSession、loadSession
+  // 和新会话重置都会读写它，因此必须位于研究报告与会话共用的外层作用域。
+  let downloadLinkData = null;
 
   // 通过 POST 把正文交给服务端即时转换（无状态导出）
   // 统一的 blob 下载
@@ -1341,6 +1344,7 @@ const GPTResearcher = (() => {
     historySaved = false;
     sessionLog = [];
     currentEvidence = null;
+    downloadLinkData = null;
     renderEvidencePanel();
 
     // 关键：清掉上一次的请求数据。
@@ -1402,7 +1406,6 @@ const GPTResearcher = (() => {
     const thisSocket = new WebSocket(ws_uri)
     socket = thisSocket
     let reportContent = ''; // Store the report content for history
-    let downloadLinkData = null; // Store download links
 
     socket.onmessage = (event) => {
       // Reset reconnect attempts on successful message
@@ -2035,8 +2038,8 @@ const GPTResearcher = (() => {
       reportActions.querySelectorAll('a').forEach((link) => {
         link.classList.remove('disabled')
         link.removeAttribute('onclick')
-        reportActions.style.display = 'block'
       })
+      reportActions.style.display = 'block'
     } else {
       reportActions.querySelectorAll('a').forEach((link) => {
         link.classList.add('disabled')
