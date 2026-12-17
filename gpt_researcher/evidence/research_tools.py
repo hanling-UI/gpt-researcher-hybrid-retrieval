@@ -153,7 +153,9 @@ async def _extract_evidence(conn, cfg, args: ExtractEvidenceIn, ctx: dict) -> di
     rows = conn.execute(
         "SELECT c.chunk_id, c.source_id, c.text, s.url, s.title "
         "FROM chunks c JOIN sources s ON s.source_id = c.source_id "
-        "WHERE c.source_id = ? ORDER BY c.chunk_id", (args.source_id,),
+        "JOIN research_sources rs ON rs.source_id=c.source_id "
+        "WHERE c.source_id = ? AND rs.research_id = ? ORDER BY c.chunk_id",
+        (args.source_id, ctx.get("research_id")),
     ).fetchall()
     if not rows:
         raise ToolError("not_found", "该来源没有可用文本（可能抓取失败）")
@@ -177,26 +179,29 @@ async def _extract_evidence(conn, cfg, args: ExtractEvidenceIn, ctx: dict) -> di
 async def _verify_claim_tool(conn, cfg, args: VerifyClaimIn, ctx: dict) -> dict:
     row = conn.execute("SELECT claim_id, run_id, text FROM claims WHERE claim_id=?",
                        (args.claim_id,)).fetchone()
-    if row is None:
+    if row is None or row["run_id"] != ctx.get("research_id"):
         raise ToolError("not_found", "论断不存在")
     ev_rows = []
     for cid in args.evidence_ids[:30]:
         r = conn.execute(
             "SELECT c.chunk_id, c.text, s.url, s.title FROM chunks c "
-            "JOIN sources s ON s.source_id=c.source_id WHERE c.chunk_id=?", (cid,)
+            "JOIN sources s ON s.source_id=c.source_id "
+            "JOIN research_sources rs ON rs.source_id=c.source_id "
+            "WHERE c.chunk_id=? AND rs.research_id=?", (cid, row["run_id"])
         ).fetchone()
-        if r:
-            ev_rows.append(r)
+        if not r:
+            raise ToolError("not_found", "当前研究中找不到此证据")
+        ev_rows.append(r)
     result = _verify_claim(row["text"], [{"chunk_id": r["chunk_id"], "text": r["text"]} for r in ev_rows])
     meta = {r["chunk_id"]: dict(r) for r in ev_rows}
     evidence = [{
         "chunk_id": cid, "url": meta.get(cid, {}).get("url", ""),
         "title": meta.get(cid, {}).get("title", ""),
-        "snippet": (meta.get(cid, {}).get("text") or "")[:400],
+        "snippet": (result["snippets"].get(cid) or meta.get(cid, {}).get("text") or "")[:400],
     } for cid in (result.get("evidence_ids") or [])[:5]]
     update_claim_result(conn, args.claim_id, result["status"],
-                        result.get("best_overlap", 0), evidence)
-    return {"claim_id": args.claim_id, "status": result["status"],
+                        result.get("best_overlap", 0), evidence, result["review_reason"])
+    return {"claim_id": args.claim_id, "status": result["status"], "review_reason": result["review_reason"],
             "best_overlap": result.get("best_overlap", 0), "evidence": evidence}
 
 

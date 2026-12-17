@@ -93,7 +93,7 @@ def _verify(conn, claim: str) -> dict:
         except ToolError:
             meta[cid] = {}
     return {"claim": claim, "status": result["status"],
-            "best_overlap": result["best_overlap"], "evidence": meta}
+            "review_reason": result["review_reason"], "best_overlap": result["best_overlap"], "evidence": meta}
 
 
 _TOOLS: dict[str, tuple[type[BaseModel], Any]] = {

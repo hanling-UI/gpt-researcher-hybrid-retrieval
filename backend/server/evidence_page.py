@@ -5,7 +5,7 @@ import json
 
 
 def render_evidence_page(research_id: str) -> str:
-    rid_json = json.dumps(research_id, ensure_ascii=False)
+    rid_json = json.dumps(research_id, ensure_ascii=False).replace("<", r"\u003c")
     return TEMPLATE.replace("__RID_JSON__", rid_json)
 
 
@@ -20,6 +20,7 @@ TEMPLATE = """<!DOCTYPE html>
   body { font-family: -apple-system, "Microsoft YaHei", sans-serif; max-width: 980px; margin: 24px auto; padding: 0 16px; color: #1f2937; }
   h2 { margin-bottom: 6px; }
   .claim { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin: 10px 0; }
+  .needs_review { background: #fff3cf; }
   .supported { background: #ecfdf5; }
   .unsupported { background: #fef2f2; }
   .unverifiable { background: #f3f4f6; }
@@ -39,8 +40,8 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 <h2>论断证据检查</h2>
 <p class="small">
-  说明：按句切分报告，用本次研究抓取的来源文本做<b>词级重叠</b>判断；这不是语义蕴含判定，也不是模型评审。
-  <b>supported</b>=至少一条来源文本有词级重叠；<b>unsupported</b>=未找到重叠来源；<b>unverifiable</b>=没有可校验来源。
+  系统逐句匹配本次研究来源，提示数字、日期和否定表述的差异。语义仍需人工核对。
+  <b>needs_review</b>=请核对高风险差异或弱匹配；<b>supported</b>=来源文本匹配；<b>unsupported</b>=未找到重叠来源；<b>unverifiable</b>=没有可校验来源。
   人工标注会以追加记录方式保存（不覆盖历史）。
 </p>
 <div id="content">加载中…</div>
@@ -49,7 +50,7 @@ const rid = __RID_JSON__;
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-const STATUS_LABEL = { supported: '文本支持（词级重叠）', unsupported: '未找到支持来源', unverifiable: '无可校验来源' };
+const STATUS_LABEL = { needs_review: '需复核', supported: '文本匹配', unsupported: '未找到支持来源', unverifiable: '无可校验来源' };
 const LABEL_LABEL = { support: '人工:支持', contradict: '人工:矛盾', irrelevant: '人工:无关' };
 
 function latestAnnotations(annotations) {
@@ -85,16 +86,20 @@ function render(d) {
     const a = anns[c.claim_id];
     const manual = a ? '<span class="manual">' + (LABEL_LABEL[a.label] || esc(a.label)) + '</span>' : '';
     const buttons = ['support','contradict','irrelevant'].map(l =>
-      '<button onclick="annotate(' + JSON.stringify(c.claim_id) + ',\\'' + l + '\\')">' +
+      '<button data-claim="' + esc(c.claim_id) + '" data-label="' + l + '">' +
       ({support:'标为支持', contradict:'标为矛盾', irrelevant:'标为无关'}[l]) + '</button>').join('');
     return '<div class="claim ' + esc(c.status) + '"><span class="tag">' + esc(STATUS_LABEL[c.status] || c.status) + '</span>' +
       esc(c.claim) + manual +
+      (c.review_reason ? '<div class="small">' + esc(c.review_reason) + '</div>' : '') +
       '<div class="small" style="margin-top:6px">证据片段（点开查看原文）</div>' + ev +
       '<div style="margin-top:8px">' + buttons + '</div>' +
       (c.best_overlap ? '<div class="small">最佳词级重叠数：' + esc(c.best_overlap) + '</div>' : '') +
       '</div>';
   }).join('');
   el.innerHTML = sourcesHtml + claimsHtml;
+  el.querySelectorAll('button[data-claim]').forEach(button => {
+    button.addEventListener('click', () => annotate(button.dataset.claim, button.dataset.label));
+  });
 }
 
 async function load() {

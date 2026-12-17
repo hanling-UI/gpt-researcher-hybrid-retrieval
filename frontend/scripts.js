@@ -1747,7 +1747,8 @@ const GPTResearcher = (() => {
   }[c]));
 
   const evidenceStatusLabel = {
-    supported: '文本支持（词级重叠）',
+    needs_review: '需复核',
+    supported: '文本匹配',
     unsupported: '未找到支持来源',
     unverifiable: '无可校验来源',
   };
@@ -1787,7 +1788,7 @@ const GPTResearcher = (() => {
     const researchId = ev.research_id || '';
     let html = '<h3>论断证据校验' +
       '<span class="evidence-count">' + ev.claims.length + ' 条论断 / ' + (ev.source_count || 0) + ' 个来源</span>' +
-      '<span class="evidence-note">词级重叠判定（非语义蕴含/非模型评审）；人工标注保存在服务端</span>' +
+      '<span class="evidence-note">逐句匹配来源，提示数字、日期和否定差异。人工标注保存在服务端。</span>' +
       (researchId ? '<a class="evidence-open" href="/evidence/' + encodeURIComponent(researchId) +
         '" target="_blank" rel="noopener">在新页面打开完整证据</a>' : '') +
       '</h3>';
@@ -1808,6 +1809,7 @@ const GPTResearcher = (() => {
         return '<div class="evidence-claim status-' + evidenceEscape(c.status) + '">' +
           '<span class="evidence-tag">' + evidenceEscape(evidenceStatusLabel[c.status] || c.status) + '</span>' +
           evidenceEscape(c.claim) + manual +
+          (c.review_reason ? '<div class="evidence-note">' + evidenceEscape(c.review_reason) + '</div>' : '') +
           '<details><summary>证据片段 / 来源</summary>' + evItems + '</details>' +
           '<div class="evidence-actions">' + buttons + '</div>' +
           '</div>';

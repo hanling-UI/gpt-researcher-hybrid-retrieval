@@ -1,5 +1,7 @@
 # GPT-Researcher Evaluations
 
+本仓库新增的[论断与来源回放](CLAIM_REPLAY.md)可用 `python -m evals.claim_replay` 离线运行。[检索评测](../README.md#检索评测)使用独立的固定快照指标。下文介绍上游评测工具。
+
 This directory contains evaluation tools and frameworks for assessing the performance of GPT-Researcher across different research tasks.
 
 ## Evaluation Overview

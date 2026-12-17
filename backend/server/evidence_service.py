@@ -33,6 +33,7 @@ def evidence_for_report(report: dict) -> dict:
         results.append({
             "claim": claim,
             "status": r["status"],
+            "review_reason": r["review_reason"],
             "best_overlap": r["best_overlap"],
             "evidence": [{"chunk_id": cid, "url": meta.get(cid, {}).get("url", ""),
                           "title": meta.get(cid, {}).get("title", "")}

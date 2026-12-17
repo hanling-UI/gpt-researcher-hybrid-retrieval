@@ -2376,6 +2376,7 @@ footer a:hover {
 .evidence-note { font-size: 12px; opacity: .75; }
 .evidence-open { font-size: 12px; color: #67e8f9; }
 .evidence-claim { border: 1px solid rgba(148,163,184,.25); border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
+.evidence-claim.status-needs_review { background: rgba(217,119,6,.18); }
 .evidence-claim.status-supported { background: rgba(22,101,52,.18); }
 .evidence-claim.status-unsupported { background: rgba(153,27,27,.18); }
 .evidence-claim.status-unverifiable { background: rgba(107,114,128,.15); }

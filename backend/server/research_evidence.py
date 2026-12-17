@@ -45,11 +45,12 @@ def _claim_payload(claim: str, result: dict, meta: dict) -> dict:
             "chunk_id": cid,
             "url": row.get("url", ""),
             "title": row.get("title", ""),
-            "snippet": (row.get("text") or "")[:MAX_SNIPPET],
+            "snippet": (result.get("snippets", {}).get(cid) or row.get("text") or "")[:MAX_SNIPPET],
         })
     return {
         "claim": claim,
         "status": result.get("status"),
+        "review_reason": result.get("review_reason", ""),
         "best_overlap": result.get("best_overlap", 0),
         "evidence": evidence,
     }
@@ -87,7 +88,7 @@ def persist_research_evidence(research_id: str, question: str, report: str,
             } for r in src_rows[:30]],
             "claims": saved_claims,
             "annotations": get_claim_annotations(conn, research_id),
-            "verification": "词级重叠（非语义蕴含/非模型评审）",
+            "verification": "逐句文本匹配与差异提示，需人工核对语义",
         }
     finally:
         conn.close()
@@ -115,7 +116,7 @@ def stored_research_evidence(research_id: str) -> dict | None:
             } for r in src_rows[:30]],
             "claims": claims,
             "annotations": get_claim_annotations(conn, research_id),
-            "verification": "词级重叠（非语义蕴含/非模型评审）",
+            "verification": "逐句文本匹配与差异提示，需人工核对语义",
         }
     finally:
         conn.close()

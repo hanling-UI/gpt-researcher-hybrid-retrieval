@@ -228,6 +228,7 @@ def save_research_claims(conn, run_id: str, results: list[dict]) -> int:
         cid = "cl_" + hashlib.sha1((run_id + "|" + claim).encode("utf-8")).hexdigest()[:16]
         payload = {
             "best_overlap": r.get("best_overlap", 0),
+            "review_reason": r.get("review_reason", ""),
             "evidence": r.get("evidence") or [],
         }
         conn.execute(
@@ -254,6 +255,7 @@ def get_research_claims(conn, run_id: str) -> list[dict]:
         out.append({
             "claim_id": row["claim_id"], "claim": row["text"], "status": row["status"],
             "best_overlap": payload.get("best_overlap", 0),
+            "review_reason": payload.get("review_reason", ""),
             "evidence": payload.get("evidence") or [],
             "created_at": row["created_at"],
         })
@@ -320,8 +322,8 @@ def list_claim_annotations(conn, research_id: str | None = None) -> list[dict]:
 
 
 def update_claim_result(conn, claim_id: str, status: str, best_overlap: int = 0,
-                        evidence: list | None = None) -> None:
-    payload = {"best_overlap": best_overlap, "evidence": evidence or []}
+                        evidence: list | None = None, review_reason: str = "") -> None:
+    payload = {"best_overlap": best_overlap, "review_reason": review_reason, "evidence": evidence or []}
     conn.execute(
         "UPDATE claims SET status=?, evidence_json=? WHERE claim_id=?",
         (status, json.dumps(payload, ensure_ascii=False), claim_id),

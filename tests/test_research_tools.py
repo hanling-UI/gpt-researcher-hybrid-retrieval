@@ -8,7 +8,7 @@ import pytest
 
 from gpt_researcher.evidence import research_tools as rt
 from gpt_researcher.evidence.store import (
-    connect, get_research_claims, ingest_pages, save_research_claims,
+    connect, get_research_claims, ingest_pages, save_research_claims, link_research_sources,
 )
 from gpt_researcher.evidence.tools import ToolBudget, ToolError
 
@@ -68,6 +68,7 @@ def test_extract_and_verify_claim_tools(conn):
     budget = ToolBudget(max_calls=10)
     traces = []
     ctx = {"research_id": "r2"}
+    link_research_sources(conn, "r2", [src])
     ev = asyncio.run(rt.execute_research_tool(
         conn, None, "extract_evidence", {"source_id": src, "question": "RRF 公式"}, budget, traces, ctx))
     assert ev["evidence"] and "RRF" in ev["evidence"][0]["text"]

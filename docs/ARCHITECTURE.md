@@ -15,7 +15,7 @@
 | 证据落库 | `backend/server/research_evidence.py` | 研究完成后写入来源、文本块、论断、运行记录、标注和工具调用 |
 | 证据库 | `gpt_researcher/evidence/store.py` | SQLite 数据库 `data/research.db` |
 | 报告存储 | `backend/server/report_store.py` | `data/reports.json`，保存报告正文、有序数据和 owner |
-| 论断校验 | `gpt_researcher/evidence/claims.py`、`research_tools.py` | 词级重叠判定，状态为 `supported`、`unsupported` 或 `unverifiable` |
+| 论断校验 | `gpt_researcher/evidence/claims.py`、`research_tools.py` | 按句匹配并记录复核原因，状态为 `needs_review`、`supported`、`unsupported` 或 `unverifiable` |
 | 页面 | `evidence_page.py`、`harness_page.py` | `/evidence/{id}` 与 `/eval-report` |
 | 评测回放 | `eval_replay.py`、`eval_replay_stability.py` | 固定快照、多检索配置对比、逐查询结果与阶段 trace |
 | 安全与隐私 | `backend/server/proxy_env.py`、`redact.py`、`access.py`、`report_store.py` | 代理修复、日志脱敏、访问口令、每日限额和 owner 隔离 |
@@ -30,5 +30,5 @@
 ## 边界
 
 - 报告、会话、导出和标注的归属基于浏览器会话 cookie；没有 owner 的历史数据按共享数据处理。
-- 论断校验基于词级重叠，不做语义蕴含或模型评审。
+- 校验按句比较词项，数字、日期、否定表述差异及弱匹配进入复核。规则无法判断复杂语义。详见[论断回放](../evals/CLAIM_REPLAY.md)。
 - 检索效果以固定快照上的证据级指标为准；完整结果和复现方式见 README 的评测部分和 `eval_results/`。

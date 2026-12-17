@@ -162,7 +162,7 @@ async def run_evidence_brief(task: str, websocket, headers: dict, research_id: s
             "claims": saved_claims,
             "annotations": [],
             "trace": get_tool_traces(conn, research_id),
-            "verification": "词级重叠（非语义蕴含/非模型评审）",
+            "verification": "逐句文本匹配与差异提示，需人工核对语义",
             "mode": "evidence_brief",
         }
         return report, payload
