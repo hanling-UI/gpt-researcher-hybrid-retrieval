@@ -3,6 +3,7 @@ import json
 import os
 import re
 import time
+import uuid
 import shutil
 import traceback
 from typing import Awaitable, Dict, List, Any
@@ -49,7 +50,7 @@ class CustomLogsHandler:
     def __init__(self, websocket, task: str):
         self.logs = []
         self.websocket = websocket
-        sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{task}")
+        sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{task}_{uuid.uuid4().hex}")
         self.log_file = os.path.join("outputs", f"{sanitized_filename}.json")
         self.timestamp = datetime.now().isoformat()
         # Initialize log file with metadata
@@ -180,7 +181,7 @@ async def handle_start_command(websocket, data: str, manager):
         "report": ""
     })
 
-    sanitized_filename = sanitize_filename(f"task_{int(time.time())}_{task}")
+    sanitized_filename = Path(logs_handler.log_file).stem
     owner = "local"
     if access.gate_enabled():
         owner = websocket.cookies.get(access.OWNER_COOKIE) or "local"
@@ -225,30 +226,22 @@ async def handle_start_command(websocket, data: str, manager):
             report, gptr = report
         report = str(report)
 
-        # 真实来源落库 + 论断证据校验：页面内嵌证据面板与 /evidence/{id} 都依赖它
-        sources = []
-        if gptr is not None:
-            try:
-                sources = list(getattr(gptr, "research_sources", []) or [])
-            except Exception:  # noqa: BLE001
-                sources = []
+        # Use the same ID for the report, the evidence event and the export links.
+        from .research_evidence import persist_research_evidence, save_report_record
+        from .stores import report_store
+
+        sources = list(getattr(gptr, "research_sources", []) or [])
         try:
-            try:
-                from .research_evidence import persist_research_evidence, save_report_record
-                from .stores import report_store
-            except ImportError:  # 兼容 server.* 导入路径
-                from server.research_evidence import persist_research_evidence, save_report_record
-                from server.stores import report_store
-            try:
-                evidence_payload = persist_research_evidence(
-                    sanitized_filename, task, report, sources, owner=owner)
-                await save_report_record(report_store, sanitized_filename, owner, task, report, sources)
-                evidence_payload["type"] = "evidence"
-                await websocket.send_json(evidence_payload)
-            except Exception as exc:  # noqa: BLE001
-                logger.warning("证据落库/发送失败（研究结果仍可查看）：%s", exc)
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("证据事件准备失败：%s", exc)
+            await save_report_record(report_store, sanitized_filename, owner, task, report, sources)
+            evidence_payload = persist_research_evidence(
+                sanitized_filename, task, report, sources, owner=owner)
+        except Exception:
+            logger.exception("证据保存失败，保留报告正文")
+            evidence_payload = {
+                "claims": [], "can_annotate": False,
+                "notice": "本次证据未能保存，无法标注。报告正文仍可阅读。",
+            }
+        await websocket.send_json({"type": "evidence", **evidence_payload})
 
     # 报告正文已经流式发完了，立刻通知前端"研究阶段结束"，**不要等文件生成**。
     # 免费实例只有 0.1 CPU，WeasyPrint 渲染一份中文长报告要几分钟；
@@ -256,7 +249,7 @@ async def handle_start_command(websocket, data: str, manager):
     # 前端收到这条会调用 updateState('finished')，聊天和下载条立刻可用，
     # 具体文件链接等后面那条 path 消息到了再填。
     try:
-        await websocket.send_json({"type": "report_finished"})
+        await websocket.send_json({"type": "report_finished", "markdown": report})
     except Exception as exc:  # 连接已断也不能影响后续文件生成
         logger.warning("发送 report_finished 失败：%s", exc)
 

@@ -67,9 +67,13 @@ def test_declared_content_is_used_without_scraping():
     R = _make("FullTextRetriever",
               [{"url": "https://example.com/b", "raw_content": "real article text"}],
               requires_scraping=False)
-    urls, prefetched = _run(_conductor([R]))
+    conductor = _conductor([R])
+    saved = []
+    conductor.researcher.add_research_sources = saved.extend
+    urls, prefetched = _run(conductor)
     assert urls == []
     assert prefetched == [{"url": "https://example.com/b", "raw_content": "real article text"}]
+    assert saved[0]["raw_content"] == prefetched[0]["raw_content"]
 
 
 def test_declared_content_falls_back_to_scraping_when_empty():

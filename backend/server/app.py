@@ -40,6 +40,7 @@ from gpt_researcher.utils.enum import Tone
 from chat.chat import ChatAgentWithMemory
 
 from server.stores import report_store
+from server.evidence_routes import evidence_router
 from server.redact import RedactFilter, redact_secrets
 
 # MongoDB services removed - no database persistence needed
@@ -517,7 +518,9 @@ async def save_sessions(payload: dict, request: Request):
             "report": str(item.get("report") or ""),
             "messages": item.get("messages") if isinstance(item.get("messages"), list) else [],
             "links": item.get("links") if isinstance(item.get("links"), dict) else {},
-            "evidence": item.get("evidence") if isinstance(item.get("evidence"), dict) else None,
+            "researchId": str(item.get("researchId") or (
+                item["evidence"].get("research_id") if isinstance(item.get("evidence"), dict) else ""
+            ) or "")[:200],
             "createdAt": item.get("createdAt") or "",
             "updatedAt": item.get("updatedAt") or "",
             "_owner": _owner(request),
@@ -575,7 +578,8 @@ async def export_report(stem: str, format: str = "pdf"):
 async def get_all_reports(request: Request, report_ids: str = None):
     report_ids_list = report_ids.split(",") if report_ids else None
     reports = await report_store.list_reports(report_ids_list, owner=_owner(request))
-    return {"reports": [{k: v for k, v in r.items() if k != "_owner"} for r in reports]}
+    return {"reports": [{k: v for k, v in r.items() if k != "_owner"}
+                        for r in reports if r.get("id") != "demo_evidence"]}
 
 
 @app.get("/api/reports/{research_id}")
@@ -586,72 +590,7 @@ async def get_report_by_id(request: Request, research_id: str):
     return {"report": {k: v for k, v in report.items() if k != "_owner"}}
 
 
-@app.get("/api/reports/{research_id}/evidence")
-async def report_evidence(request: Request, research_id: str):
-    """论断证据：优先读研究流程落库的结果（chunk 级来源），否则按 orderedData 现算。"""
-    report = await report_store.get_report(research_id, owner=_owner(request))
-    if report is None:
-        raise HTTPException(status_code=404, detail="Report not found")
-    try:
-        from server.research_evidence import stored_research_evidence
-
-        stored = stored_research_evidence(research_id)
-        if stored is not None and stored.get("claims"):
-            return {
-                "research_id": research_id,
-                "claim_count": stored.get("claim_count", len(stored.get("claims") or [])),
-                "source_count": stored.get("source_count", 0),
-                "sources": stored.get("sources") or [],
-                "claims": stored.get("claims") or [],
-                "annotations": stored.get("annotations") or [],
-                "verification": stored.get("verification") or "",
-            }
-    except Exception:  # noqa: BLE001  证据库不可用时退回报告来源计算
-        pass
-    from server.evidence_service import evidence_for_report
-
-    result = evidence_for_report(report)
-    return {"research_id": research_id, **result,
-            "sources": [], "annotations": []}
-
-
-@app.post("/api/research/{research_id}/claims/{claim_id}/label")
-async def label_claim(request: Request, research_id: str, claim_id: str):
-    """人工标注论断（support/contradict/irrelevant），追加审计记录。"""
-    report = await report_store.get_report(research_id, owner=_owner(request))
-    if report is None:
-        raise HTTPException(status_code=404, detail="Report not found")
-    try:
-        body = await request.json()
-    except Exception:  # noqa: BLE001
-        body = {}
-    label = str((body or {}).get("label") or "").strip()
-    label_map = {"support": "support", "contradict": "contradict", "irrelevant": "irrelevant",
-                 "支持": "support", "矛盾": "contradict", "无关": "irrelevant"}
-    label = label_map.get(label, label)
-    if label not in ("support", "contradict", "irrelevant"):
-        raise HTTPException(status_code=400, detail="label 必须是 support/contradict/irrelevant")
-    from server.research_evidence import annotate_claim, stored_research_evidence
-
-    stored = stored_research_evidence(research_id)
-    if not stored or not any(c.get("claim_id") == claim_id for c in stored.get("claims") or []):
-        raise HTTPException(status_code=404, detail="论断不存在")
-    try:
-        row = annotate_claim(research_id, claim_id, label,
-                             str((body or {}).get("note") or "")[:500], _owner(request))
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return {"ok": True, "annotation": row}
-
-
-@app.get("/api/research/{research_id}/annotations")
-async def get_annotations(request: Request, research_id: str):
-    report = await report_store.get_report(research_id, owner=_owner(request))
-    if report is None:
-        raise HTTPException(status_code=404, detail="Report not found")
-    from server.research_evidence import list_annotations
-
-    return {"research_id": research_id, "annotations": list_annotations(research_id)}
+app.include_router(evidence_router(report_store, _owner))
 
 
 @app.get("/eval-report", response_class=HTMLResponse)
@@ -662,7 +601,7 @@ async def eval_report_page():
     path = Path("eval_results/replay.json")
     if not path.exists():
         return HTMLResponse(
-            "<html><body style='font-family:sans-serif'><h3>暂无评测回放数据</h3>"
+            "<html><body style='font-family:sans-serif'><h3>暂无检索性能评测数据</h3>"
             "<p>请先运行 <code>python eval_replay.py</code>。</p></body></html>")
     import json
 
@@ -679,17 +618,6 @@ async def eval_stability():
     if not path.exists():
         raise HTTPException(status_code=404, detail="还没有稳定性对比数据")
     return JSONResponse(json.loads(path.read_text(encoding="utf-8")))
-
-
-@app.get("/evidence/{research_id}", response_class=HTMLResponse)
-async def evidence_page(request: Request, research_id: str):
-    """论断-证据校验页面（来源状态、证据片段与人工标注）。"""
-    rec = await report_store.get_report(research_id, owner=_owner(request))
-    if rec is None:
-        raise HTTPException(status_code=404, detail="Report not found")
-    from server.evidence_page import render_evidence_page
-
-    return HTMLResponse(render_evidence_page(research_id))
 
 
 @app.post("/api/reports")
@@ -716,6 +644,8 @@ async def create_or_update_report(request: Request):
 
         await report_store.upsert_report(research_id, report, owner=_owner(request))
         return {"success": True, "id": research_id}
+    except PermissionError as e:
+        raise HTTPException(status_code=403, detail="报告不可改写") from e
     except Exception as e:
         logger.error(f"Error processing report creation: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -730,6 +660,8 @@ async def update_report(research_id: str, request: Request):
     data = await request.json()
     now_ms = int(time.time() * 1000)
 
+    if not existing.get("_owner"):
+        raise HTTPException(status_code=403, detail="历史报告仅可查看")
     updated = {
         **existing,
         **{k: v for k, v in data.items() if v is not None},
@@ -770,6 +702,9 @@ async def research_report_chat(research_id: str, request: Request):
         data = {}
     if not isinstance(data, dict):
         data = {}
+
+    if not report.get("_owner"):
+        raise HTTPException(status_code=403, detail="历史报告仅可查看")
 
     # Accept either a bare chat message object or {messages, report, message}
     incoming_messages = data.get("messages")

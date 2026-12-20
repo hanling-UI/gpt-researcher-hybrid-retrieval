@@ -67,6 +67,8 @@ class ReportStore:
         async with self._lock:
             data = await self._read_all_unlocked()
             old = data.get(report_id)
+            if owner is not None and old is not None and old.get("_owner") != owner:
+                raise PermissionError("Report belongs to another owner or is read-only")
             if owner is not None:
                 report = {**report, "_owner": owner}
             elif old is not None and "_owner" in old:
@@ -78,7 +80,7 @@ class ReportStore:
         async with self._lock:
             data = await self._read_all_unlocked()
             report = data.get(report_id)
-            if report is None or not self._visible(report, owner):
+            if report is None or (owner is not None and report.get('_owner') != owner):
                 return False
             del data[report_id]
             await self._write_all_unlocked(data)

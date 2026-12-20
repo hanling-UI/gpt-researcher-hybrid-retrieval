@@ -12,8 +12,8 @@ from pathlib import Path
 from gpt_researcher.evidence.claims import extract_claims, verify_claim
 from gpt_researcher.evidence.store import (
     connect, get_claim_annotations, get_research_chunks, get_research_claims,
-    get_research_sources, get_research_run, ingest_pages, link_research_sources,
-    save_claim_annotation, save_research_claims, save_research_run, source_id_for,
+    get_research_sources, get_research_run, snapshot_pages,
+    save_claim_annotation, save_research_claims, save_research_run,
 )
 
 DB_PATH = Path(os.getenv("EVIDENCE_DB_PATH", "data/research.db"))
@@ -31,7 +31,7 @@ def _pages_from_sources(sources: list[dict]) -> list[dict]:
             continue
         pages.append({
             "url": url,
-            "title": str(src.get("title") or src.get("meta_data", {}).get("title") or ""),
+            "title": str(src.get("title") or (src.get("meta_data") or {}).get("title") or ""),
             "raw_content": src.get("raw_content") or src.get("content") or "",
         })
     return pages
@@ -57,14 +57,12 @@ def _claim_payload(claim: str, result: dict, meta: dict) -> dict:
 
 
 def persist_research_evidence(research_id: str, question: str, report: str,
-                              sources: list[dict], owner: str = "local") -> dict:
+                              sources: list[dict], owner: str = "local", *, db_path=None) -> dict:
     """把研究来源与论断证据落库，返回可发给前端的事件数据。"""
-    conn = connect(DB_PATH)
+    conn = connect(db_path or DB_PATH)
     try:
         pages = _pages_from_sources(sources)
-        ingest_pages(conn, pages)
-        source_ids = sorted({source_id_for(p["url"]) for p in pages})
-        link_research_sources(conn, research_id, source_ids)
+        snapshot_pages(conn, research_id, pages)
 
         chunks = get_research_chunks(conn, research_id)
         evidence = [{"chunk_id": c["chunk_id"], "text": c["text"]} for c in chunks]
@@ -94,9 +92,9 @@ def persist_research_evidence(research_id: str, question: str, report: str,
         conn.close()
 
 
-def stored_research_evidence(research_id: str) -> dict | None:
+def stored_research_evidence(research_id: str, *, db_path=None) -> dict | None:
     """读取已落库的研究证据（不存在返回 None）。"""
-    conn = connect(DB_PATH)
+    conn = connect(db_path or DB_PATH)
     try:
         run = get_research_run(conn, research_id)
         if run is None:
@@ -154,11 +152,11 @@ async def save_report_record(report_store, research_id: str, owner: str, questio
 
 
 def annotate_claim(research_id: str, claim_id: str, label: str, note: str = "",
-                   annotator: str = "") -> dict:
+                   annotator: str = "", *, db_path=None) -> dict:
     """人工标注一条论断（追加审计记录）。"""
     if label not in ("support", "contradict", "irrelevant"):
         raise ValueError("label 必须是 support / contradict / irrelevant")
-    conn = connect(DB_PATH)
+    conn = connect(db_path or DB_PATH)
     try:
         annotation_id = save_claim_annotation(conn, research_id, claim_id, label, note, annotator)
         row = conn.execute("SELECT * FROM claim_annotations WHERE id=?", (annotation_id,)).fetchone()
@@ -167,8 +165,8 @@ def annotate_claim(research_id: str, claim_id: str, label: str, note: str = "",
         conn.close()
 
 
-def list_annotations(research_id: str | None = None) -> list[dict]:
-    conn = connect(DB_PATH)
+def list_annotations(research_id: str | None = None, *, db_path=None) -> list[dict]:
+    conn = connect(db_path or DB_PATH)
     try:
         from gpt_researcher.evidence.store import list_claim_annotations
 

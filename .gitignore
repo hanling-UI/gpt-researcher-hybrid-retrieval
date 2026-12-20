@@ -65,7 +65,8 @@ CURSOR_RULES.md
 
 tests/_tmp/
 
-# runtime demo data (recreated by demo_evidence.py / run_server.bat)
+# Local reports and isolated offline demo
+/data/offline_demo/
 data/reports.json
 data/sessions.json
 

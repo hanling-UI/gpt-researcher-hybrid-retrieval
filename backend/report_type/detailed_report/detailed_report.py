@@ -186,6 +186,7 @@ class DetailedReport:
         self.global_written_sections.extend(self.gpt_researcher.extract_sections(subtopic_report))
         self.global_context = list(set(self._hashable_context(subtopic_assistant.context)))
         self.global_urls.update(subtopic_assistant.visited_urls)
+        self.gpt_researcher.add_research_sources(subtopic_assistant.research_sources)
 
         self.existing_headers.append({
             "subtopic task": current_subtopic_task,

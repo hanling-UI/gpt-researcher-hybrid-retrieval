@@ -2389,3 +2389,32 @@ footer a:hover {
 .evidence-sources { margin: 6px 0; font-size: 12px; }
 .evidence-src-ok { color: #86efac; }
 .evidence-src-failed { color: #fca5a5; }
+
+/* Evidence overview stays outside the report text copied or exported by the reader. */
+.report-container { scroll-margin-top: 64px; }
+.evidence-summary:not([hidden]) {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px;
+    padding: 16px 18px; margin: 12px 0 18px; text-align: left;
+    background: #102526; color: #c9e7e4; border: 1px solid #22504e;
+    border-radius: 14px; font-size: 14px;
+}
+.evidence-summary a.evidence-primary {
+    display: inline-flex; align-items: center; padding: 10px 17px;
+    font-size: 15px; font-weight: 700; background: #2dd4bf; color: #062322;
+    border-radius: 10px; text-decoration: none;
+}
+.evidence-primary::after { content: '↗'; margin-left: 9px; }
+.evidence-summary a.evidence-primary:hover { background: #75e4d4; }
+.review-metrics { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.review-metrics span { display: inline-flex; gap: 8px; align-items: baseline; }
+.review-metrics b { color: #effffb; font-size: 19px; font-variant-numeric: tabular-nums; }
+.review-caption { width: 100%; font-size: 13px; color: #b1ccca; }
+.evidence-panel .evidence-claim pre { color: #daefed; background: #10181e; padding: 10px; }
+.evidence-panel a, .evidence-panel summary { color: #63dfd1; overflow-wrap: anywhere; }
+.evidence-actions button { font-size: 13px; padding: 5px 10px; }
+.evidence-actions button:hover { background: #1d4948; }
+@media (max-width: 580px) {
+    .evidence-summary a.evidence-primary { width: 100%; justify-content: center; }
+    .review-metrics { gap: 6px 12px; font-size: 13px; }
+    .review-metrics b { font-size: 16px; }
+}

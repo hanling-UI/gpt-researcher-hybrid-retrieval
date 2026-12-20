@@ -22,7 +22,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from ..context.tokenize import tokenize
 from .claims import verify_claim as _verify_claim
-from .store import save_tool_trace, update_claim_result
+from .store import get_research_chunks, save_tool_trace, update_claim_result
 from .tools import ToolBudget, ToolError
 
 MAX_SOURCES = 5
@@ -150,13 +150,8 @@ async def _fetch_source(conn, cfg, args: FetchSourceIn, ctx: dict) -> dict:
 
 
 async def _extract_evidence(conn, cfg, args: ExtractEvidenceIn, ctx: dict) -> dict:
-    rows = conn.execute(
-        "SELECT c.chunk_id, c.source_id, c.text, s.url, s.title "
-        "FROM chunks c JOIN sources s ON s.source_id = c.source_id "
-        "JOIN research_sources rs ON rs.source_id=c.source_id "
-        "WHERE c.source_id = ? AND rs.research_id = ? ORDER BY c.chunk_id",
-        (args.source_id, ctx.get("research_id")),
-    ).fetchall()
+    rows = [r for r in get_research_chunks(conn, ctx.get("research_id"))
+            if r["source_id"] == args.source_id]
     if not rows:
         raise ToolError("not_found", "该来源没有可用文本（可能抓取失败）")
     q = _tokens(args.question)
@@ -182,13 +177,9 @@ async def _verify_claim_tool(conn, cfg, args: VerifyClaimIn, ctx: dict) -> dict:
     if row is None or row["run_id"] != ctx.get("research_id"):
         raise ToolError("not_found", "论断不存在")
     ev_rows = []
+    indexed = {r["chunk_id"]: r for r in get_research_chunks(conn, row["run_id"])}
     for cid in args.evidence_ids[:30]:
-        r = conn.execute(
-            "SELECT c.chunk_id, c.text, s.url, s.title FROM chunks c "
-            "JOIN sources s ON s.source_id=c.source_id "
-            "JOIN research_sources rs ON rs.source_id=c.source_id "
-            "WHERE c.chunk_id=? AND rs.research_id=?", (cid, row["run_id"])
-        ).fetchone()
+        r = indexed.get(cid)
         if not r:
             raise ToolError("not_found", "当前研究中找不到此证据")
         ev_rows.append(r)

@@ -49,6 +49,17 @@ CREATE TABLE IF NOT EXISTS research_sources (
   source_id TEXT NOT NULL,
   PRIMARY KEY (research_id, source_id)
 );
+CREATE TABLE IF NOT EXISTS research_pages (
+  research_id TEXT NOT NULL, source_id TEXT NOT NULL,
+  url TEXT NOT NULL, title TEXT, fetched_at TEXT, status TEXT,
+  content_hash TEXT, domain TEXT, PRIMARY KEY(research_id, source_id)
+);
+CREATE TABLE IF NOT EXISTS research_chunks (
+  research_id TEXT NOT NULL, source_id TEXT NOT NULL, seq INTEGER NOT NULL,
+  chunk_id TEXT NOT NULL, text TEXT NOT NULL,
+  PRIMARY KEY(research_id, source_id, seq),
+  FOREIGN KEY(research_id, source_id) REFERENCES research_pages(research_id, source_id)
+);
 CREATE TABLE IF NOT EXISTS claim_annotations (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   research_id TEXT NOT NULL,
@@ -272,7 +283,53 @@ def link_research_sources(conn, research_id: str, source_ids) -> None:
     conn.commit()
 
 
+def snapshot_pages(conn, research_id: str, pages: list[dict]) -> list[str]:
+    """Freeze each run's text before verification. Never overwrite an earlier run's URL."""
+    from ..context.hybrid import chunk_pages
+
+    unique = {}
+    for page in pages:
+        url = str(page.get("url") or "").strip()
+        if not url:
+            continue
+        text = str(page.get("raw_content") or page.get("content") or "").strip()
+        if url not in unique or len(text) > len(unique[url]["raw_content"]):
+            unique[url] = {**page, "url": url, "raw_content": text}
+    ids = []
+    with conn:
+        for url, page in unique.items():
+            sid = source_id_for(url)
+            ids.append(sid)
+            text = page["raw_content"]
+            fetched = page.get("fetched_at") or datetime.now(timezone.utc).isoformat()
+            conn.execute(
+                "INSERT INTO research_pages(research_id,source_id,url,title,fetched_at,"
+                "status,content_hash,domain) VALUES (?,?,?,?,?,?,?,?)",
+                (research_id, sid, url, page.get("title") or "", fetched,
+                 "ok" if text else "failed", content_hash(text), _domain(url)),
+            )
+            conn.execute("INSERT INTO research_sources(research_id,source_id) VALUES (?,?)",
+                         (research_id, sid))
+            if not text:
+                continue
+            parts = [piece.text for piece in chunk_pages([page])] or [text]
+            version = content_hash(text)[:12]
+            conn.executemany(
+                "INSERT INTO research_chunks(research_id,source_id,seq,chunk_id,text) VALUES (?,?,?,?,?)",
+                [(research_id, sid, seq, f"{sid}:{version}:{seq}", part)
+                 for seq, part in enumerate(parts)],
+            )
+    return sorted(ids)
+
+
 def get_research_sources(conn, research_id: str) -> list[dict]:
+    frozen = conn.execute(
+        "SELECT source_id,url,title,fetched_at,status,content_hash,domain FROM research_pages "
+        "WHERE research_id=? ORDER BY source_id", (research_id,)
+    ).fetchall()
+    if frozen:
+        return [dict(r) for r in frozen]
+    # Keep legacy databases and offline evaluation fixtures readable.
     rows = conn.execute(
         "SELECT s.source_id, s.url, s.title, s.fetched_at, s.status, s.content_hash, s.domain "
         "FROM research_sources rs JOIN sources s ON s.source_id = rs.source_id "
@@ -282,6 +339,14 @@ def get_research_sources(conn, research_id: str) -> list[dict]:
 
 
 def get_research_chunks(conn, research_id: str) -> list[dict]:
+    # Even a failed fetch owns a snapshot. Never substitute another run's chunks.
+    if conn.execute("SELECT 1 FROM research_pages WHERE research_id=? LIMIT 1", (research_id,)).fetchone():
+        rows = conn.execute(
+            "SELECT c.chunk_id,c.source_id,c.seq,c.text,p.url,p.title FROM research_chunks c "
+            "JOIN research_pages p USING(research_id,source_id) WHERE c.research_id=? "
+            "ORDER BY c.source_id,c.seq", (research_id,)
+        )
+        return [dict(r) for r in rows]
     rows = conn.execute(
         "SELECT c.chunk_id, c.source_id, c.seq, c.text, s.url, s.title "
         "FROM research_sources rs JOIN chunks c ON c.source_id = rs.source_id "

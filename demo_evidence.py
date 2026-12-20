@@ -1,15 +1,15 @@
-"""写入一条演示报告（含来源），用于查看 /evidence/{id} 证据检查页。
-
-用法：python demo_evidence.py
-不启用 ACCESS_PASSWORD 时，报告归属为 local，可直接在浏览器打开打印出的地址。
-"""
+"""运行 python demo_evidence.py 单独启动离线标注练习，无需模型或搜索 API。"""
 from __future__ import annotations
 
-import asyncio
-import json
+from contextlib import asynccontextmanager
 from pathlib import Path
 
+from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
+
+from backend.server.evidence_routes import evidence_router
 from backend.server.report_store import ReportStore
+from backend.server.research_evidence import persist_research_evidence, stored_research_evidence
 
 DEMO_ID = "demo_evidence"
 REPORT = {
@@ -37,14 +37,31 @@ REPORT = {
 }
 
 
-async def main() -> None:
-    store = ReportStore(Path("data/reports.json"))
-    await store.upsert_report(DEMO_ID, REPORT)
-    print("已写入演示报告:", DEMO_ID)
-    print("打开 http://127.0.0.1:8010/evidence/" + DEMO_ID + " 查看论断-证据检查")
-    print("说明：其中第 3 条论断（Kubernetes）没有来源支持，会显示 unsupported；"
-          "前两条会命中来源。")
+def create_demo_app(directory: Path) -> FastAPI:
+    store = ReportStore(directory / "reports.json")
+    db = directory / "evidence.db"
+
+    @asynccontextmanager
+    async def lifespan(app):
+        if not stored_research_evidence(DEMO_ID, db_path=db):
+            persist_research_evidence(DEMO_ID, REPORT["question"], REPORT["answer"],
+                                      REPORT["orderedData"], owner="demo", db_path=db)
+        await store.upsert_report(DEMO_ID, REPORT, owner="demo")
+        yield
+
+    app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    app.include_router(evidence_router(store, lambda request: "demo", db_path=db, demo=True))
+
+    @app.get("/")
+    async def home():
+        return RedirectResponse("/evidence/" + DEMO_ID)
+
+    return app
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    import uvicorn
+
+    directory = Path(__file__).resolve().parent / "data" / "offline_demo"
+    print("离线示例（预置材料，标注单独保存） http://127.0.0.1:8011/")
+    uvicorn.run(create_demo_app(directory), host="127.0.0.1", port=8011)

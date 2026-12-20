@@ -11,8 +11,8 @@ from gpt_researcher.config.config import Config
 from gpt_researcher.evidence.claims import extract_claims
 from gpt_researcher.evidence.research_tools import execute_research_tool
 from gpt_researcher.evidence.store import (
-    connect, get_research_claims, get_research_sources, get_tool_traces, ingest_pages,
-    link_research_sources, save_research_claims, save_research_run, source_id_for,
+    connect, get_research_claims, get_research_sources, get_tool_traces, snapshot_pages,
+    save_research_claims, save_research_run,
 )
 from gpt_researcher.evidence.tools import ToolBudget, ToolError
 from gpt_researcher.utils.llm import create_chat_completion
@@ -75,12 +75,7 @@ async def run_evidence_brief(task: str, websocket, headers: dict, research_id: s
             except ToolError:
                 continue
 
-        if pages:
-            ingest_pages(conn, pages)
-            source_ids = sorted({source_id_for(p["url"]) for p in pages})
-            link_research_sources(conn, research_id, source_ids)
-        else:
-            source_ids = []
+        source_ids = snapshot_pages(conn, research_id, pages)
 
         await _log(websocket, "工具模式：3/4 抽取证据（extract_evidence）")
         evidence_items: list[dict] = []

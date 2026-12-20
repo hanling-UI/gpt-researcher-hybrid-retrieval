@@ -6,7 +6,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>检索评测回放</title>
+<title>检索性能评测</title>
 <style>
   :root { color-scheme: dark; }
   body { font-family: -apple-system, "Microsoft YaHei", sans-serif; margin: 0; background: #12161c; color: #e5e7eb; }
@@ -34,7 +34,8 @@ HTML = r"""<!DOCTYPE html>
 </head>
 <body>
 <div class="wrap">
-  <h1>检索评测回放（固定语料）</h1>
+  <h1>检索性能评测（固定语料）</h1>
+  <p style="color:#5eead4">本页比较固定查询集上的检索效果。查看单份报告的原文和标注，请回到研究首页打开对应会话，点击「查看本次研究证据」。</p>
   <div class="muted" id="meta">加载中…</div>
 
   <h2>各配置指标（点击表格行可筛选明细）</h2>

@@ -1,5 +1,5 @@
-# Project 1 local demo: seed a sample report, then start the server on 8010.
+# Start the research UI. For offline review, run demo_evidence.py separately.
 # Run: .\run_server.bat   (or: powershell -ExecutionPolicy Bypass -File .\run_server.ps1)
-# Logs: console + logs\server.log
+# Logs: console + logs\app.log
 Set-Location $PSScriptRoot
 python run_server.py

@@ -333,7 +333,8 @@ const GPTResearcher = (() => {
     session.title = title || session.title;
     session.report = markdown;
     session.links = Object.assign({}, session.links || {}, downloadLinkData || {});
-    session.evidence = currentEvidence || session.evidence || null;
+    session.researchId = currentEvidence?.research_id || '';
+    delete session.evidence; // The server owns annotations. Do not cache evidence as report state.
     session.updatedAt = new Date().toISOString();
 
     persistSessions();
@@ -358,10 +359,16 @@ const GPTResearcher = (() => {
     const session = chatSessions.find((s) => s.id === id);
     if (!session) return;
 
+    dispose_socket?.();
+    dispose_socket = null;
+    lastRequestData = null;
     currentSessionId = id;
     lastReportMarkdown = session.report || '';
     downloadLinkData = session.links || {};
-    currentEvidence = session.evidence || null;
+    const rid = session.researchId || session.evidence?.research_id;
+    currentEvidence = {claims: [], notice: rid ? '正在读取本次证据…' : '该历史会话没有研究编号，无法关联证据。'};
+    if (rid && lastReportMarkdown.trim()) refreshEvidence(rid, id, lastReportMarkdown);
+    else if (rid) currentEvidence.notice = '历史会话缺少报告正文，无法确认对应证据。';
 
     // 把问题填回输入框
     const taskEl = document.getElementById('task');
@@ -392,9 +399,12 @@ const GPTResearcher = (() => {
     enableDownloadButtons();
     renderSessionList();
     closeSessionSidebar();
+    reportContainerEl?.closest('.report-container')?.scrollIntoView({block: 'start', behavior: 'instant'});
+    if (reportContainerEl) reportContainerEl.scrollTop = 0;
   };
 
   const newSession = () => {
+    evidenceRevision++;
     currentSessionId = null;
     lastReportMarkdown = '';
     downloadLinkData = null;
@@ -444,8 +454,7 @@ const GPTResearcher = (() => {
 
     chatSessions = chatSessions.filter((s) => s.id !== id);
     if (currentSessionId === id) {
-      currentSessionId = null;
-      lastReportMarkdown = '';
+      newSession();
     }
     persistSessions();
     renderSessionList();
@@ -639,7 +648,7 @@ const GPTResearcher = (() => {
       if (historyPanel.classList.contains('open') &&
         !historyPanel.contains(e.target) &&
         e.target !== historyPanelOpenBtn &&
-        !historyPanelOpenBtn.contains(e.target)) {
+        !historyPanelOpenBtn?.contains(e.target)) {
         historyPanel.classList.remove('open');
       }
     });
@@ -1120,6 +1129,7 @@ const GPTResearcher = (() => {
     const entry = conversationHistory[index];
     if (!entry) return;
 
+    newSession();
     // Fill form with the entry data
     document.getElementById('task').value = entry.prompt; // Changed from entry.task for consistency
     
@@ -1154,6 +1164,10 @@ const GPTResearcher = (() => {
         }
     }
 
+    // An older history entry resets the report, so drop its predecessor's review links too.
+    evidenceRevision++;
+    currentEvidence = null;
+    renderEvidencePanel();
     // Clear current research/report areas
     document.getElementById('output').innerHTML = '';
     document.getElementById('reportContainer').innerHTML = '';
@@ -1293,7 +1307,7 @@ const GPTResearcher = (() => {
     conversationHistory.unshift(historyEntry);
     saveConversationHistory();
     renderHistoryEntries();
-    document.getElementById('historyPanel').classList.add('open');
+    // Keep the report visible; history is available from the session sidebar.
 
     // Prompt user about storage method
     if (cookiesEnabled) {
@@ -1320,6 +1334,10 @@ const GPTResearcher = (() => {
     document.getElementById('reportContainer').innerHTML = ''
     dispose_socket?.() // Call previous dispose function if it exists
 
+    evidenceRevision++;
+    currentSessionId = null;
+    lastReportMarkdown = '';
+    document.getElementById('chatMessages')?.replaceChildren();
     // Reset report variables
     allReports = '';
     currentReport = '';
@@ -1357,7 +1375,7 @@ const GPTResearcher = (() => {
     updateState('in_progress')
 
     addAgentResponse({
-      output: '🧙‍♂️ Gathering information and analyzing your research topic...',
+      output: '正在收集资料，分析研究问题…',
     })
 
     // Scroll to the "Research Progress" section
@@ -1408,6 +1426,7 @@ const GPTResearcher = (() => {
     let reportContent = ''; // Store the report content for history
 
     socket.onmessage = (event) => {
+      if (socket !== thisSocket) return;
       // Reset reconnect attempts on successful message
       reconnectAttempts = 0;
 
@@ -1446,6 +1465,7 @@ const GPTResearcher = (() => {
         displaySelectedImages(data)
       } else if (data.type === 'evidence') {
         // ：研究完成后的论断-证据校验结果（来源落库 + 词级重叠判定）
+        evidenceRevision++;
         currentEvidence = data;
         renderEvidencePanel();
       } else if (data.type === 'report') {
@@ -1468,6 +1488,12 @@ const GPTResearcher = (() => {
           writeReport({ output: data.output, type: 'report' }, converter, false, true); // append = true
         }
       } else if (data.type === 'report_finished') {
+        // The final Markdown may include references not sent in streaming fragments.
+        if (data.markdown) {
+          reportContent = data.markdown;
+          allReports = '';
+          writeReport({output: reportContent}, converter, true, false);
+        }
         // 后端报告正文一结束就推这条，不等 PDF/Word 生成完。
         // 否则在免费实例上（0.1 CPU）PDF 要渲染几分钟，页面会一直卡在
         // "研究进行中"：转圈、聊天框不显示、下载条不出来。
@@ -1540,6 +1566,7 @@ const GPTResearcher = (() => {
     }
 
     socket.onopen = (event) => {
+      if (socket !== thisSocket) return;
       // Clear the connection timeout
       clearTimeout(connectionTimeout);
 
@@ -1655,7 +1682,12 @@ const GPTResearcher = (() => {
     return () => {
       try {
         isResearchActive = false; // Mark research as inactive
-        thisSocket.onclose = null;
+        thisSocket.onclose = thisSocket.onmessage = thisSocket.onopen = null;
+        if (socket === thisSocket) {
+          clearTimeout(connectionTimeout);
+          clearInterval(heartbeatTimer);
+          socket = null;
+        }
         if (thisSocket.readyState !== WebSocket.CLOSED && thisSocket.readyState !== WebSocket.CLOSING) {
           thisSocket.close();
         }
@@ -1741,7 +1773,7 @@ const GPTResearcher = (() => {
     reportContainer.scrollTop = reportContainer.scrollHeight;
   }
 
-  // ===== 论断-证据面板（：嵌入现有报告页） =====
+  // 报告内的论断与证据
   const evidenceEscape = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
@@ -1754,27 +1786,109 @@ const GPTResearcher = (() => {
   };
   const evidenceManualLabel = { support: '人工:支持', contradict: '人工:矛盾', irrelevant: '人工:无关' };
 
+  let evidenceRevision = 0;
+
+  async function refreshEvidence(rid, sessionId, expectedReport) {
+    const revision = ++evidenceRevision;
+    try {
+      const base = '/api/reports/' + encodeURIComponent(rid);
+      if (expectedReport != null) {
+        // A legacy session can carry another run's ID. Never display it blindly.
+        const reportResponse = await fetch(base, {cache: 'no-store'});
+        if (!reportResponse.ok) throw new Error('未找到可访问的历史报告，无法加载证据。');
+        const {report} = await reportResponse.json();
+        if (!report || (report.answer || '').trim() !== expectedReport.trim()) {
+          throw new Error('历史会话与报告正文不一致，已停止加载旧证据。');
+        }
+      }
+      const r = await fetch(base + '/evidence', {cache: 'no-store'});
+      if (!r.ok) throw new Error('证据暂不可用，请检查会话权限或重新打开报告。');
+      const result = await r.json();
+      if (result.research_id !== rid) throw new Error('报告编号不匹配，已停止加载证据。');
+      if (revision !== evidenceRevision || currentSessionId !== sessionId) return;
+      currentEvidence = result;
+    } catch (err) {
+      if (revision !== evidenceRevision || currentSessionId !== sessionId) return;
+      currentEvidence = {claims: [], notice: err.message};
+    }
+    renderEvidencePanel();
+  }
+
+  window.addEventListener('focus', () => {
+    if (currentSessionId && currentEvidence?.research_id) {
+      refreshEvidence(currentEvidence.research_id, currentSessionId);
+    }
+  });
+
   async function annotateEvidenceClaim(researchId, claimId, label) {
+    if (!researchId || !claimId || currentEvidence?.research_id !== researchId) return;
+    const sessionId = currentSessionId;
     try {
       const r = await fetch('/api/research/' + encodeURIComponent(researchId) + '/claims/' +
         encodeURIComponent(claimId) + '/label', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ label: label, note: '' }),
+        body: JSON.stringify({ label, note: '' }),
       });
-      if (!r.ok) return;
-      const data = await r.json();
-      if (data && data.annotation) {
-        if (!currentEvidence) currentEvidence = {};
-        if (!Array.isArray(currentEvidence.annotations)) currentEvidence.annotations = [];
-        currentEvidence.annotations.push(data.annotation);
-        renderEvidencePanel();
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        throw new Error(err.detail || '保存失败，请刷新后重试。');
       }
-    } catch (e) {
-      console.warn('论断人工标注失败:', e);
+      if (currentSessionId === sessionId && currentEvidence?.research_id === researchId) {
+        await refreshEvidence(researchId, sessionId);
+      }
+    } catch (err) {
+      if (currentEvidence?.research_id !== researchId) return;
+      currentEvidence.notice = '标注未保存：' + err.message;
+      renderEvidencePanel();
     }
   }
 
+  const evidenceHref = (url) => /^https?:\/\//i.test(url) ? evidenceEscape(url) : '#';
+
+  function renderEvidenceSummary(ev) {
+    const box = document.getElementById('evidenceSummary');
+    box.replaceChildren();
+    box.hidden = !Array.isArray(ev?.claims);
+    if (box.hidden) return;
+    if (!ev.research_id) {
+      box.textContent = ev.notice || '本次研究没有可查看的证据。';
+      return;
+    }
+    const total = ev.claims.length;
+    const covered = ev.claims.filter(c => c.evidence?.some(e => e.snippet?.trim())).length;
+    const reviewed = new Set((ev.annotations || []).map(a => a.claim_id));
+    const pending = ev.claims.filter(c => c.status === 'needs_review' && !reviewed.has(c.claim_id)).length;
+    const coverage = total ? (covered / total * 100).toFixed(1).replace(/\.0$/, '') + '%' : '—';
+    const link = document.createElement('a');
+    link.className = 'evidence-primary';
+    link.href = '/evidence/' + encodeURIComponent(ev.research_id);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = '查看本次研究证据';
+    box.append(link);
+    const metrics = document.createElement('div');
+    metrics.className = 'review-metrics';
+    for (const [title, value] of [
+      ['来源', ev.source_count ?? ev.sources?.length ?? 0],
+      ['待复核', pending],
+      ['证据覆盖率', coverage],
+    ]) {
+      const metric = document.createElement('span');
+      const number = document.createElement('b');
+      number.textContent = value;
+      metric.append(title, number);
+      metrics.append(metric);
+    }
+    const note = document.createElement('div');
+    note.className = 'review-caption';
+    note.textContent = (ev.can_annotate === false ? '只读预览 · ' : '') +
+      (total ? '已提取 ' + total + ' 条论断，其中 ' + covered + ' 条可查看原文。覆盖率仅表示有原文片段，仍需核对内容。'
+             : '本次未提取到论断，暂不计算覆盖率。');
+    box.append(metrics, note);
+  }
+
   const renderEvidencePanel = () => {
+    renderEvidenceSummary(currentEvidence);
     const panel = document.getElementById('evidencePanel');
     if (!panel) return;
     const ev = currentEvidence;
@@ -1792,18 +1906,19 @@ const GPTResearcher = (() => {
       (researchId ? '<a class="evidence-open" href="/evidence/' + encodeURIComponent(researchId) +
         '" target="_blank" rel="noopener">在新页面打开完整证据</a>' : '') +
       '</h3>';
-    if (!ev.claims.length) {
+    if (ev.notice) html += '<p role="status">' + evidenceEscape(ev.notice) + '</p>';
+    if (!ev.claims.length && !ev.notice) {
       html += '<div class="evidence-note">本次没有可校验的论断或来源。</div>';
     } else {
       html += ev.claims.map((c) => {
         const evItems = (c.evidence && c.evidence.length)
           ? c.evidence.map((e) => '<details><summary>' + evidenceEscape(e.title || e.url) + '</summary>' +
-              '<div class="evidence-note"><a href="' + evidenceEscape(e.url) + '" target="_blank" rel="noopener noreferrer">' +
-              evidenceEscape(e.url) + '</a></div><pre>' + evidenceEscape(e.snippet || '') + '</pre></details>').join('')
+              '<div class="evidence-note"><a href="' + evidenceHref(e.url) + '" target="_blank" rel="noopener noreferrer">' +
+              evidenceEscape(e.url) + '</a></div><pre>' + evidenceEscape(e.snippet || '该来源没有保存原文，请打开链接核对。') + '</pre></details>').join('')
           : '<div class="evidence-note">未找到支持来源</div>';
         const a = latest[c.claim_id];
         const manual = a ? '<span class="evidence-manual">' + (evidenceManualLabel[a.label] || evidenceEscape(a.label)) + '</span>' : '';
-        const buttons = ['support', 'contradict', 'irrelevant'].map((l) =>
+        const buttons = !researchId || !c.claim_id || ev.can_annotate === false ? '' : ['support', 'contradict', 'irrelevant'].map((l) =>
           '<button type="button" data-claim-id="' + evidenceEscape(c.claim_id) + '" data-label="' + l + '">' +
           ({ support: '标为支持', contradict: '标为矛盾', irrelevant: '标为无关' }[l]) + '</button>').join('');
         return '<div class="evidence-claim status-' + evidenceEscape(c.status) + '">' +
@@ -1818,7 +1933,7 @@ const GPTResearcher = (() => {
     if (Array.isArray(ev.sources) && ev.sources.length) {
       html += '<details class="evidence-sources"><summary>查看本次来源（' + ev.sources.length + '）</summary>' +
         ev.sources.map((src) => '<div><span class="' + (src.status === 'ok' ? 'evidence-src-ok' : 'evidence-src-failed') +
-          '">[' + evidenceEscape(src.status) + ']</span> <a href="' + evidenceEscape(src.url) +
+          '">[' + evidenceEscape(src.status) + ']</span> <a href="' + evidenceHref(src.url) +
           '" target="_blank" rel="noopener noreferrer">' + evidenceEscape(src.title || src.url) + '</a></div>').join('') +
         '</details>';
     }
